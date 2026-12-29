@@ -381,6 +381,7 @@ button, input, select, textarea { font: inherit; }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 .ops-desk h3 { margin: 4px 0 8px; font-size: 1.8rem; letter-spacing: -0.03em; }
+.chain-desk { max-width: none; }
 .ops-kicker {
   color: #d4b15a;
   font-size: 0.72rem;
@@ -490,6 +491,33 @@ button, input, select, textarea { font: inherit; }
   color: #d5e7dc;
   white-space: pre-wrap;
 }
+.chain-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+.chain-hero .ticker {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+.chain-age {
+  margin-top: 6px;
+  font-size: 2.3rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.chain-hero .ticker { margin: 0; }
+.chain-split { margin-top: 12px; }
+.chain-copy { color: #d5e7dc; font-size: 0.92rem; }
+.chain-copy p { margin: 8px 0 0; }
+.chain-copy b { color: #f3e6c4; }
+#econDesk { margin-top: 0; }
+#econTable td.pos, #blockTable td { font-variant-numeric: tabular-nums; }
+#econTable .pos { color: #3ee0a0; }
+#econTable .neg { color: #ff8d7a; }
 .ops-settings { margin-top: 14px; color: #c5d5cc; }
 .ops-settings summary { cursor: pointer; color: #d4b15a; }
 .ops-desk .form-grid label { color: #d5e7dc; }
@@ -645,7 +673,8 @@ td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; }
   cursor: pointer;
 }
 .term h3 { margin: 0 0 6px; font-size: 1rem; }
-.term p { margin: 0; color: var(--muted); display: none; }
+.term p { margin: 0 0 8px; color: var(--muted); display: none; }
+.term p:last-child { margin-bottom: 0; }
 .term.is-open p { display: block; }
 
 .check-grid { display: grid; gap: 10px; }
@@ -743,5 +772,6 @@ html[dir="rtl"] .drawer {
   .pool-row { grid-template-columns: 1fr 64px; }
   .pool-row .bar { grid-column: 1 / -1; }
   .hero h1 { max-width: none; }
+  .chain-hero .ticker { grid-template-columns: 1fr 1fr; }
   .header-row { padding: 10px 0; align-items: flex-start; }
 }

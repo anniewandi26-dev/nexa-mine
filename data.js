@@ -464,22 +464,150 @@
   ];
 
   const GLOSSARY = [
-    { term: "Hashrate", body: "How many guesses a miner or the whole network makes each second. Bitcoin network hashrate is shown here in EH/s, meaning quintillions of hashes per second. Your machine’s hashrate is only useful when compared with the same algorithm." },
-    { term: "Difficulty", body: "A network setting that keeps block times near the target. When more hashrate joins Bitcoin, difficulty rises, and each terahash earns fewer coins. Difficulty is why a calculator must use live data, not a number from last year." },
-    { term: "Block reward / subsidy", body: "New coins created in a valid block. After the April 2024 halving, Bitcoin’s subsidy is 3.125 BTC. At about 144 blocks per day, that is 450 new BTC per day, before fees." },
-    { term: "Halving", body: "A scheduled cut of the Bitcoin subsidy by half, every 210,000 blocks. The next cut is at block 1,050,000. This page counts the remaining blocks from the live tip height." },
-    { term: "Mempool and sat/vB", body: "The mempool is the waiting room for unconfirmed transactions. Fees are quoted in satoshis per virtual byte. When the mempool is busy, the recommended sat/vB rises, and miners may earn more fee income." },
-    { term: "Pool", body: "A service that combines many miners’ work and pays out more regularly than solo mining. You trade a fee, often around 1–2%, for smoother cash flow. Pool share on this page is estimated from blocks found." },
-    { term: "Solo mining", body: "You keep the whole block reward if you find a block, and you earn nothing when you do not. Odds equal your hashrate divided by network hashrate. For a desktop miner, those odds are extremely long." },
-    { term: "Share", body: "A proof that your miner is working, easier than a full block. Pools count shares to estimate your contribution. Accepted shares are good; rejected or stale shares usually mean latency, bad config, or hardware errors." },
-    { term: "Stratum", body: "The protocol miners use to talk to pools. The Stratum URL, port, worker name, and password must match the pool’s instructions. A typo looks like a dead miner." },
-    { term: "J/TH efficiency", body: "Joules per terahash, or watts divided by terahashes. Lower is better. In 2026, air miners near 13 J/TH are competitive; machines above 20 J/TH need unusually cheap power." },
-    { term: "Wall power", body: "Watts measured at the plug, including PSU losses and fans. Calculators on this page use wall power because that is what the utility bills." },
-    { term: "Uptime", body: "The fraction of time the miner actually hashes. Reboots, overheating, and pool outages cut revenue. 98% uptime is a planning figure, not a guarantee." },
-    { term: "Hosting", body: "A site that racks your miner, sells you power, and charges a fee or a bundled $/kWh. Read who owns the machine, who pays repairs, and what happens if the host goes dark." },
-    { term: "KYC and payout threshold", body: "Some pools require identity checks. Most pools pay only after a minimum balance. A high threshold plus a high fee can trap small miners." },
-    { term: "Firmware", body: "The software on the miner’s control board. Stock firmware is the safe default. Third-party firmware can change efficiency and also change warranty and safety margins." },
-    { term: "ROI and payback", body: "Payback days equal machine price divided by daily net profit. If daily net is zero or negative, payback never arrives. ROI talk without electricity is marketing." }
+    {
+      term: "Hashrate",
+      body: "Hashrate is how many hash guesses a miner, or the whole network, makes each second. It measures work rate. It does not, by itself, say how many coins that work will earn.",
+      detail: [
+        "Bitcoin mining repeats SHA-256 guesses until one result meets the current target. A home ASIC is usually quoted in TH/s, trillions of hashes per second. The network total on this page is shown in EH/s, quintillions of hashes per second. Those two numbers belong on the same scale only after you convert units: 1 EH/s is 1,000,000 TH/s.",
+        "Network hashrate is an estimate. Nobody can meter every machine. Explorers infer it from difficulty and from how fast blocks have actually arrived. A quiet hour with lucky fast blocks can make the estimate jump; a slow hour can make it dip. The dashboard here uses the public estimate, and falls back to a dated snapshot if the live feed is unavailable.",
+        "Compare hashrate only inside one algorithm. A SHA-256 Bitcoin miner cannot be ranked against a Scrypt Litecoin miner, a kHeavyHash Kaspa miner, or a Blake3 Alephium miner by the raw hash number. Nameplate hashrate is also not the same as a day’s pool result. Heat, a missing chip, or a bad tune can leave the sticker number and the accepted work far apart."
+      ]
+    },
+    {
+      term: "Difficulty",
+      body: "Difficulty is the network setting that keeps Bitcoin blocks near one every 10 minutes. When more hashrate joins, difficulty rises, and each terahash earns a smaller slice of the daily coins.",
+      detail: [
+        "A valid block must hash below a target. Difficulty is a human-scale way to describe how small that target is. Higher difficulty means a miner must make more guesses, on average, before a block appears. The protocol checks the last 2,016 blocks and retargets. At the 10-minute goal, that window is about two weeks. If those blocks arrived early, difficulty rises. If they arrived late, difficulty falls.",
+        "Difficulty and hashrate move together, but they are not the same reading. Hashrate is the estimated speed of the network. Difficulty is the rule the next blocks must satisfy. After a large fleet comes online, blocks arrive faster until the next retarget. Then difficulty catches up, and the block pace returns toward 10 minutes.",
+        "This is why a mining calculator cannot keep last year’s difficulty. The same machine, at the same coin price and the same power bill, earns fewer coins after difficulty climbs. The live difficulty on this page is the figure the ROI tools should use. A dated snapshot is only the fallback when the public API cannot be reached."
+      ]
+    },
+    {
+      term: "Block reward / subsidy",
+      body: "The block reward is what the winning miner or pool can collect from a valid block: the newly issued subsidy, plus the fees from transactions packed into that block.",
+      detail: [
+        "The subsidy is new bitcoin created by the protocol. After the April 2024 halving, at block 840,000, the subsidy became 3.125 BTC. Bitcoin aims for about 144 blocks a day, so the subsidy alone is about 450 new BTC per day. That 450 figure does not include fees. Fees move with how busy the mempool is, so the total reward on a given day is not a fixed number.",
+        "The subsidy is written into the block’s coinbase transaction. It is not paid by a company, and it is not split across every miner who was hashing that day. The miner or pool whose block the network accepts receives it, subject to the usual confirmation wait. A pool then divides that income among participants according to its own payout rules.",
+        "For a planning sheet, separate the two parts. Subsidy is set by the halving schedule and changes only at a halving. Fee income is variable and can be a thin extra or a more visible share when many transactions are waiting. This page’s live subsidy line uses the current block height and the recent average reward, so a fee spike is visible instead of being hidden inside a round 3.125."
+      ]
+    },
+    {
+      term: "Halving",
+      body: "A halving cuts the Bitcoin subsidy in half every 210,000 blocks. The electricity bill does not halve with it. The next cut is at block 1,050,000.",
+      detail: [
+        "The subsidy started at 50 BTC and has already stepped through 25, 12.5, 6.25, and 3.125. Each step is locked to block height, not to a calendar date. Because some days produce more than 144 blocks and some produce fewer, the calendar day of the next halving is an estimate. This page subtracts the live tip height from 1,050,000 and converts the remaining blocks with the recent block pace.",
+        "A halving changes miner income immediately in coin terms. A machine that earned a certain number of satoshis per day from subsidy earns about half that subsidy after the cut, until difficulty, price, and fees move. Power draw stays the same. Operators with inefficient machines or expensive electricity usually feel the cut first, because their margin was already thin.",
+        "Halving is not a promise that price will rise by a set amount. It only changes the rate of new supply. Whether mining still pays depends on coin price, difficulty, fees, machine efficiency, uptime, and the local power price. Use the remaining-block count on the dashboard as a schedule, then re-run the calculator with live difficulty rather than with a hoped-for price."
+      ]
+    },
+    {
+      term: "Mempool and sat/vB",
+      body: "The mempool is the waiting room for transactions that nodes have seen and blocks have not yet confirmed. Fees are quoted in satoshis per virtual byte, written sat/vB.",
+      detail: [
+        "One bitcoin is 100,000,000 satoshis. A transaction fee is not a flat coin amount chosen by the miner. The sender offers a fee, and the useful comparison is that fee divided by the transaction’s virtual size. Virtual size comes from the transaction’s weight, so a SegWit transaction can be cheaper to confirm than an older transaction of similar purpose. Miners and pools generally prefer the transactions that pay more sat/vB, because block space is limited.",
+        "When many transactions are waiting, the mempool grows and the fee rate needed for prompt confirmation rises. When the queue clears, recommended rates fall. The fee bar on this page shows public recommended rates for different waiting targets. Those rates are for people sending bitcoin. They also hint at miner fee income: a congested mempool can lift the fee part of the block reward.",
+        "A miner does not earn the sender’s sat/vB directly on each share. Shares only measure contributed work. Fee income arrives later, inside blocks the miner or pool actually finds, and then follows the pool’s payout method. A quiet mempool means subsidy does almost all of the paying. A busy mempool can add more, but it can also change within hours, so it should not be treated as a stable salary."
+      ]
+    },
+    {
+      term: "Pool",
+      body: "A pool combines work from many miners and pays out more regularly than solo mining. You give up a fee, and you follow that pool’s payout rules, in exchange for a steadier record of earnings.",
+      detail: [
+        "Finding a Bitcoin block is rare for any single machine. A pool lets each miner submit shares, which are easier proofs of work than a full block. The pool watches accepted shares, and when any participant finds a real block, the pool distributes the reward under its published method. Common methods include pay-per-share styles, which smooth income and price the pool’s risk into the fee, and PPLNS-style methods, which pay from recent shares around blocks the pool actually found.",
+        "Pool fees are often around 1–2%, but the live number, the payout coin, the minimum payout, and whether transaction fees are shared are all pool-specific. Read the current terms before pointing a machine at a URL. Also check the payout threshold. A small miner can earn a balance that sits unpaid until it crosses that minimum, and a later payout can itself cost a network fee.",
+        "The pool-share chart on this page is an estimate from blocks found, not from a private hashrate report. Unknown blocks stay visible so a missing tag is not silently dropped. A pool can also go offline, change its Stratum address, or delay payouts. Keep a backup pool in the miner, and do not treat coins left on the pool as coins already in your own wallet."
+      ]
+    },
+    {
+      term: "Solo mining",
+      body: "Solo mining means you keep the whole block reward if your own node finds a valid block, and you earn nothing from that work if it does not. There is no pool to smooth the wait.",
+      detail: [
+        "The chance that your hashrate finds the next block is your hashrate divided by the network hashrate. A desktop miner is a tiny fraction of the live network total on the dashboard, so the expected wait is measured in very long stretches of time, not in days. Expected wait is not a schedule. A solo miner can find a block early by luck, or can hash for longer than the average and still find nothing.",
+        "While waiting, the machine still draws wall power. A solo plan therefore has a power bill even in weeks with zero income. The block reward, if it arrives, includes the subsidy and the fees in that block, and the finder must run software that can build and submit a valid block. Pointing a miner at a solo endpoint is not the same setup as pointing it at a pool.",
+        "The solo panel on this page calculates those odds from the hashrate you enter and the live network hashrate. The simulated day is a coin-flip against those odds. A miss is the normal result for small hardware. Solo mining is a lottery against the whole network. It is not a quieter version of pool mining, and it should not be budgeted as if a daily payout will arrive."
+      ]
+    },
+    {
+      term: "Share",
+      body: "A share is a proof that a miner did real hashing work, at a difficulty far easier than a full Bitcoin block. Pools count accepted shares to estimate each miner’s contribution.",
+      detail: [
+        "Network difficulty decides whether a hash is a block. Share difficulty is chosen by the pool, or by the solo setup, so a miner can submit proof often enough to measure. A fast ASIC may submit many shares a minute. A small USB miner submits fewer. The pool raises or lowers share difficulty so the stream stays usable. Share difficulty is not the Bitcoin difficulty shown on the dashboard.",
+        "An accepted share means the pool received a valid proof and credited it. A rejected share means the proof failed the pool’s check. A stale share means the proof arrived too late for the job it belonged to, often because of latency, a slow link, or a miner that kept working on an old job. A few stale or rejected shares can happen. A rising reject rate usually points to network delay, a wrong configuration, overheating, or unstable hardware.",
+        "Shares are not coins. They are the accounting unit behind an estimated balance. The coins appear only according to the pool’s payout rules, after the pool finds blocks or after a pay-per-share credit is booked. On a miner’s status page, compare accepted shares with hashrate and with reject rate. Hashrate without accepted shares means the machine is guessing, but the pool is not counting the work."
+      ]
+    },
+    {
+      term: "Stratum",
+      body: "Stratum is the protocol a miner uses to receive work from a pool and to submit shares back. The URL, port, worker name, and password have to match the pool’s instructions exactly.",
+      detail: [
+        "A typical setup has a primary pool and one or two backups. The miner connects, receives a job, hashes it, and submits shares. If the primary connection fails, firmware can move to the backup. Some pools also publish a TLS Stratum port. Use the scheme, host, and port the pool lists. A web address copied from a browser bar is often the wrong string for the miner’s pool field.",
+        "The worker name identifies the account and the machine, commonly in the form account.worker or wallet.worker, depending on the pool. The password field is often a simple placeholder, but some pools use it for options. A single wrong character can leave the miner hashing with no accepted shares. On the status page that looks like a dead pool, even though the fans are loud and the chips are hot.",
+        "After saving Stratum settings, confirm three things: the miner shows the intended pool as alive, accepted shares are increasing, and the worker name matches the account you can open on the pool website. If shares do not appear, check Ethernet, DNS, firewall rules, and the backup pool before changing frequency or opening the chassis. A Stratum typo is a configuration fault, not a failed hashboard."
+      ]
+    },
+    {
+      term: "J/TH efficiency",
+      body: "J/TH means joules per terahash. Because one watt is one joule per second, it is the same comparison as wall watts divided by terahashes per second. Lower is better.",
+      detail: [
+        "Efficiency answers a different question from hashrate. Hashrate says how much work the machine does. J/TH says how much energy that work costs. A 200 TH/s miner at 3,500 W and a 200 TH/s miner at 2,600 W produce similar guesses, but the second machine leaves more margin after the power bill. Heat follows the wasted energy, so a worse J/TH figure also means more cooling load for the same hashrate.",
+        "On this site’s hardware list, current air machines sit in a wide band: older units above 20 J/TH, mid-generation machines around the high teens, and newer air flagships nearer 13 to 14 J/TH. Some hydro units are quoted nearer 12 J/TH. Those nameplate figures assume the maker’s stated power and hashrate. A dusty filter, a hot room, or a tired PSU can push wall efficiency worse than the sticker.",
+        "Efficiency only becomes a buying decision together with the power price. A cheaper, less efficient miner can still win where electricity is unusually cheap. The same miner can lose money where electricity is expensive, even if the sticker hashrate looks large. Compare J/TH inside the same algorithm, and recalculate with wall watts and the local kWh price rather than with the brochure alone."
+      ]
+    },
+    {
+      term: "Wall power",
+      body: "Wall power is the wattage measured at the plug. It includes the miner, the fans, and the losses inside the power supply. The utility bill follows this number, not the chip-only figure.",
+      detail: [
+        "A spec sheet sometimes quotes power at the hashboards or at an ideal output. The socket sees more than that. The PSU converts AC to the voltage the boards need, and some energy leaves as heat in that conversion. Fans add their own draw. If a calculator uses the lower brochure wattage, daily profit looks better than the meter will show. The calculators on this page are meant to use wall power for that reason.",
+        "Measure under load if you can, with the miner hashing at the tune you will actually run. Idle watts, a quiet fan mode, and a full-speed tune are different numbers. Voltage matters too. Many full-size ASICs expect a 200–240 V circuit. Running them on an undersized line causes sag, heat at the plug, and unstable hashing. A browned inlet is a warning, not a cosmetic mark.",
+        "Daily energy cost is wall kilowatts times 24, times uptime, times the price per kWh. A 3,200 W wall draw is 3.2 kW, or 76.8 kWh in a full day before downtime. At 0.08 USD per kWh that day costs 6.14 USD in power. Change only the power price and the same machine can move from a thin profit to a loss. That is why this desk stress-tests several electricity prices instead of one hopeful rate."
+      ]
+    },
+    {
+      term: "Uptime",
+      body: "Uptime is the share of time the miner is actually hashing and getting credit for that work. Reboots, heat trips, network gaps, and pool outages all cut it. A planning figure is not a guarantee.",
+      detail: [
+        "A machine can be powered and still fail to earn. It may be rebooting, throttling on temperature, waiting on a dead pool connection, or hashing while shares are rejected. Useful uptime is closer to accepted-work time than to the hours the fans were spinning. Logs and the pool’s worker page are the record. A single screenshot of a high hashrate does not prove the week.",
+        "This site uses 98% uptime as a planning figure in several net estimates: about 98 hours of credited work in every 100. That leaves room for ordinary restarts and short outages. It is not a promise. A hot garage, a weak circuit, or an unattended firmware loop can land far below 98%. Hosted sites may also curtail machines when power is expensive or the grid is tight, and that downtime belongs in the same percentage.",
+        "Revenue and power both scale with uptime, but not always in the same way. If the miner is fully off, both expected coins and the main power draw fall. If the miner is on and failing to submit accepted shares, the power bill continues and the income does not. When you read a payback estimate, check which uptime it assumed. A sheet built on 100% uptime is an upper bound, not a forecast."
+      ]
+    },
+    {
+      term: "Hosting",
+      body: "Hosting means a site racks your miner, supplies power and cooling, and charges a fee or a bundled price per kWh. The contract decides who owns the machine and who carries the failures.",
+      detail: [
+        "A hosting quote can look cheaper than home power and still be the wrong deal. Read whether the rate includes cooling, repairs, network, and curtailment, or only raw electricity. Ask how downtime is credited, how quickly a failed fan or board is handled, and whether the host can move or unplug the machine. Get the miner’s serial into the contract so the unit in the rack is the unit you paid for.",
+        "Ownership and exit terms matter as much as the kWh price. Confirm that you can retrieve the machine, that remote hands can change the pool, and that unpaid invoices cannot quietly become a claim on the hardware. Insurance, import rules, and who pays for a dead PSU differ by site. A yard of containers can hash well and still be a poor host if you cannot audit the worker or recover the miner.",
+        "Hosting also changes the noise and heat problem rather than deleting the cost. The machine still draws its wall power, and the host’s margin is inside the rate you pay. Compare a hosting offer with the home or self-built plan on the same wall watts, uptime, and pool fee. The plans on this page separate desk, home, container, and hydro setups because the power path and the failure path are different in each one."
+      ]
+    },
+    {
+      term: "KYC and payout threshold",
+      body: "Some pools require identity checks before they pay. Most pools also hold earnings until the balance reaches a minimum. A high threshold, a high fee, and a paid withdrawal can trap a small miner.",
+      detail: [
+        "KYC means the pool asks for identity documents before withdrawals, or sometimes before the account can mine at all. Rules differ by pool and by country, and they can change. If you cannot or will not complete the check, that pool is not available to you, even if its fee looks attractive. Read the current policy on the pool’s own site before you buy hardware that depends on that payout path.",
+        "A payout threshold is the minimum balance required before the pool sends coins. Below that line, the miner may be working while the wallet stays empty. The eventual payout can also deduct a network fee, and some pools pay only on a schedule. For a desktop miner, a high threshold can mean weeks of waiting. For a large hosted fleet, the same threshold is minor. Match the pool to the size of the machine.",
+        "Coins sitting on a pool are a balance the pool controls until withdrawal. That is useful for mining, and it is also custody risk. Check whether the pool pays to the address you control, how failed payouts are handled, and whether a dormant balance expires. The glossary point is practical: fee, KYC, threshold, and custody together decide whether small daily earnings ever become spendable coins."
+      ]
+    },
+    {
+      term: "Firmware",
+      body: "Firmware is the software on the miner’s control board. It runs the fans, watches temperatures, talks Stratum, and sets how hard the hashboards work. Stock firmware is the safe default.",
+      detail: [
+        "From the web interface, firmware is where pool settings, worker names, frequency, and fan mode live. It also writes the kernel log: chips found, boards missing, temperature trips, and share results. A healthy machine is one whose firmware view, fan behavior, and pool shares agree. If the interface is unreachable, confirm power and network before assuming the hashboards are dead.",
+        "Third-party firmware can change efficiency, noise, and tuning range. It can also add a developer fee, narrow the safety margin, or void a seller’s warranty. A used miner that arrives locked to an unknown build is harder to trust, because you may not control the pool or the admin password. Prefer a unit you can reset, update from the maker’s published image, and point at your own pool.",
+        "Do not treat a hashrate gain as free. A more aggressive tune raises wall power and heat, and it can shorten board life if cooling is already weak. Change one setting at a time, watch chip temperature and reject rate, and keep the previous working profile. Firmware is part of the machine’s safety system. It is not only a speed switch."
+      ]
+    },
+    {
+      term: "ROI and payback",
+      body: "Simple payback is the machine price divided by daily net profit. If daily net is zero or negative, that payback never arrives. A return figure that ignores electricity is not a mining result.",
+      detail: [
+        "Daily net starts from expected coin revenue at the current price, difficulty, and your hashrate. Subtract the pool fee, then subtract power: wall kilowatts times 24 times uptime times the kWh price. The calculators on this page follow that order and use live inputs when the APIs answer. Hardware price should include the PSU, shipping, tax, and any hosting deposit you cannot recover. Leaving those out shortens payback on paper only.",
+        "Payback days are not the same as profit. After the purchase price is recovered, the machine may already be less competitive, because newer J/TH hardware has arrived and difficulty may have risen. Boards can fail. A fair comparison also sets mining beside simply buying the coin: the spot buyer pays no daily power bill, while the miner pays power every day and hopes the accumulated coins plus any leftover hardware value justify that bill.",
+        "Read payback together with the power-price stress test. A machine that pays back quickly at 0.04 USD/kWh can fail at 0.10 USD/kWh. Also rerun the sheet after a difficulty rise and after a price drop. If the result only works in one optimistic combination, it is a scenario, not a plan. ROI language that quotes hashrate and coin price, and skips the meter, is marketing."
+      ]
+    }
   ];
 
   const CHECKS = [

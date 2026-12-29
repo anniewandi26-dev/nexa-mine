@@ -100,81 +100,41 @@
       </article>
 
       <div class="sim-stack" id="simulator" style="margin-top:14px">
-        <article class="ops-desk" id="opsDesk">
-          <div class="ops-kicker" data-i18n="opsKicker">AI duty desk</div>
-          <h3 data-i18n="simTitle">AI mining console</h3>
-          <p class="ops-lead" data-i18n="simLead">After this console starts, the page script drives the room view: rig motion, hashrate jitter, and share rolls. This is an operations display, not a revenue dashboard.</p>
-          <div class="ops-live"><i></i><span id="opsLiveText" data-i18n="opsLive">AI watch running</span></div>
-
-          <div class="ops-card">
-            <div class="ops-kicker" data-i18n="opsDuty">AI duty</div>
-            <div class="ops-status" id="opsStatus">Watching reject rate and board temperature...</div>
-            <dl class="ops-spec">
-              <div><dt data-i18n="opsAccess">Session id</dt><dd id="opsAccess">NX-LOCAL</dd></div>
-              <div><dt data-i18n="opsTrack">Track</dt><dd id="opsTrack">SHA-256 fleet</dd></div>
-              <div><dt data-i18n="opsHardware">Hardware</dt><dd id="opsHardware">Antminer S21</dd></div>
-              <div><dt data-i18n="opsLoad">Applied load</dt><dd id="opsLoad">28.0 kW</dd></div>
-            </dl>
-            <p class="ops-note" data-i18n="opsNote">The picture is advanced by the page script. It does not use your computer to mine, and it is not a wallet balance.</p>
-          </div>
-
-          <div class="ops-card ops-hash">
+        <article class="ops-desk chain-desk" id="chainDesk">
+          <div class="ops-kicker" data-i18n="chainKicker">Live chain watch</div>
+          <h3 data-i18n="chainTitle">Bitcoin chain desk</h3>
+          <p class="ops-lead" data-i18n="chainLead">This desk reads public Bitcoin data. The age clock moves every second. Height, blocks, difficulty adjustment, and the mempool refresh from mempool.space about once a minute. Nothing here is mined on your computer.</p>
+          <div class="ops-live"><i></i><span id="chainLiveText" data-i18n="chainWaiting">Waiting for the public chain feed</span></div>
+          <div class="chain-hero">
             <div>
-              <div class="ops-kicker" data-i18n="opsHash">Realtime hashrate</div>
-              <div class="ops-hash-value"><b id="opsHash">0.00</b> <span id="opsHashUnit">TH/s</span></div>
+              <div class="ops-kicker" data-i18n="chainAge">Time since the tip block</div>
+              <div class="chain-age" id="chainAge">—</div>
+              <p class="legend" id="chainTipNote"></p>
             </div>
-            <div class="ops-nonce" id="opsNonce">NONCE --------</div>
-            <svg id="opsSpark" viewBox="0 0 320 72" role="img" aria-label="hashrate waveform"></svg>
+            <div class="ticker" id="chainTicker"></div>
           </div>
-
-          <div class="ops-mini">
-            <div class="ops-card"><div class="ops-kicker" data-i18n="simShares">Accepted shares</div><b id="opsShares">0</b></div>
-            <div class="ops-card"><div class="ops-kicker" data-i18n="simRejects">Rejected</div><b id="opsRejects">0</b></div>
-            <div class="ops-card"><div class="ops-kicker" data-i18n="opsIntake">Intake</div><b id="opsIntake">26.0 °C</b></div>
-            <div class="ops-card"><div class="ops-kicker" data-i18n="opsPower">Power draw</div><b id="opsPower">0 kW</b></div>
+          <div class="grid-2 chain-split">
+            <div class="ops-card">
+              <div class="ops-kicker" data-i18n="adjTitle">Difficulty adjustment</div>
+              <div id="adjBody" class="chain-copy"></div>
+            </div>
+            <div class="ops-card">
+              <div class="ops-kicker" data-i18n="mempoolTitle">Mempool now</div>
+              <div id="mempoolBody" class="chain-copy"></div>
+            </div>
           </div>
-
           <div class="ops-card">
-            <div class="ops-fleet-head">
-              <b data-i18n="opsFleet">Online fleet</b>
-              <span id="opsFleetCount">0 / 8 online</span>
-            </div>
-            <div class="rig-grid" id="rigGrid"></div>
+            <div class="ops-kicker" data-i18n="blocksTitle">Latest confirmed blocks</div>
+            <div class="table-wrap"><table id="blockTable"></table></div>
+            <p class="legend" data-i18n="blocksLegend">Pool names, transaction counts, fees, and rewards come from the public block record. A dash means that field was not in the feed.</p>
           </div>
-
-          <div class="ops-card">
-            <div class="ops-kicker" data-i18n="opsLog">AI mining log</div>
-            <div class="ops-log" id="simLog" aria-live="polite"></div>
-          </div>
-
-          <details class="ops-settings">
-            <summary data-i18n="opsSettings">Console settings</summary>
-            <div class="form-grid sim-form">
-              <label><span data-i18n="simMiner">Machine</span><select id="simMiner"></select></label>
-              <label><span data-i18n="simMode">Mode</span>
-                <select id="simMode">
-                  <option value="pool" data-i18n="simPool">Pool · expected share credit</option>
-                  <option value="solo" data-i18n="simSolo">Solo · block lottery</option>
-                </select>
-              </label>
-              <label><span data-i18n="simHash">Nameplate hashrate</span><input id="simHash" type="number" min="0.001" step="0.001" value="200" /></label>
-              <label><span data-i18n="simPower">Wall power (W)</span><input id="simPower" type="number" min="1" step="1" value="3500" /></label>
-              <label><span data-i18n="simAmbient">Intake air (°C)</span><input id="simAmbient" type="number" min="5" max="45" step="1" value="26" /></label>
-              <label><span data-i18n="simLatency">Pool latency (ms)</span><input id="simLatency" type="number" min="10" max="2000" step="10" value="80" /></label>
-              <label><span data-i18n="calcFee">Pool fee (%)</span><input id="simFee" type="number" min="0" max="10" step="0.1" value="2" /></label>
-              <label><span data-i18n="calcKwh">Electricity ($/kWh)</span><input id="simKwh" type="number" min="0" step="0.001" value="0.07" /></label>
-            </div>
-            <div class="hero-actions">
-              <button class="btn" id="simStart" type="button" data-i18n="simStart">Start miner</button>
-              <button class="btn ghost" id="simStop" type="button" data-i18n="simStop">Stop</button>
-            </div>
-            <div class="telemetry" id="simStats"></div>
-            <div class="gauge-row">
-              <div><span data-i18n="simTemp">Chip temp</span><div class="gauge"><i id="simTempBar"></i></div></div>
-              <div><span data-i18n="simFan">Fan duty</span><div class="gauge"><i id="simFanBar"></i></div></div>
-            </div>
-            <p class="note" data-i18n="simNote">Share timing follows the real formula: expected seconds per share = share difficulty × 2^32 / hashrate. The console picks a share difficulty that lands near one share every few seconds so the log stays readable. No stratum connection is opened.</p>
-          </details>
+        </article>
+        <article class="panel" id="econDesk">
+          <h3 data-i18n="econTitle">Hashprice and break-even electricity</h3>
+          <p class="rich" data-i18n="econLead">Hashprice is the live USD income of one petahash for one day, before power. The table then prices each listed machine from today’s network data and shows the electricity price where that machine’s daily net reaches zero.</p>
+          <div class="ticker" id="hashpriceTicker"></div>
+          <div class="table-wrap"><table id="econTable"></table></div>
+          <p class="note" data-i18n="econNote">These rows are calculations, not wallet balances. Revenue uses the same live price and difficulty model as the hardware cards, including the 98% planning factor. Power assumes the machine runs the full day. Scrypt rows include both Litecoin and Dogecoin, matching the rest of this desk. Indicative machine prices are not used in the break-even column.</p>
         </article>
         <article class="panel">
           <figure>

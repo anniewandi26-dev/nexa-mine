@@ -12,6 +12,13 @@
   const state = {
     live: false,
     sources: { hashrate: false, height: false, pools: false, price: false, fees: false },
+    tipTime: null,
+    blocks: [],
+    adjustment: null,
+    mempool: null,
+    chainLive: false,
+    chainStale: false,
+    chainUpdatedAt: null,
     height: D.SNAPSHOT.height,
     hashrateHs: D.SNAPSHOT.hashrateHs,
     difficulty: D.SNAPSHOT.difficulty,
@@ -584,7 +591,10 @@
 
   function renderAcademy() {
     $("stepList").innerHTML = D.STEPS.map((s, i) => `<article class="card step"><div class="step-no">${s.n}</div><div>${photoTag(D.PHOTOS.steps[i].src, s.title, D.PHOTOS.steps[i].caption)}<h3>${s.title}</h3><p class="rich">${s.body}</p></div></article>`).join("");
-    $("glossList").innerHTML = D.GLOSSARY.map((g, i) => `<article class="term" data-term="${i}">${photoTag(D.PHOTOS.glossary[i].src, g.term, D.PHOTOS.glossary[i].caption)}<h3>${g.term}</h3><p>${g.body}</p></article>`).join("");
+    $("glossList").innerHTML = D.GLOSSARY.map((g, i) => {
+      const paras = [g.body].concat(g.detail || []);
+      return `<article class="term" data-term="${i}">${photoTag(D.PHOTOS.glossary[i].src, g.term, D.PHOTOS.glossary[i].caption)}<h3>${g.term}</h3>${paras.map((p) => `<p>${p}</p>`).join("")}</article>`;
+    }).join("");
     $("checkList").innerHTML = D.CHECKS.map((c, i) => `<article class="check-item"><span class="tag ${c.tag}">${c.tag === "good" ? t("keepTag") : t("rejectTag")}</span>${photoTag(D.PHOTOS.checks[i].src, c.title, D.PHOTOS.checks[i].caption)}<div><b>${c.title}</b><p class="rich">${c.body}</p></div></article>`).join("");
     $("logTable").innerHTML = `<thead><tr><th>${t("logCode")}</th><th>${t("meaning")}</th><th>${t("action")}</th></tr></thead><tbody>` +
       D.LOGS.map((l) => `<tr><td><code>${l.code}</code></td><td>${l.meaning}</td><td>${l.action}</td></tr>`).join("") + "</tbody>";
@@ -892,12 +902,161 @@
     }, 3000);
   }
 
+  function hashpriceUsdPerPhDay() {
+    if (!state.hashrateHs || !state.prices.bitcoin) return 0;
+    const networkPh = state.hashrateHs / 1e15;
+    if (!networkPh) return 0;
+    return (btcPerDay(state.hashrateHs) / networkPh) * state.prices.bitcoin;
+  }
+
+  function satsPerThDay() {
+    if (!state.hashrateHs) return 0;
+    return btcPerDay(state.hashrateHs) / (state.hashrateHs / 1e12) * 1e8;
+  }
+
+  function ageText(seconds) {
+    const s = Math.max(0, Math.floor(seconds));
+    const m = Math.floor(s / 60);
+    const h = Math.floor(m / 60);
+    if (h) return h + " h " + (m % 60) + " min " + (s % 60) + " s";
+    if (m) return m + " min " + (s % 60) + " s";
+    return s + " s";
+  }
+
+  function renderChainAge() {
+    const age = $("chainAge");
+    if (!age) return;
+    if (!state.tipTime) {
+      age.textContent = "—";
+      return;
+    }
+    age.textContent = ageText((Date.now() / 1000) - state.tipTime);
+  }
+
+  function renderChain() {
+    if (!$("chainDesk")) return;
+    const live = $("chainLiveText");
+    if (live) live.textContent = state.chainLive ? (state.chainStale ? t("chainStale") : t("chainLive")) : t("chainWaiting");
+    renderChainAge();
+    const tip = state.blocks[0];
+    if ($("chainTipNote")) {
+      $("chainTipNote").textContent = tip
+        ? t("chainTip") + " " + num(tip.height, 0) + " · " + new Date(tip.timestamp * 1000).toLocaleString(document.documentElement.lang || "en", { hour12: false })
+        : "";
+    }
+    if ($("chainTicker")) {
+      const hp = hashpriceUsdPerPhDay();
+      $("chainTicker").innerHTML = [
+        metric(t("mHeight"), num(state.height, 0), tip ? "mempool.space" : "—"),
+        metric(t("mHash"), num(eh(state.hashrateHs), 2) + " EH/s", state.sources.hashrate ? "live" : "snapshot"),
+        metric(t("chainHashprice"), hp ? money(hp, 2) : "—", "USD / PH / day"),
+        metric(t("chainSats"), state.hashrateHs ? num(satsPerThDay(), 0) : "—", "sat / TH / day")
+      ].join("");
+    }
+    const adj = state.adjustment;
+    if ($("adjBody")) {
+      $("adjBody").innerHTML = adj ? [
+        "<p>" + t("adjProgress") + ": <b>" + num(adj.progressPercent, 1) + "%</b></p>",
+        "<p>" + t("adjChange") + ": <b>" + (adj.difficultyChange >= 0 ? "+" : "") + num(adj.difficultyChange, 2) + "%</b></p>",
+        "<p>" + t("adjRemain") + ": <b>" + num(adj.remainingBlocks, 0) + "</b></p>",
+        "<p>" + t("adjEta") + ": <b>" + (adj.estimatedRetargetDate ? new Date(adj.estimatedRetargetDate).toLocaleString(document.documentElement.lang || "en", { hour12: false }) : "—") + "</b></p>",
+        "<p>" + t("adjPrev") + ": <b>" + (adj.previousRetarget >= 0 ? "+" : "") + num(adj.previousRetarget, 2) + "%</b></p>",
+        "<p>" + t("adjPace") + ": <b>" + num((adj.adjustedTimeAvg || adj.timeAvg || 0) / 60000, 2) + " min</b></p>"
+      ].join("") : "<p>" + t("chainUnavailable") + "</p>";
+    }
+    const pool = state.mempool;
+    if ($("mempoolBody")) {
+      $("mempoolBody").innerHTML = pool ? [
+        "<p>" + t("mempoolCount") + ": <b>" + num(pool.count, 0) + "</b></p>",
+        "<p>" + t("mempoolSize") + ": <b>" + num(pool.vsize / 1e6, 2) + " MB</b></p>",
+        "<p>" + t("mempoolFees") + ": <b>" + num(pool.total_fee / 1e8, 4) + " BTC</b></p>",
+        "<p>" + t("feeFast") + ": <b>" + state.fees.fastestFee + " sat/vB</b></p>"
+      ].join("") : "<p>" + t("chainUnavailable") + "</p>";
+    }
+    if ($("blockTable")) {
+      if (!state.blocks.length) {
+        $("blockTable").innerHTML = "<tbody><tr><td>" + t("chainUnavailable") + "</td></tr></tbody>";
+      } else {
+        $("blockTable").innerHTML = "<thead><tr><th>" + t("blockHeight") + "</th><th>" + t("blockTime") + "</th><th>" + t("blockPool") + "</th><th>" + t("blockTx") + "</th><th>" + t("blockFees") + "</th><th>" + t("blockReward") + "</th></tr></thead><tbody>" +
+          state.blocks.slice(0, 8).map((b) => {
+            const extra = b.extras || {};
+            const poolName = extra.pool && extra.pool.name ? String(extra.pool.name).replace(/[&<>"]/g, "") : "—";
+            const fees = extra.totalFees != null ? num(extra.totalFees / 1e8, 4) + " BTC" : "—";
+            const reward = extra.reward != null ? num(extra.reward / 1e8, 4) + " BTC" : "—";
+            const when = b.timestamp ? new Date(b.timestamp * 1000).toLocaleString(document.documentElement.lang || "en", { hour12: false }) : "—";
+            return "<tr><td><a href=\"https://mempool.space/block/" + b.height + "\" target=\"_blank\" rel=\"noopener\">" + num(b.height, 0) + "</a></td><td>" + when + "</td><td>" + poolName + "</td><td>" + (b.tx_count != null ? num(b.tx_count, 0) : "—") + "</td><td>" + fees + "</td><td>" + reward + "</td></tr>";
+          }).join("") + "</tbody>";
+      }
+    }
+  }
+
+  function renderEconomics() {
+    if (!$("econTable")) return;
+    const hp = hashpriceUsdPerPhDay();
+    if ($("hashpriceTicker")) {
+      $("hashpriceTicker").innerHTML = [
+        metric(t("chainHashprice"), hp ? money(hp, 2) : "—", "USD / PH / day"),
+        metric(t("chainSats"), state.hashrateHs ? num(satsPerThDay(), 0) : "—", "sat / TH / day"),
+        metric("BTC", money(state.prices.bitcoin, 2), state.sources.price ? "CoinGecko" : "snapshot"),
+        metric(t("mDiff"), num(diffT(state.difficulty), 2) + " T", state.sources.hashrate ? "live" : "snapshot")
+      ].join("");
+    }
+    $("econTable").innerHTML = "<thead><tr><th>" + t("econMachine") + "</th><th>" + t("econGross") + "</th><th>" + t("econKwh") + "</th><th>" + t("econBreak") + "</th><th>" + t("econNet") + "</th></tr></thead><tbody>" +
+      D.MINERS.map((m) => {
+        const gross = coinRevenueUsd(m);
+        const kwhDay = (m.powerW / 1000) * 24;
+        const breakEven = kwhDay > 0 ? (gross * 0.98) / kwhDay : 0;
+        const net = minerPnl(m, 0.07).net;
+        return "<tr><td>" + m.name + "</td><td>" + money(gross, 2) + "</td><td>" + num(kwhDay, 2) + "</td><td>" + money(breakEven, 3) + "/kWh</td><td class=\"" + (net >= 0 ? "pos" : "neg") + "\">" + money(net, 2) + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+
+  async function fetchChainWatch() {
+    const jobs = {
+      blocks: fetchJson("https://mempool.space/api/v1/blocks"),
+      adjustment: fetchJson("https://mempool.space/api/v1/difficulty-adjustment"),
+      mempool: fetchJson("https://mempool.space/api/mempool")
+    };
+    const keys = Object.keys(jobs);
+    const settled = await Promise.allSettled(keys.map((k) => withTimeout(jobs[k], TIMEOUT + 4000)));
+    const got = {};
+    keys.forEach((k, i) => { got[k] = settled[i].status === "fulfilled" ? settled[i].value : null; });
+    let ok = false;
+    if (Array.isArray(got.blocks) && got.blocks.length && got.blocks[0].height) {
+      state.blocks = got.blocks;
+      state.height = Number(got.blocks[0].height) || state.height;
+      state.tipTime = Number(got.blocks[0].timestamp) || state.tipTime;
+      if (got.blocks[0].difficulty) state.difficulty = Number(got.blocks[0].difficulty) || state.difficulty;
+      ok = true;
+    }
+    if (got.adjustment && got.adjustment.remainingBlocks != null) {
+      state.adjustment = got.adjustment;
+      ok = true;
+    }
+    if (got.mempool && got.mempool.count != null) {
+      state.mempool = got.mempool;
+      ok = true;
+    }
+    if (ok) {
+      state.chainLive = true;
+      state.chainStale = false;
+      state.chainUpdatedAt = Date.now();
+    } else if (state.chainUpdatedAt) {
+      state.chainStale = true;
+    }
+    renderChain();
+    renderEconomics();
+    return ok;
+  }
+
   function renderAll() {
     renderTicker();
     renderFees();
     renderChart();
     renderPools();
     renderPrices();
+    renderChain();
+    renderEconomics();
     renderFilters();
     renderMiners();
     renderPlans();
@@ -907,8 +1066,6 @@
     renderInfra();
     renderAcademy();
     renderSolo();
-    fillSimMiner();
-    renderSimStats();
     renderSyncBar();
     setLivePill();
   }
@@ -952,15 +1109,11 @@
     });
     $("soloCalc").addEventListener("click", renderSolo);
     $("soloDraw").addEventListener("click", drawSolo);
-    $("simStart").addEventListener("click", startSim);
-    $("simStop").addEventListener("click", stopSim);
-    $("simMiner").addEventListener("change", applySimMiner);
     $("glossList").addEventListener("click", (e) => {
       const term = e.target.closest(".term");
       if (term) term.classList.toggle("is-open");
     });
     document.addEventListener("nexa:lang", () => renderAll());
-    $("simLog").textContent = t("simIdle");
   }
 
   async function boot() {
@@ -977,15 +1130,13 @@
     }).catch(() => {
       if (!I.isManual()) I.apply(I.pickBrowser());
     });
-    fillSimMiner();
     await fetchLiveBlockchainData();
+    await fetchChainWatch();
     await localePromise;
     renderAll();
-    if (!state.simBooted) {
-      state.simBooted = true;
-      startSim();
-    }
     setInterval(() => { fetchLiveBlockchainData(); }, HOUR_MS);
+    setInterval(() => { fetchChainWatch(); }, 60000);
+    setInterval(renderChainAge, 1000);
     setInterval(renderSyncBar, 30000);
   }
 
