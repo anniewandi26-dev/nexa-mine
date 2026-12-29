@@ -29,7 +29,6 @@
     updatedAt: null,
     nextRefreshAt: null,
     stale: false,
-    fx: Object.assign({}, D.SNAPSHOT.fx),
     currency: "USD",
     country: "",
     kwh: 0.07,
@@ -95,16 +94,15 @@
 
   function eh(hs) { return hs / 1e18; }
   function diffT(d) { return d / 1e12; }
-  function fxRate() { return state.fx[state.currency] || 1; }
   function money(usd, digits) {
-    const v = usd * fxRate();
+    const v = Number(usd) || 0;
     const d = digits == null ? (Math.abs(v) >= 100 ? 0 : 2) : digits;
     try {
       return new Intl.NumberFormat(document.documentElement.lang || "en", {
-        style: "currency", currency: state.currency, maximumFractionDigits: d
+        style: "currency", currency: "USD", maximumFractionDigits: d
       }).format(v);
     } catch (e) {
-      return state.currency + " " + v.toFixed(d);
+      return "USD " + v.toFixed(d);
     }
   }
   function num(n, d) {
@@ -200,8 +198,7 @@
       doge: fetchJson("https://api.blockchair.com/dogecoin/stats"),
       alph: fetchJson("https://backend.mainnet.alephium.org/infos/supply"),
       alphHash: fetchJson("https://node.mainnet.alephium.org/infos/current-hashrate"),
-      reward: fetchJson("https://mempool.space/api/v1/mining/reward-stats/144"),
-      fx: fetchJson("https://open.er-api.com/v6/latest/USD")
+      reward: fetchJson("https://mempool.space/api/v1/mining/reward-stats/144")
     };
 
     const keys = Object.keys(jobs);
@@ -266,8 +263,6 @@
         state.avgFeeBtc = Number(got.reward.totalFee || 0) / blocks / 1e8;
       }
     }
-    if (got.fx && got.fx.rates) state.fx = Object.assign({}, state.fx, got.fx.rates);
-
     const coreLive = !!(got.hashrate && got.hashrate.currentHashrate && got.height && /^\d+$/.test(got.height) && got.price && got.price.bitcoin);
     if (coreLive) {
       state.live = true;
@@ -373,7 +368,6 @@
       ["ALPH", state.prices.alephium]
     ];
     $("pricePills").innerHTML = rows.map((r) => `<span>${r[0]} ${money(r[1], r[1] < 1 ? 4 : 2)}</span>`).join("");
-    $("currencyChip").textContent = state.currency + (state.country ? " · " + state.country : "");
   }
 
   function visibleMiners() {
@@ -413,8 +407,8 @@
         <div class="meta">${m.brand} · ${m.coins} · ${m.efficiency}</div>
         <h3>${m.name}</h3>
         <div class="spec-row">
-          <div><span class="meta">Hashrate</span><b>${m.hashrate} ${m.unit}</b></div>
-          <div><span class="meta">Power</span><b>${num(m.powerW, 0)} W</b></div>
+          <div><span class="meta">${t("hashLabel")}</span><b>${m.hashrate} ${m.unit}</b></div>
+          <div><span class="meta">${t("powerLabel")}</span><b>${num(m.powerW, 0)} W</b></div>
           <div><span class="meta">${t("indicative")}</span><b>${money(m.priceUsd, 0)}</b></div>
         </div>
         <div class="pnl ${net >= 0 ? "pos" : "neg"}">${t("dayNet")}: ${money(net, 2)} · ${t("dayPower")}: ${money(power, 2)}</div>
@@ -449,7 +443,7 @@
       <div class="review-block"><h3>${t("powerReq")}</h3><p>${r.power}</p></div>
       <div class="review-block"><h3>${t("chips")}</h3><p>${r.chips}</p></div>
       <div class="review-block"><h3>${t("deploy")}</h3><p>${r.deploy}</p></div>
-      <div class="review-block"><h3>4 · Pros & cons</h3>
+      <div class="review-block"><h3>${t("prosCons")}</h3>
         <div class="proscons">
           <div><b>${t("pros")}</b><ul>${r.pros.map((x) => `<li>${x}</li>`).join("")}</ul></div>
           <div><b>${t("cons")}</b><ul>${r.cons.map((x) => `<li>${x}</li>`).join("")}</ul></div>
@@ -507,8 +501,8 @@
     $("diyStats").innerHTML = [
       metric(t("capex"), money(tot.capex, 0), tot.lines.length + " lines"),
       metric(t("monthlyPower"), money(tot.monthlyPower, 0), num(tot.watts / 1000, 2) + " kW"),
-      metric(t("monthlyNet"), money(tot.monthlyNet, 0), "30d model"),
-      metric(t("dayGross"), money(tot.lines.reduce((s, r) => s + r.g, 0), 2), "before power")
+      metric(t("monthlyNet"), money(tot.monthlyNet, 0), t("model30")),
+      metric(t("dayGross"), money(tot.lines.reduce((s, r) => s + r.g, 0), 2), t("beforePower"))
     ].join("");
     $("diyPreview").textContent = buildExport(tot);
   }
@@ -553,9 +547,9 @@
   function renderCalc() {
     const c = currentCalc();
     $("calcOut").innerHTML = [
-      metric(t("dayGross"), money(c.afterFee, 2), "after pool fee"),
+      metric(t("dayGross"), money(c.afterFee, 2), t("afterPool")),
       metric(t("dayPower"), money(c.powerCost, 2), c.kwh + " $/kWh"),
-      metric(t("dayNet"), money(c.net, 2), c.net >= 0 ? "profitable on this model" : "loss on this model"),
+      metric(t("dayNet"), money(c.net, 2), c.net >= 0 ? t("modelProfit") : t("modelLoss")),
       metric(t("payback"), Number.isFinite(c.payback) ? num(c.payback, 0) + " " + t("days") : t("never"), money(c.price, 0))
     ].join("");
     const rates = [];
@@ -591,7 +585,7 @@
   function renderAcademy() {
     $("stepList").innerHTML = D.STEPS.map((s, i) => `<article class="card step"><div class="step-no">${s.n}</div><div>${photoTag(D.PHOTOS.steps[i].src, s.title, D.PHOTOS.steps[i].caption)}<h3>${s.title}</h3><p class="rich">${s.body}</p></div></article>`).join("");
     $("glossList").innerHTML = D.GLOSSARY.map((g, i) => `<article class="term" data-term="${i}">${photoTag(D.PHOTOS.glossary[i].src, g.term, D.PHOTOS.glossary[i].caption)}<h3>${g.term}</h3><p>${g.body}</p></article>`).join("");
-    $("checkList").innerHTML = D.CHECKS.map((c, i) => `<article class="check-item"><span class="tag ${c.tag}">${c.tag === "good" ? "KEEP" : "REJECT"}</span>${photoTag(D.PHOTOS.checks[i].src, c.title, D.PHOTOS.checks[i].caption)}<div><b>${c.title}</b><p class="rich">${c.body}</p></div></article>`).join("");
+    $("checkList").innerHTML = D.CHECKS.map((c, i) => `<article class="check-item"><span class="tag ${c.tag}">${c.tag === "good" ? t("keepTag") : t("rejectTag")}</span>${photoTag(D.PHOTOS.checks[i].src, c.title, D.PHOTOS.checks[i].caption)}<div><b>${c.title}</b><p class="rich">${c.body}</p></div></article>`).join("");
     $("logTable").innerHTML = `<thead><tr><th>${t("logCode")}</th><th>${t("meaning")}</th><th>${t("action")}</th></tr></thead><tbody>` +
       D.LOGS.map((l) => `<tr><td><code>${l.code}</code></td><td>${l.meaning}</td><td>${l.action}</td></tr>`).join("") + "</tbody>";
   }
@@ -943,9 +937,11 @@
     $("liveLabel").textContent = t("liveSync");
     const localePromise = I.detectLocale().then((loc) => {
       state.country = loc.country || "";
-      state.currency = loc.currency || "USD";
-      I.apply(loc.lang || "en");
-    }).catch(() => {});
+      state.currency = "USD";
+      if (!I.isManual()) I.apply(loc.lang || "en");
+    }).catch(() => {
+      if (!I.isManual()) I.apply(I.pickBrowser());
+    });
     fillSimMiner();
     await fetchLiveBlockchainData();
     await localePromise;

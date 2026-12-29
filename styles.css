@@ -138,13 +138,23 @@ button, input, select, textarea { font: inherit; }
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.live-pill, .lang-select, .currency-chip {
+.live-pill, .lang-select {
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--text);
   border-radius: 999px;
   padding: 7px 11px;
   font-size: 0.78rem;
+}
+.lang-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lang-select {
+  min-width: 148px;
+  max-width: 190px;
 }
 .live-pill {
   display: inline-flex;

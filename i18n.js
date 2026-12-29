@@ -1,5 +1,5 @@
-/* NEXA MINE · 36-language engine, IP language/currency hint, RTL, FX-ready locale map.
-   IP addresses are never displayed or written to storage. */
+/* NEXA MINE · 36-language engine. Opening language follows IP country.
+   Manual selection works for the current visit. IP addresses are never displayed or stored. */
 (function (global) {
   const LANGS = [
     { code: "en", native: "English", dir: "ltr" },
@@ -42,17 +42,26 @@
 
   const COUNTRY_LANG = {
     US:"en", GB:"en", AU:"en", NZ:"en", IE:"en", CA:"en", SG:"en", PH:"tl", ZA:"en", NG:"en", KE:"sw",
-    CN:"zh", TW:"zh-TW", HK:"zh-TW", MO:"zh-TW", JP:"ja", KR:"ko",
+    GH:"en", UG:"sw", TZ:"sw", ZW:"en", ZM:"en", MW:"en", BW:"en", NA:"en", SL:"en", LR:"en", GM:"en",
+    JM:"en", TT:"en", BB:"en", BS:"en", BZ:"en", GY:"en", AG:"en", DM:"en", GD:"en", KN:"en", LC:"en", VC:"en",
+    PG:"en", FJ:"en", SB:"en", VU:"en", WS:"en", TO:"en", KI:"en", NR:"en", TV:"en", PW:"en", FM:"en", MH:"en",
+    MT:"en", GI:"en", IM:"en", JE:"en", GG:"en", KY:"en", BM:"en", VG:"en", AI:"en", MS:"en", TC:"en", FK:"en",
+    GU:"en", AS:"en", MP:"en", VI:"en", PR:"es",
+    CN:"zh", TW:"zh-TW", HK:"zh-TW", MO:"zh-TW", JP:"ja", KR:"ko", KP:"ko",
     ES:"es", MX:"es", AR:"es", CO:"es", CL:"es", PE:"es", VE:"es", EC:"es", UY:"es", BO:"es", PY:"es", CR:"es", PA:"es", GT:"es", DO:"es", CU:"es",
-    FR:"fr", BE:"nl", CH:"de", LU:"fr", MC:"fr",
+    HN:"es", SV:"es", NI:"es", GQ:"es", AD:"es",
+    FR:"fr", BE:"nl", CH:"de", LU:"fr", MC:"fr", CI:"fr", SN:"fr", ML:"fr", BF:"fr", NE:"fr", TG:"fr", BJ:"fr",
+    GA:"fr", CG:"fr", CD:"fr", CM:"fr", MG:"fr", HT:"fr", GN:"fr", TD:"fr", CF:"fr", DJ:"fr", KM:"fr", BI:"fr", RW:"fr",
+    GF:"fr", GP:"fr", MQ:"fr", RE:"fr", YT:"fr", NC:"fr", PF:"fr", WF:"fr", PM:"fr", BL:"fr", MF:"fr",
     DE:"de", AT:"de", LI:"de",
-    IT:"it", SM:"it", PT:"pt", BR:"pt", AO:"pt", MZ:"pt",
+    IT:"it", SM:"it", VA:"it", PT:"pt", BR:"pt", AO:"pt", MZ:"pt", CV:"pt", GW:"pt", ST:"pt", TL:"pt",
     RU:"ru", BY:"ru", KZ:"ru", KG:"ru",
-    SA:"ar", AE:"ar", EG:"ar", QA:"ar", KW:"ar", BH:"ar", OM:"ar", JO:"ar", IQ:"ar", MA:"ar", DZ:"ar", TN:"ar", LY:"ar", LB:"ar", YE:"ar",
+    SA:"ar", AE:"ar", EG:"ar", QA:"ar", KW:"ar", BH:"ar", OM:"ar", JO:"ar", IQ:"ar", MA:"ar", DZ:"ar", TN:"ar", LY:"ar", LB:"ar", YE:"ar", SY:"ar", SD:"ar", MR:"ar", PS:"ar", EH:"ar",
     IL:"he", IR:"fa", AF:"fa",
-    IN:"hi", BD:"bn", ID:"id", MY:"ms", TH:"th", VN:"vi", TR:"tr", PL:"pl", NL:"nl", SE:"sv", UA:"uk",
-    CZ:"cs", SK:"cs", RO:"ro", HU:"hu", GR:"el", CY:"el", DK:"da", FI:"fi", NO:"no", BG:"bg",
-    PK:"ur", TZ:"sw", UG:"sw"
+    IN:"hi", BD:"bn", ID:"id", MY:"ms", BN:"ms", TH:"th", VN:"vi", TR:"tr", PL:"pl", NL:"nl", SR:"nl", AW:"nl", CW:"nl", SX:"nl",
+    SE:"sv", AX:"sv", UA:"uk",
+    CZ:"cs", SK:"cs", RO:"ro", MD:"ro", HU:"hu", GR:"el", CY:"el", DK:"da", FO:"da", GL:"da", FI:"fi", NO:"no", BG:"bg",
+    PK:"ur"
   };
 
   const COUNTRY_CCY = {
@@ -82,7 +91,7 @@
     poolTitle: "Pool share · last 7 days",
     poolLegend: "Share is estimated from blocks found, not from a private hashrate report. Unknown blocks are kept visible so the picture stays honest.",
     priceTitle: "Live coin prices used by every calculator",
-    priceNote: "Prices come from CoinGecko’s public simple-price endpoint. Local currency conversion uses a public FX snapshot and never stores your IP address.",
+    priceNote: "Coin prices come from CoinGecko’s public simple-price endpoint and are shown in US dollars. Your IP address is never stored or displayed.",
     simTitle: "AI mining console",
     simLead: "After this console starts, the page script drives the room view: rig motion, hashrate jitter, and share rolls. This is an operations display, not a revenue dashboard.",
     opsKicker: "AI duty desk", opsLive: "AI watch running", opsIdle: "AI watch stopped", opsDuty: "AI duty",
@@ -111,6 +120,7 @@
     soloHash: "Solo hashrate", soloUnit: "Unit", soloCalc: "Calculate real odds", soloDraw: "Draw one simulated day",
     hwTitle: "Hardware and pricing library",
     hwLead: "Twelve working machines, from a 17-watt desktop lottery miner to hydro and immersion flagships. Open any card for power, chip layout, deployment, pros and cons, and a live daily P&L.",
+    hwPriceNote: "Hardware figures are indicative USD desk quotes from public listings checked on 29 Dec 2026. They are not a live checkout price. Seller, condition, shipping, and tax change the invoice. Daily net and daily power are calculated from live coin price, live difficulty, each machine’s watts, and the default $0.07/kWh electricity assumption.",
     planTitle: "Mining plans and hosting",
     planLead: "Four budget bands, each with power work, networking, exhaust, noise control, and a realistic operating-cost sheet. Then build a dream farm and export the bill of materials.",
     diyTitle: "Dream farm DIY sheet",
@@ -133,13 +143,16 @@
     checkTitle: "Used-miner inspection · 10-point red/black list",
     logTitle: "Kernel log error decoder",
     footerDisc: "NEXA MINE is an educational intelligence desk. Mining can lose money. Electricity contracts, import rules, noise bylaws, and tax treatment differ by country. Nothing here is financial, legal, or electrical advice. Verify every quote, breaker size, and pool address before you spend money.",
-    footerSrc: "Live sources: mempool.space mining and fee APIs, CoinGecko public prices, optional Kaspa/Litecoin/Dogecoin/Alephium public stats, and a dated on-chain snapshot for fallback. IP lookup is used only to suggest language and currency, and the address itself is never shown or stored.",
+    footerSrc: "Live sources: mempool.space mining and fee APIs, CoinGecko public prices, optional Kaspa/Litecoin/Dogecoin/Alephium public stats, and a dated on-chain snapshot for fallback. Every amount on this page is shown in US dollars. IP lookup is used only to choose the opening language. The address itself is never shown or stored. You can change the language at any time.",
     photoNote: "Photographs are real, freely licensed images from Wikimedia Commons. Captions say what each photo actually shows. Older machines are used as visual references when a current SKU has no reusable photo.",
     close: "Close",
     liveOn: "LIVE ON-CHAIN API", liveSnap: "SNAPSHOT FALLBACK", liveSync: "SYNCING",
     mHash: "Network hashrate", mDiff: "Difficulty", mHeight: "Block height", mHalve: "Next halving", mBlocks: "Blocks remaining", mDays: "Est. days", mIssue: "Daily subsidy",
     feeFast: "Fastest fee", feeHalf: "30-min fee", feeHour: "1-hour fee", feeEcon: "Economy fee", dailyIssue: "Daily issuance",
-    blocks: "blocks", share: "share", viewReview: "Open deep review", indicative: "Indicative quote",
+    blocks: "blocks", share: "share", viewReview: "Open deep review", indicative: "Indicative USD",
+    hashLabel: "Hashrate", powerLabel: "Power", prosCons: "4 · Pros & cons", keepTag: "KEEP", rejectTag: "REJECT",
+    afterPool: "after pool fee", modelProfit: "profitable on this model", modelLoss: "loss on this model",
+    beforePower: "before power", model30: "30-day model",
     dayGross: "Daily gross", dayPower: "Daily power", dayNet: "Daily net", payback: "Payback", never: "No payback",
     filterAll: "All", filterDesk: "Desktop", filterAir: "Air SHA-256", filterHydro: "Hydro", filterScrypt: "Scrypt", filterKas: "Kaspa", filterAlph: "Alephium",
     powerReq: "1 · Hardware specs and power", chips: "2 · Chips and internal layout", deploy: "3 · Real deployment advice", pros: "Pros", cons: "Cons", livePnl: "5 · Live daily P&L", summary: "Desk verdict",
@@ -181,7 +194,7 @@
       poolTitle: "矿池占比 · 近 7 天",
       poolLegend: "占比按出块数量估算，不是矿池自己报的算力。未知出块也会显示，避免画面被粉饰。",
       priceTitle: "所有计算器共用的实时币价",
-      priceNote: "价格来自 CoinGecko 公开报价。本币换算使用公开汇率快照，并且不会显示或存储你的 IP。",
+      priceNote: "币价来自 CoinGecko 公开报价，页面一律以美元显示。不会显示或存储你的 IP。",
       simTitle: "AI 自动挖矿台",
       simLead: "进入本台后，页面脚本会自动推进机房画面：机组转动、算力波动、份额滚动。这是运维显示，不是收益看板。",
       opsKicker: "AI 挖矿台", opsLive: "AI 自动挖矿中", opsIdle: "AI 值守已停止", opsDuty: "AI 值守",
@@ -210,6 +223,7 @@
       soloHash: "独立算力", soloUnit: "单位", soloCalc: "计算真实概率", soloDraw: "模拟抽取一天",
       hwTitle: "设备与报价库",
       hwLead: "十二款在用设备，从十几瓦的桌面彩票矿机到液冷旗舰。打开任意卡片，可看供电、芯片布局、部署建议、优缺点和实时日收益。",
+      hwPriceNote: "设备价格是 2026 年 12 月 29 日核对过的公开挂牌美元参考价，不是实时结账价。卖家、成色、运费和税费会改变最终账单。日净利和日电费按实时币价、实时难度、机器功耗，以及默认每度 0.07 美元电价计算。",
       planTitle: "挖矿方案与托管",
       planLead: "四档预算，每档都写清电力改造、网络、排风降噪和真实运营成本。然后组装梦幻矿场并导出配置单。",
       diyTitle: "我的梦幻矿场 DIY 配置单",
@@ -232,13 +246,16 @@
       checkTitle: "二手矿机验机 · 十项红黑榜",
       logTitle: "内核日志报错解读",
       footerDisc: "NEXA MINE 是教育向情报台。挖矿可能亏钱。电价合同、进口规则、噪音条例和税务处理因国家而异。本页不构成投资、法律或电气建议。花钱前请核实报价、空开规格和矿池地址。",
-      footerSrc: "实时来源：mempool.space 挖矿与手续费接口、CoinGecko 公开价格、可选的 Kaspa/莱特币/狗狗币/Alephium 公开统计，以及带日期的链上快照兜底。IP 查询只用于建议语言和货币，地址本身不会显示或存储。",
+      footerSrc: "实时来源：mempool.space 挖矿与手续费接口、CoinGecko 公开价格、可选的 Kaspa/莱特币/狗狗币/Alephium 公开统计，以及带日期的链上快照兜底。本页所有金额都以美元显示。IP 查询只用于决定打开时的语言，地址本身不会显示或存储。你可以随时手动改语言。",
       photoNote: "页面照片均为 Wikimedia Commons 上可合法复用的真实摄影。图注写明照片实际拍到的内容。若某款现售机型没有可复用实拍，会用同类型真实设备照片作参考，并在图注中说明。",
       close: "关闭",
       liveOn: "LIVE ON-CHAIN API", liveSnap: "快照容灾", liveSync: "同步中",
       mHash: "全网算力", mDiff: "当前难度", mHeight: "区块高度", mHalve: "下次减半", mBlocks: "剩余区块", mDays: "预计天数", mIssue: "每日补贴",
       feeFast: "最快确认费", feeHalf: "半小时费", feeHour: "一小时费", feeEcon: "经济档", dailyIssue: "每日产出",
-      blocks: "块", share: "占比", viewReview: "查看深度测评", indicative: "参考报价",
+      blocks: "块", share: "占比", viewReview: "查看深度测评", indicative: "美元参考价",
+      hashLabel: "算力", powerLabel: "功耗", prosCons: "4 · 优点与缺点", keepTag: "保留", rejectTag: "淘汰",
+      afterPool: "扣除矿池费后", modelProfit: "按此模型可盈利", modelLoss: "按此模型亏损",
+      beforePower: "未扣电费", model30: "30 天模型",
       dayGross: "日毛利", dayPower: "日电费", dayNet: "日净利", payback: "回本", never: "无法回本",
       filterAll: "全部", filterDesk: "桌面", filterAir: "风冷 SHA-256", filterHydro: "液冷", filterScrypt: "Scrypt", filterKas: "Kaspa", filterAlph: "Alephium",
       powerReq: "1 · 硬件规格与供电", chips: "2 · 芯片与内部结构", deploy: "3 · 真实部署建议", pros: "优点", cons: "缺点", livePnl: "5 · 实时日收益", summary: "台面结论",
@@ -404,7 +421,15 @@
     }, UI[code] || {}));
   });
 
+  if (global.NEXA_PACKS) {
+    Object.keys(global.NEXA_PACKS).forEach((code) => {
+      if (!code || code === "en" || !LANGS.some((l) => l.code === code)) return;
+      STRINGS[code] = pack(Object.assign({}, STRINGS[code] || {}, global.NEXA_PACKS[code]));
+    });
+  }
+
   let current = "en";
+  let manualLang = false;
 
   function t(key) {
     return (STRINGS[current] && STRINGS[current][key]) || en[key] || key;
@@ -427,7 +452,10 @@
     const sel = document.getElementById("langSelect");
     if (!sel) return;
     sel.innerHTML = LANGS.map((l) => `<option value="${l.code}">${l.native}</option>`).join("");
-    sel.addEventListener("change", () => apply(sel.value));
+    sel.addEventListener("change", () => {
+      manualLang = true;
+      apply(sel.value);
+    });
   }
 
   async function fetchJson(url, ms) {
@@ -442,36 +470,50 @@
     }
   }
 
-  function pickLang(country, browserLang) {
+  function normalizeLang(raw) {
+    const value = String(raw || "").replace("_", "-").trim();
+    if (!value) return "";
+    const lower = value.toLowerCase();
+    if (lower.startsWith("zh-tw") || lower.startsWith("zh-hk") || lower.startsWith("zh-mo") || lower === "zh-hant") return "zh-TW";
+    if (lower.startsWith("zh")) return "zh";
+    if (lower.startsWith("nb") || lower.startsWith("nn")) return "no";
+    if (lower.startsWith("fil") || lower.startsWith("tl")) return "tl";
+    const exact = LANGS.find((l) => l.code.toLowerCase() === lower);
+    if (exact) return exact.code;
+    const short = lower.slice(0, 2);
+    const hit = LANGS.find((l) => l.code === short);
+    return hit ? hit.code : "";
+  }
+
+  function pickBrowser() {
+    return normalizeLang(navigator.language || "en") || "en";
+  }
+
+  function pickLang(country, ipLang, browserLang) {
     if (country && COUNTRY_LANG[country]) return COUNTRY_LANG[country];
-    const raw = (browserLang || "en").replace("_", "-");
-    if (raw.toLowerCase().startsWith("zh-tw") || raw.toLowerCase().startsWith("zh-hk")) return "zh-TW";
-    const short = raw.slice(0, 2).toLowerCase();
-    if (LANGS.some((l) => l.code === short)) return short;
-    if (LANGS.some((l) => l.code === raw)) return raw;
-    return "en";
+    const fromIp = normalizeLang(ipLang);
+    if (fromIp) return fromIp;
+    return normalizeLang(browserLang) || "en";
   }
 
   async function detectLocale() {
     let country = "";
-    let currency = "USD";
+    let ipLang = "";
     try {
       const a = await fetchJson("https://ipapi.co/json/", 4000);
       country = a && a.country_code ? String(a.country_code).toUpperCase() : "";
-      currency = a && a.currency ? String(a.currency).toUpperCase() : currency;
+      ipLang = a && a.languages ? String(a.languages).split(",")[0] : "";
     } catch (e1) {
       try {
         const b = await fetchJson("https://ipwho.is/", 4000);
         country = b && b.country_code ? String(b.country_code).toUpperCase() : "";
-        currency = b && b.currency && b.currency.code ? String(b.currency.code).toUpperCase() : currency;
       } catch (e2) {
         country = "";
       }
     }
-    if (country && COUNTRY_CCY[country]) currency = COUNTRY_CCY[country];
-    const lang = pickLang(country, navigator.language || "en");
-    return { country, currency, lang };
+    const lang = pickLang(country, ipLang, navigator.language || "en");
+    return { country, lang };
   }
 
-  global.NEXA_I18N = { LANGS, STRINGS, t, apply, fillSelect, detectLocale, current: () => current };
+  global.NEXA_I18N = { LANGS, STRINGS, t, apply, fillSelect, detectLocale, pickBrowser, isManual: () => manualLang, current: () => current };
 })(window);
