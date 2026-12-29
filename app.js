@@ -858,6 +858,40 @@
     if ($("simStats")) renderSimStats();
   }
 
+  function showHeroAd(index) {
+    const slides = D.HERO_ADS || [];
+    if (!slides.length || !$("heroAdImg")) return;
+    const slide = slides[index % slides.length];
+    const img = $("heroAdImg");
+    img.src = slide.src;
+    img.alt = slide.alt;
+    $("heroAdCaption").textContent = slide.caption;
+    $("heroAdCount").textContent = (index % slides.length + 1) + " / " + slides.length;
+    const next = slides[(index + 1) % slides.length];
+    if (next) {
+      const preload = new Image();
+      preload.src = next.src;
+    }
+  }
+
+  function startHeroAds() {
+    const slides = D.HERO_ADS || [];
+    if (slides.length < 2 || !$("heroAdImg")) return;
+    let index = 0;
+    const fadeMs = 280;
+    showHeroAd(0);
+    setInterval(() => {
+      if (document.hidden) return;
+      const img = $("heroAdImg");
+      img.classList.add("is-fading");
+      setTimeout(() => {
+        index = (index + 1) % slides.length;
+        showHeroAd(index);
+        img.classList.remove("is-fading");
+      }, fadeMs);
+    }, 3000);
+  }
+
   function renderAll() {
     renderTicker();
     renderFees();
@@ -933,6 +967,7 @@
     I.fillSelect();
     I.apply("en");
     bind();
+    startHeroAds();
     renderAll();
     $("liveLabel").textContent = t("liveSync");
     const localePromise = I.detectLocale().then((loc) => {

@@ -42,6 +42,23 @@ img, svg { max-width: 100%; }
 }
 .photo.tall { height: 280px; }
 .photo.hero-shot { height: min(52vw, 420px); margin-top: 18px; }
+.hero-ad { margin: 0; }
+.hero-ad-frame { position: relative; }
+.hero-ad .hero-shot {
+  transition: opacity 0.35s ease;
+}
+.hero-ad .hero-shot.is-fading { opacity: 0; }
+.hero-ad-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.72);
+  color: #f0d7a2;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
 .caption {
   margin: 6px 0 0;
   color: var(--muted);

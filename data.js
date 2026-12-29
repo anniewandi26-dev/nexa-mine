@@ -519,6 +519,29 @@
     }
   };
 
+  const HERO_ADS = [
+    { src: "images/hero-farm.jpg", alt: "A real Bitcoin mining hall with racks of machines and green status lights", caption: "Real Bitcoin mining hall with racks and green status lights. Marko Ahtisaari, CC BY 2.0." },
+    { src: "images/racks-mirabel.jpg", alt: "Rows of ASIC miners in a real mining facility aisle", caption: "Real rack aisle at the Argo Blockchain Mirabel facility, 2018. MikeBogosian, CC BY-SA 4.0." },
+    { src: "images/aerial-hut8.jpg", alt: "Aerial view of a real container mining site", caption: "Real aerial view of the Hut 8 Medicine Hat mining site. Curtis Huisman, CC BY 4.0." },
+    { src: "images/container-hut8.jpg", alt: "Real container mining modules with open sides and racks visible", caption: "Real Hut 8 container modules, with miner racks visible through the open side. Curtis Huisman, CC BY 4.0." },
+    { src: "images/ad-hut8-box2.jpg", alt: "A gravel aisle between Bitfury BlockBox mining units", caption: "Real Bitfury BlockBox AC units at the Hut 8 Medicine Hat site. Curtis Huisman, CC BY 4.0." },
+    { src: "images/antminer-s9.jpg", alt: "A real Antminer S9 running beside its power supply", caption: "Real home Antminer S9 with Bitmain power supply, duct, and wall circuit. Steve Rainwater, CC BY-SA 2.0." },
+    { src: "images/bitmain-miner.jpg", alt: "A real Antminer S9 and Bitmain power supply on a glass table", caption: "Real Antminer S9 and APW power supply laid out on a table. Uijtdewilligen, CC BY-SA 4.0." },
+    { src: "images/hashboard.jpg", alt: "A real Antminer hashboard with heatsinks and ASIC packages", caption: "Real Antminer S9 hashboard, model label visible. John McMaster, CC BY 4.0." },
+    { src: "images/usb-miners.jpg", alt: "Small USB Bitcoin miners plugged into a powered hub", caption: "Real USB Bitcoin miners on a powered hub, with a small desk fan. Someone Not Awful, CC BY-SA 4.0." },
+    { src: "images/ad-usb-rig.jpg", alt: "A USB mining rig with a D-Link hub, USB miners, and a desk fan", caption: "Real USB mining rig: D-Link hub, Block Erupters, an Antminer U2, and a desk fan. Targaryen, CC BY-SA 4.0." },
+    { src: "images/ad-usb-erupter.jpg", alt: "Six USB Bitcoin miners standing in a powered hub", caption: "Real USB Erupter miners in a powered hub beside a monitor. FML, CC0." },
+    { src: "images/pi-miner.jpg", alt: "A Bitmain USB miner plugged into a Raspberry Pi", caption: "Real Bitmain USB miner connected to a Raspberry Pi. Gareth Halfacree, CC BY-SA 2.0." },
+    { src: "images/ad-atech-asic.jpg", alt: "USB ASIC miners with Bitcoin logos plugged into a hub under a clear fan", caption: "Real USB ASIC miners with Bitcoin logos, a clear fan, and a powered hub, photographed at ATechRes in 2013. Mirko Tobias Schäfer, CC BY 2.0." },
+    { src: "images/home-rig.jpg", alt: "An open 2012 Bitcoin mining rig with a graphics card and mining boards", caption: "Real open mining rig photographed in Austria, 2012, with boards, cables, and a graphics card. Gastev, CC BY 2.0." },
+    { src: "images/avalon-a10.jpg", alt: "Real Canaan Avalon air miners shown from intake and fan sides", caption: "Real Canaan AvalonMiner A10 machines, intake side and fan side. Canaan, CC BY-SA 4.0." },
+    { src: "images/avalon-721.jpg", alt: "A real AvalonMiner 721 with the chassis label visible", caption: "Real AvalonMiner 721, chassis label visible. Youwei-han, CC BY-SA 4.0." },
+    { src: "images/ad-avalon6.jpg", alt: "A black Avalon mining machine with a white intake grille", caption: "Real Avalon mining machine, black chassis and white intake grille. Youwei-han, CC BY-SA 4.0." },
+    { src: "images/ad-avalon2.jpg", alt: "A long silver Avalon mining machine with a fan at one end", caption: "Real Avalon mining machine, single module without the controller, fan visible. ngzhang, CC BY-SA 3.0." },
+    { src: "images/immersion-cell.jpg", alt: "Hashboards sitting in a real immersion cooling tank", caption: "Real BiXBiT immersion cell with hashboards inside the tank. Stealth2021, CC BY-SA 4.0." },
+    { src: "images/immersion-rack.jpg", alt: "A pink immersion mining rack with modules installed", caption: "Real BiXBiT mobile immersion rack with modules installed. Stealth2021, CC BY-SA 4.0." }
+  ];
+
   const PHOTOS = {
     hero: {
       src: "images/hero-farm.jpg",
@@ -630,6 +653,6 @@
   };
 
   global.NEXA_DATA = {
-    SNAPSHOT, MINERS, PLANS, COUNTRIES, COOLING, STEPS, GLOSSARY, CHECKS, LOGS, BACKTEST, PHOTOS
+    SNAPSHOT, MINERS, PLANS, COUNTRIES, COOLING, STEPS, GLOSSARY, CHECKS, LOGS, BACKTEST, PHOTOS, HERO_ADS
   };
 })(window);
