@@ -932,3 +932,89 @@ html[dir="rtl"] .drawer {
   width: 0;
   background: linear-gradient(90deg, #8d6a32, #f0d7a2);
 }
+
+html.safari-lock, body.safari-lock { overflow: hidden; }
+.safari-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  place-items: center;
+  padding: 18px;
+}
+.safari-gate.is-on { display: grid; }
+.safari-gate-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.18) saturate(1.08);
+}
+.safari-gate-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 9, 12, 0.28);
+}
+.safari-frame {
+  position: relative;
+  width: min(520px, 100%);
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(232, 237, 242, 0.34);
+  background: rgba(16, 20, 26, 0.52);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.safari-chrome {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  background: rgba(232, 237, 242, 0.12);
+  border-bottom: 1px solid rgba(232, 237, 242, 0.16);
+}
+.safari-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(232, 237, 242, 0.42);
+}
+.safari-dot:nth-child(1) { background: rgba(255, 107, 107, 0.78); }
+.safari-dot:nth-child(2) { background: rgba(255, 176, 32, 0.78); }
+.safari-dot:nth-child(3) { background: rgba(62, 224, 160, 0.78); }
+.safari-url {
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 12, 15, 0.28);
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.safari-body { padding: 18px 18px 20px; }
+.safari-kicker {
+  margin: 0 0 6px;
+  color: var(--copper);
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+.safari-body h2 {
+  margin: 0 0 10px;
+  color: var(--copper-2);
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+.safari-body p {
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.safari-body .safari-hidden-note,
+.safari-body .safari-help { color: var(--muted); }
+.safari-body .btn { margin-top: 6px; }

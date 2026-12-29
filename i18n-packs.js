@@ -1,6 +1,7 @@
 /* NEXA MINE complete UI packs for 35 languages. English stays in i18n.js. */
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "zh": {
+    "safariTitle": "请用 Safari 打开此页面",     "safariLead": "使用 Safari 浏览器打开此页面，可以更有效地操作，并获得更丰富的彩色观感。",     "safariNote": "此页面在 Safari 浏览器中打开后，网站即可正常运行。",     "safariHidden": "此提示在检测到 Safari 时保持隐藏。",     "safariHelp": "如果没有自动打开 Safari，请点下方按钮。这个窗口不会自行关闭。",     "safariOpen": "使用Safari浏览器打开",
     "dirTitle": "主题目录",
     "dirLead": "每个主题单独成页。一次只打开一个工作台，不用在一整页里往下翻。",
     "todayTitle": "今日结论",
@@ -288,6 +289,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "查看深度评测与拆解"
   },
   "zh-TW": {
+    "safariTitle": "請用 Safari 打開此頁面",     "safariLead": "使用 Safari 瀏覽器打開此頁面，可以更有效地操作，並獲得更豐富的彩色觀感。",     "safariNote": "此頁面在 Safari 瀏覽器中打開後，網站即可正常運行。",     "safariHidden": "此提示在偵測到 Safari 時保持隱藏。",     "safariHelp": "如果沒有自動打開 Safari，請點下方按鈕。這個視窗不會自行關閉。",     "safariOpen": "使用Safari瀏覽器打開",
     "dirTitle": "主題目錄",
     "dirLead": "每個主題單獨成頁。一次只打開一個工作台，不用在一整頁裡往下翻。",
     "todayTitle": "今日結論",
@@ -575,6 +577,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "查看深度評測與拆解"
   },
   "ja": {
+    "safariTitle": "このページは Safari で開いてください",     "safariLead": "Safari でこのページを開くと、操作がよりスムーズになり、色の見え方もより豊かになります。",     "safariNote": "このページを Safari で開くと、サイトは正常に動作します。",     "safariHidden": "Safari の使用中、この案内は非表示のままです。",     "safariHelp": "Safari が自動で開かない場合は、下のボタンを使ってください。このウィンドウは自動では閉じません。",     "safariOpen": "Safari で開く",
     "navHome": "ホーム",
     "navChain": "チェーン監視",
     "navEcon": "ハッシュプライス",
@@ -862,6 +865,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "詳細レビューと分解を見る"
   },
   "ko": {
+    "safariTitle": "이 페이지를 Safari에서 여세요",     "safariLead": "Safari 브라우저로 이 페이지를 열면 더 효과적으로 조작할 수 있고, 색감도 더 풍부하게 보입니다.",     "safariNote": "이 페이지를 Safari 브라우저에서 연 뒤에는 사이트가 정상적으로 작동합니다.",     "safariHidden": "Safari를 사용하는 동안 이 안내는 숨겨진 상태로 유지됩니다.",     "safariHelp": "Safari가 자동으로 열리지 않으면 아래 버튼을 누르세요. 이 창은 스스로 닫히지 않습니다.",     "safariOpen": "Safari 브라우저로 열기",
     "navHome": "홈",
     "navChain": "체인 관찰",
     "navEcon": "해시프라이스",
@@ -1149,6 +1153,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "심층 리뷰와 분해 보기"
   },
   "es": {
+    "safariTitle": "Abre esta página en Safari",     "safariLead": "Abrir esta página en Safari permite usarla con más eficacia y ver los colores con más riqueza.",     "safariNote": "Cuando esta página se abre en Safari, el sitio funciona con normalidad.",     "safariHidden": "Este aviso permanece oculto mientras se usa Safari.",     "safariHelp": "Si Safari no se abre solo, usa el botón de abajo. Esta ventana no se cierra por sí misma.",     "safariOpen": "Abrir en Safari",
     "navHome": "Inicio",
     "navChain": "Observar cadena",
     "navEcon": "Hashprice",
@@ -1436,6 +1441,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Ver reseña profunda y desmontaje"
   },
   "fr": {
+    "safariTitle": "Ouvrez cette page dans Safari",     "safariLead": "Ouvrir cette page dans Safari permet de l’utiliser plus efficacement et d’obtenir un rendu des couleurs plus riche.",     "safariNote": "Une fois cette page ouverte dans Safari, le site fonctionne normalement.",     "safariHidden": "Cet avis reste masqué tant que Safari est utilisé.",     "safariHelp": "Si Safari ne s’ouvre pas tout seul, utilisez le bouton ci-dessous. Cette fenêtre ne se ferme pas d’elle-même.",     "safariOpen": "Ouvrir dans Safari",
     "navHome": "Accueil",
     "navChain": "Suivi de chaîne",
     "navEcon": "Hashprice",
@@ -1723,6 +1729,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Voir l’analyse approfondie et le démontage"
   },
   "de": {
+    "safariTitle": "Diese Seite in Safari öffnen",     "safariLead": "Wenn Sie diese Seite in Safari öffnen, lässt sie sich wirksamer bedienen und die Farben wirken voller.",     "safariNote": "Nachdem diese Seite in Safari geöffnet wurde, läuft die Website normal.",     "safariHidden": "Dieser Hinweis bleibt ausgeblendet, solange Safari verwendet wird.",     "safariHelp": "Wenn Safari sich nicht von selbst öffnet, nutzen Sie die Schaltfläche darunter. Dieses Fenster schließt sich nicht von allein.",     "safariOpen": "In Safari öffnen",
     "navHome": "Start",
     "navChain": "Chain-Beobachtung",
     "navEcon": "Hashprice",
@@ -2010,6 +2017,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Tiefenbericht und Zerlegung ansehen"
   },
   "it": {
+    "safariTitle": "Apri questa pagina in Safari",     "safariLead": "Aprire questa pagina in Safari consente di usarla in modo più efficace e di vedere colori più ricchi.",     "safariNote": "Dopo aver aperto questa pagina in Safari, il sito funziona normalmente.",     "safariHidden": "Questo avviso resta nascosto mentre si usa Safari.",     "safariHelp": "Se Safari non si apre da solo, usa il pulsante qui sotto. Questa finestra non si chiude da sola.",     "safariOpen": "Apri in Safari",
     "navHome": "Home",
     "navChain": "Osserva catena",
     "navEcon": "Hashprice",
@@ -2297,6 +2305,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Vedi recensione approfondita e smontaggio"
   },
   "pt": {
+    "safariTitle": "Abra esta página no Safari",     "safariLead": "Abrir esta página no Safari permite usá-la com mais eficácia e ver as cores com mais riqueza.",     "safariNote": "Depois de abrir esta página no Safari, o site funciona normalmente.",     "safariHidden": "Este aviso permanece oculto enquanto o Safari estiver em uso.",     "safariHelp": "Se o Safari não abrir sozinho, use o botão abaixo. Esta janela não se fecha sozinha.",     "safariOpen": "Abrir no Safari",
     "navHome": "Início",
     "navChain": "Observar cadeia",
     "navEcon": "Hashprice",
@@ -2584,6 +2593,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Ver análise aprofundada e desmontagem"
   },
   "ru": {
+    "safariTitle": "Откройте эту страницу в Safari",     "safariLead": "Если открыть эту страницу в Safari, ей удобнее пользоваться и цвета выглядят насыщеннее.",     "safariNote": "После открытия этой страницы в Safari сайт работает нормально.",     "safariHidden": "Это уведомление остаётся скрытым, пока используется Safari.",     "safariHelp": "Если Safari не открылся сам, нажмите кнопку ниже. Это окно само не закрывается.",     "safariOpen": "Открыть в Safari",
     "navHome": "Главная",
     "navChain": "Наблюдение цепи",
     "navEcon": "Hashprice",
@@ -2877,6 +2887,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
 
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "ar": {
+    "safariTitle": "افتح هذه الصفحة في Safari",     "safariLead": "فتح هذه الصفحة في متصفح Safari يجعل التشغيل أكثر فعالية ويعطي الألوان مظهراً أغنى.",     "safariNote": "بعد فتح هذه الصفحة في Safari، يعمل الموقع بشكل طبيعي.",     "safariHidden": "يبقى هذا التنبيه مخفياً أثناء استخدام Safari.",     "safariHelp": "إذا لم يفتح Safari من تلقاء نفسه، استخدم الزر أدناه. هذه النافذة لا تغلق نفسها.",     "safariOpen": "الفتح في Safari",
     "navHome": "الرئيسية",
     "navChain": "مراقبة السلسلة",
     "navEcon": "Hashprice",
@@ -3164,6 +3175,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "اعرض المراجعة المعمّقة والتفكيك"
   },
   "he": {
+    "safariTitle": "פתחו את הדף הזה ב-Safari",     "safariLead": "פתיחת הדף הזה ב-Safari מאפשרת הפעלה יעילה יותר ומראה צבעים עשיר יותר.",     "safariNote": "לאחר פתיחת הדף הזה ב-Safari, האתר פועל כרגיל.",     "safariHidden": "הודעה זו נשארת מוסתרת כל עוד Safari בשימוש.",     "safariHelp": "אם Safari לא נפתח מעצמו, השתמשו בכפתור למטה. החלון הזה לא נסגר מעצמו.",     "safariOpen": "פתיחה ב-Safari",
     "navHome": "בית",
     "navChain": "מעקב שרשרת",
     "navEcon": "Hashprice",
@@ -3451,6 +3463,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "צפו בסקירה מעמיקה ובפירוק"
   },
   "fa": {
+    "safariTitle": "این صفحه را در Safari باز کنید",     "safariLead": "باز کردن این صفحه در Safari کار با آن را مؤثرتر می‌کند و رنگ‌ها را پربارتر نشان می‌دهد.",     "safariNote": "پس از باز شدن این صفحه در Safari، سایت به‌طور عادی کار می‌کند.",     "safariHidden": "این پیام هنگام استفاده از Safari پنهان می‌ماند.",     "safariHelp": "اگر Safari خودبه‌خود باز نشد، از دکمه پایین استفاده کنید. این پنجره خودبه‌خود بسته نمی‌شود.",     "safariOpen": "باز کردن در Safari",
     "navHome": "خانه",
     "navChain": "پایش زنجیره",
     "navEcon": "Hashprice",
@@ -3738,6 +3751,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "بررسی عمیق و کالبدشکافی را ببینید"
   },
   "hi": {
+    "safariTitle": "इस पृष्ठ को Safari में खोलें",     "safariLead": "इस पृष्ठ को Safari ब्राउज़र में खोलने पर संचालन अधिक प्रभावी होता है और रंग अधिक समृद्ध दिखते हैं।",     "safariNote": "इस पृष्ठ को Safari में खोलने के बाद साइट सामान्य रूप से चलती है।",     "safariHidden": "Safari के उपयोग के दौरान यह सूचना छिपी रहती है।",     "safariHelp": "यदि Safari अपने आप नहीं खुलता, तो नीचे दिए बटन का उपयोग करें। यह विंडो अपने आप बंद नहीं होती।",     "safariOpen": "Safari में खोलें",
     "navHome": "होम",
     "navChain": "चेन निगरानी",
     "navEcon": "Hashprice",
@@ -4025,6 +4039,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "गहन समीक्षा और टियरडाउन देखें"
   },
   "bn": {
+    "safariTitle": "এই পৃষ্ঠাটি Safari-তে খুলুন",     "safariLead": "এই পৃষ্ঠাটি Safari ব্রাউজারে খুললে পরিচালনা আরও কার্যকর হয় এবং রঙ আরও সমৃদ্ধ দেখায়।",     "safariNote": "এই পৃষ্ঠাটি Safari-তে খোলার পর সাইটটি স্বাভাবিকভাবে চলে।",     "safariHidden": "Safari ব্যবহারের সময় এই বার্তা লুকানো থাকে।",     "safariHelp": "Safari নিজে থেকে না খুললে নিচের বোতাম ব্যবহার করুন। এই জানালা নিজে থেকে বন্ধ হয় না।",     "safariOpen": "Safari-তে খুলুন",
     "navHome": "হোম",
     "navChain": "চেইন পর্যবেক্ষণ",
     "navEcon": "Hashprice",
@@ -4312,6 +4327,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "গভীর পর্যালোচনা ও টিয়ারডাউন দেখুন"
   },
   "id": {
+    "safariTitle": "Buka halaman ini di Safari",     "safariLead": "Membuka halaman ini di Safari membuat pengoperasian lebih efektif dan tampilan warna lebih kaya.",     "safariNote": "Setelah halaman ini dibuka di Safari, situs berjalan normal.",     "safariHidden": "Pemberitahuan ini tetap tersembunyi selama Safari digunakan.",     "safariHelp": "Jika Safari tidak terbuka sendiri, gunakan tombol di bawah. Jendela ini tidak menutup sendiri.",     "safariOpen": "Buka di Safari",
     "navHome": "Beranda",
     "navChain": "Pantau rantai",
     "navEcon": "Hashprice",
@@ -4599,6 +4615,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Lihat ulasan mendalam dan pembongkaran"
   },
   "ms": {
+    "safariTitle": "Buka halaman ini dalam Safari",     "safariLead": "Membuka halaman ini dalam pelayar Safari membolehkan operasi yang lebih berkesan dan rupa warna yang lebih kaya.",     "safariNote": "Selepas halaman ini dibuka dalam Safari, tapak berjalan seperti biasa.",     "safariHidden": "Notis ini kekal tersembunyi semasa Safari digunakan.",     "safariHelp": "Jika Safari tidak terbuka sendiri, gunakan butang di bawah. Tetingkap ini tidak tertutup sendiri.",     "safariOpen": "Buka dalam Safari",
     "navHome": "Laman utama",
     "navChain": "Pantau rantaian",
     "navEcon": "Hashprice",
@@ -4886,6 +4903,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Lihat ulasan mendalam dan pembongkaran"
   },
   "th": {
+    "safariTitle": "เปิดหน้านี้ใน Safari",     "safariLead": "การเปิดหน้านี้ในเบราว์เซอร์ Safari ทำให้ใช้งานได้มีประสิทธิภาพขึ้น และสีสันดูอิ่มขึ้น",     "safariNote": "หลังจากเปิดหน้านี้ใน Safari แล้ว เว็บไซต์จะทำงานได้ตามปกติ",     "safariHidden": "ข้อความนี้จะถูกซ่อนไว้ขณะใช้ Safari",     "safariHelp": "หาก Safari ไม่เปิดเอง ให้ใช้ปุ่มด้านล่าง หน้าต่างนี้จะไม่ปิดเอง",     "safariOpen": "เปิดใน Safari",
     "navHome": "หน้าแรก",
     "navChain": "ติดตามเชน",
     "navEcon": "Hashprice",
@@ -5173,6 +5191,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "ดูรีวิวเชิงลึกและการถอดประกอบ"
   },
   "vi": {
+    "safariTitle": "Mở trang này bằng Safari",     "safariLead": "Mở trang này bằng Safari giúp thao tác hiệu quả hơn và màu sắc trông phong phú hơn.",     "safariNote": "Sau khi trang này được mở bằng Safari, trang web chạy bình thường.",     "safariHidden": "Thông báo này được giữ ẩn khi đang dùng Safari.",     "safariHelp": "Nếu Safari không tự mở, hãy dùng nút bên dưới. Cửa sổ này không tự đóng.",     "safariOpen": "Mở bằng Safari",
     "navHome": "Trang chủ",
     "navChain": "Theo dõi chuỗi",
     "navEcon": "Hashprice",
@@ -5460,6 +5479,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Xem đánh giá sâu và tháo máy"
   },
   "tr": {
+    "safariTitle": "Bu sayfayı Safari’de açın",     "safariLead": "Bu sayfayı Safari’de açmak kullanımı daha etkili kılar ve renkleri daha zengin gösterir.",     "safariNote": "Bu sayfa Safari’de açıldıktan sonra site normal çalışır.",     "safariHidden": "Safari kullanılırken bu bildirim gizli kalır.",     "safariHelp": "Safari kendiliğinden açılmazsa aşağıdaki düğmeyi kullanın. Bu pencere kendiliğinden kapanmaz.",     "safariOpen": "Safari’de aç",
     "navHome": "Ana sayfa",
     "navChain": "Zincir izleme",
     "navEcon": "Hashprice",
@@ -5747,6 +5767,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Derin inceleme ve sökümü gör"
   },
   "pl": {
+    "safariTitle": "Otwórz tę stronę w Safari",     "safariLead": "Otwarcie tej strony w Safari ułatwia obsługę i daje pełniejszy wygląd kolorów.",     "safariNote": "Po otwarciu tej strony w Safari witryna działa normalnie.",     "safariHidden": "Ten komunikat pozostaje ukryty, gdy używany jest Safari.",     "safariHelp": "Jeśli Safari nie otworzy się samo, użyj przycisku poniżej. To okno nie zamyka się samo.",     "safariOpen": "Otwórz w Safari",
     "navHome": "Start",
     "navChain": "Podgląd łańcucha",
     "navEcon": "Hashprice",
@@ -6037,6 +6058,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
 
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "nl": {
+    "safariTitle": "Open deze pagina in Safari",     "safariLead": "Deze pagina in Safari openen maakt bedienen effectiever en geeft kleuren een rijker beeld.",     "safariNote": "Nadat deze pagina in Safari is geopend, werkt de site normaal.",     "safariHidden": "Deze melding blijft verborgen zolang Safari wordt gebruikt.",     "safariHelp": "Als Safari niet vanzelf opent, gebruik dan de knop hieronder. Dit venster sluit niet vanzelf.",     "safariOpen": "Openen in Safari",
     "navHome": "Home",
     "navChain": "Chain volgen",
     "navEcon": "Hashprice",
@@ -6324,6 +6346,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Diepgaande review en demontage bekijken"
   },
   "sv": {
+    "safariTitle": "Öppna den här sidan i Safari",     "safariLead": "Om du öppnar sidan i Safari blir den enklare att använda och färgerna ser fylligare ut.",     "safariNote": "När sidan har öppnats i Safari fungerar webbplatsen normalt.",     "safariHidden": "Det här meddelandet förblir dolt medan Safari används.",     "safariHelp": "Om Safari inte öppnas av sig själv, använd knappen nedan. Det här fönstret stängs inte av sig självt.",     "safariOpen": "Öppna i Safari",
     "navHome": "Hem",
     "navChain": "Kedjebevakning",
     "navEcon": "Hashprice",
@@ -6611,6 +6634,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Visa djupgranskning och isärtagning"
   },
   "uk": {
+    "safariTitle": "Відкрийте цю сторінку в Safari",     "safariLead": "Якщо відкрити цю сторінку в Safari, нею зручніше користуватися і кольори виглядають насиченіше.",     "safariNote": "Після відкриття цієї сторінки в Safari сайт працює нормально.",     "safariHidden": "Це повідомлення лишається прихованим, доки використовується Safari.",     "safariHelp": "Якщо Safari не відкрився сам, натисніть кнопку нижче. Це вікно саме не закривається.",     "safariOpen": "Відкрити в Safari",
     "navHome": "Головна",
     "navChain": "Спостереження ланцюга",
     "navEcon": "Hashprice",
@@ -6898,6 +6922,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Переглянути глибокий огляд і розбір"
   },
   "cs": {
+    "safariTitle": "Otevřete tuto stránku v Safari",     "safariLead": "Otevření této stránky v Safari usnadní ovládání a barvy budou působit sytěji.",     "safariNote": "Po otevření této stránky v Safari web funguje normálně.",     "safariHidden": "Toto upozornění zůstává skryté, dokud se používá Safari.",     "safariHelp": "Pokud se Safari neotevře samo, použijte tlačítko níže. Toto okno se samo nezavře.",     "safariOpen": "Otevřít v Safari",
     "navHome": "Domů",
     "navChain": "Sledování řetězce",
     "navEcon": "Hashprice",
@@ -7185,6 +7210,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Zobrazit hloubkovou recenzi a rozbor"
   },
   "ro": {
+    "safariTitle": "Deschideți această pagină în Safari",     "safariLead": "Deschiderea acestei pagini în Safari face utilizarea mai eficientă și culorile mai bogate.",     "safariNote": "După deschiderea acestei pagini în Safari, site-ul funcționează normal.",     "safariHidden": "Acest anunț rămâne ascuns cât timp este folosit Safari.",     "safariHelp": "Dacă Safari nu se deschide singur, folosiți butonul de mai jos. Această fereastră nu se închide singură.",     "safariOpen": "Deschide în Safari",
     "navHome": "Acasă",
     "navChain": "Urmărire lanț",
     "navEcon": "Hashprice",
@@ -7472,6 +7498,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Vezi recenzia detaliată și dezasamblarea"
   },
   "hu": {
+    "safariTitle": "Nyissa meg ezt az oldalt Safariban",     "safariLead": "Ha ezt az oldalt Safariban nyitja meg, hatékonyabban kezelhető, és a színek gazdagabbnak látszanak.",     "safariNote": "Miután ezt az oldalt Safariban megnyitotta, a webhely rendesen működik.",     "safariHidden": "Ez a jelzés rejtve marad, amíg a Safari van használatban.",     "safariHelp": "Ha a Safari nem nyílik meg magától, használja az alábbi gombot. Ez az ablak nem záródik be magától.",     "safariOpen": "Megnyitás Safariban",
     "navHome": "Kezdőlap",
     "navChain": "Láncfigyelés",
     "navEcon": "Hashprice",
@@ -7759,6 +7786,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Mélyelemzés és szétszedés megtekintése"
   },
   "el": {
+    "safariTitle": "Ανοίξτε αυτή τη σελίδα στο Safari",     "safariLead": "Το άνοιγμα αυτής της σελίδας στο Safari κάνει τον χειρισμό πιο αποτελεσματικό και τα χρώματα πιο πλούσια.",     "safariNote": "Αφού ανοίξει αυτή η σελίδα στο Safari, ο ιστότοπος λειτουργεί κανονικά.",     "safariHidden": "Αυτή η ειδοποίηση μένει κρυφή όσο χρησιμοποιείται το Safari.",     "safariHelp": "Αν το Safari δεν ανοίξει μόνο του, χρησιμοποιήστε το κουμπί από κάτω. Αυτό το παράθυρο δεν κλείνει μόνο του.",     "safariOpen": "Άνοιγμα στο Safari",
     "navHome": "Αρχική",
     "navChain": "Παρακολούθηση αλυσίδας",
     "navEcon": "Hashprice",
@@ -8046,6 +8074,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Προβολή σε βάθος κριτικής και αποσυναρμολόγησης"
   },
   "da": {
+    "safariTitle": "Åbn denne side i Safari",     "safariLead": "Hvis du åbner siden i Safari, bliver den nemmere at bruge, og farverne ser fyldigere ud.",     "safariNote": "Når siden er åbnet i Safari, kører webstedet normalt.",     "safariHidden": "Denne besked forbliver skjult, mens Safari bruges.",     "safariHelp": "Hvis Safari ikke åbner af sig selv, så brug knappen nedenfor. Dette vindue lukker ikke af sig selv.",     "safariOpen": "Åbn i Safari",
     "navHome": "Hjem",
     "navChain": "Kædeovervågning",
     "navEcon": "Hashprice",
@@ -8333,6 +8362,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Se dybdegående anmeldelse og adskillelse"
   },
   "fi": {
+    "safariTitle": "Avaa tämä sivu Safarissa",     "safariLead": "Kun avaat sivun Safarissa, sitä on helpompi käyttää ja värit näyttävät täyteläisemmiltä.",     "safariNote": "Kun sivu on avattu Safarissa, sivusto toimii normaalisti.",     "safariHidden": "Tämä ilmoitus pysyy piilossa, kun Safari on käytössä.",     "safariHelp": "Jos Safari ei avaudu itsestään, käytä alla olevaa painiketta. Tämä ikkuna ei sulkeudu itsestään.",     "safariOpen": "Avaa Safarissa",
     "navHome": "Etusivu",
     "navChain": "Ketjun seuranta",
     "navEcon": "Hashprice",
@@ -8620,6 +8650,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Näytä syväarvio ja purku"
   },
   "no": {
+    "safariTitle": "Åpne denne siden i Safari",     "safariLead": "Hvis du åpner siden i Safari, blir den enklere å bruke og fargene ser fyldigere ut.",     "safariNote": "Når siden er åpnet i Safari, fungerer nettstedet som normalt.",     "safariHidden": "Denne meldingen forblir skjult mens Safari brukes.",     "safariHelp": "Hvis Safari ikke åpnes av seg selv, bruk knappen nedenfor. Dette vinduet lukkes ikke av seg selv.",     "safariOpen": "Åpne i Safari",
     "navHome": "Hjem",
     "navChain": "Kjedeovervåking",
     "navEcon": "Hashprice",
@@ -8907,6 +8938,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Se dybdegjennomgang og demontering"
   },
   "bg": {
+    "safariTitle": "Отворете тази страница в Safari",     "safariLead": "Отварянето на тази страница в Safari прави работата по-ефективна и цветовете изглеждат по-наситени.",     "safariNote": "След като тази страница се отвори в Safari, сайтът работи нормално.",     "safariHidden": "Това съобщение остава скрито, докато се използва Safari.",     "safariHelp": "Ако Safari не се отвори сам, използвайте бутона отдолу. Този прозорец не се затваря сам.",     "safariOpen": "Отвори в Safari",
     "navHome": "Начало",
     "navChain": "Наблюдение на веригата",
     "navEcon": "Hashprice",
@@ -9194,6 +9226,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Виж задълбочен преглед и разглобяване"
   },
   "tl": {
+    "safariTitle": "Buksan ang pahinang ito sa Safari",     "safariLead": "Ang pagbukas ng pahinang ito sa Safari ay nagpapadali ng paggamit at nagpapatingkad ng mga kulay.",     "safariNote": "Kapag nabuksan ang pahinang ito sa Safari, normal na gumagana ang site.",     "safariHidden": "Nananatiling nakatago ang paunawang ito habang ginagamit ang Safari.",     "safariHelp": "Kung hindi kusang bumukas ang Safari, gamitin ang button sa ibaba. Hindi kusang nagsasara ang window na ito.",     "safariOpen": "Buksan sa Safari",
     "navHome": "Home",
     "navChain": "Bantay chain",
     "navEcon": "Hashprice",
@@ -9481,6 +9514,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Tingnan ang malalim na pagsusuri at pagkalas"
   },
   "sw": {
+    "safariTitle": "Fungua ukurasa huu katika Safari",     "safariLead": "Kufungua ukurasa huu katika Safari hufanya uendeshaji kuwa bora zaidi na rangi kuonekana tajiri zaidi.",     "safariNote": "Baada ya ukurasa huu kufunguliwa katika Safari, tovuti hufanya kazi kawaida.",     "safariHidden": "Taarifa hii hubaki imefichwa wakati Safari inatumika.",     "safariHelp": "Ikiwa Safari haitafunguka yenyewe, tumia kitufe kilicho chini. Dirisha hili halijifungi lenyewe.",     "safariOpen": "Fungua katika Safari",
     "navHome": "Nyumbani",
     "navChain": "Fuatilia mnyororo",
     "navEcon": "Hashprice",
@@ -9768,6 +9802,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
     "reviewBtn": "Tazama ukaguzi wa kina na kuvunja"
   },
   "ur": {
+    "safariTitle": "اس صفحے کو Safari میں کھولیں",     "safariLead": "اس صفحے کو Safari براؤزر میں کھولنے سے استعمال زیادہ مؤثر ہوتا ہے اور رنگ زیادہ بھرپور دکھائی دیتے ہیں۔",     "safariNote": "اس صفحے کو Safari میں کھولنے کے بعد ویب سائٹ معمول کے مطابق چلتی ہے۔",     "safariHidden": "Safari استعمال کرتے وقت یہ اطلاع پوشیدہ رہتی ہے۔",     "safariHelp": "اگر Safari خود نہ کھلے تو نیچے والا بٹن استعمال کریں۔ یہ ونڈو خود بند نہیں ہوتی۔",     "safariOpen": "Safari میں کھولیں",
     "navHome": "ہوم",
     "navChain": "چین نگرانی",
     "navEcon": "Hashprice",
