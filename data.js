@@ -2,11 +2,13 @@
    Snapshot captured 2026-12-29 from public APIs. Live fetches overwrite these values. */
 (function (global) {
   const SNAPSHOT = {
-    capturedAt: "2026-12-29T00:20:00+08:00",
-    sourceNote: "mempool.space + CoinGecko + Kaspa API + Blockchair + Alephium supply, captured 29 Dec 2026",
-    height: 982027,
-    hashrateHs: 893231800211983300000,
+    capturedAt: "2026-12-29T00:55:00+08:00",
+    sourceNote: "mempool.space + CoinGecko + Kaspa API + Blockchair + Alephium supply, captured 29 Dec 2026 00:55 +08",
+    height: 982030,
+    hashrateHs: 889609427742795600000,
     difficulty: 126670117964737.3,
+    avgRewardBtc: 3.136506837,
+    avgFeeBtc: 0.011506837,
     hashrates: [
       { timestamp: 1795910400, avgHashrate: 950897078907293700000 },
       { timestamp: 1795996800, avgHashrate: 943109993810744800000 },
@@ -42,11 +44,11 @@
     pools: [
       { name: "Foundry USA", blockCount: 246 },
       { name: "AntPool", blockCount: 192 },
-      { name: "F2Pool", blockCount: 162 },
-      { name: "SpiderPool", blockCount: 94 },
-      { name: "ViaBTC", blockCount: 78 },
-      { name: "MARA Pool", blockCount: 48 },
-      { name: "Luxor", blockCount: 40 },
+      { name: "F2Pool", blockCount: 160 },
+      { name: "SpiderPool", blockCount: 93 },
+      { name: "ViaBTC", blockCount: 79 },
+      { name: "MARA Pool", blockCount: 47 },
+      { name: "Luxor", blockCount: 41 },
       { name: "SECPOOL", blockCount: 36 },
       { name: "OCEAN", blockCount: 21 },
       { name: "Braiins Pool", blockCount: 15 },
@@ -55,14 +57,14 @@
       { name: "CloverPool", blockCount: 2 },
       { name: "Poolin", blockCount: 2 }
     ],
-    poolBlocks: 944,
-    prices: { bitcoin: 48477, litecoin: 40.18, dogecoin: 0.04701924, kaspa: 0.02258474, alephium: 0.02615972 },
+    poolBlocks: 942,
+    prices: { bitcoin: 48478, litecoin: 39.73, dogecoin: 0.04710054, kaspa: 0.02260998, alephium: 0.02592487 },
     fees: { fastestFee: 2, halfHourFee: 1, hourFee: 1, economyFee: 1, minimumFee: 1 },
     subsidyBtc: 3.125,
     blocksPerDay: 144,
     dailyIssuanceBtc: 450,
     halvingHeight: 1050000,
-    kas: { hashrateTHs: 262619.23, blockReward: 1.8354048, blocksPerSec: 10 },
+    kas: { hashrateTHs: 254113.36, blockReward: 1.8354048, blocksPerSec: 10 },
     ltc: { hashrateHs: 2227062321368447, difficulty: 76223668.07088809, reward: 6.25, blocksPerDay: 576 },
     doge: { hashrateHs: 2107311046354326, reward: 10000, blocksPerDay: 1440 },
     alph: { dailyIssuance: 23585.42, hashrateHs: 4668826534e6, note: "Supply delta from backend.mainnet.alephium.org; hashrate from node.mainnet.alephium.org, 29 Dec 2026" },
@@ -517,7 +519,117 @@
     }
   };
 
+  const PHOTOS = {
+    hero: {
+      src: "images/hero-farm.jpg",
+      alt: "A real Bitcoin mining hall with racks of machines and green status lights",
+      caption: "Real photograph of a Bitcoin mining farm. Marko Ahtisaari, CC BY 2.0, via Wikimedia Commons."
+    },
+    dashboard: {
+      src: "images/racks-mirabel.jpg",
+      alt: "Rows of ASIC miners in a real mining facility aisle",
+      caption: "Argo Blockchain Mirabel mining facility, 2018. MikeBogosian, CC BY-SA 4.0."
+    },
+    sim: {
+      src: "images/antminer-s9.jpg",
+      alt: "A real Antminer S9 running beside its power supply",
+      caption: "A working Antminer S9 on a home shelf, with its Bitmain power supply and exhaust duct. Steve Rainwater, CC BY-SA 2.0. This is real hardware, not a 2026 calculator SKU."
+    },
+    solo: {
+      src: "images/usb-miners.jpg",
+      alt: "Small USB Bitcoin miners plugged into a powered hub",
+      caption: "Real USB Bitcoin miners on a desk hub. Someone Not Awful, CC BY-SA 4.0. Desktop solo mining looks like this scale of hardware."
+    },
+    calculator: {
+      src: "images/bitmain-miner.jpg",
+      alt: "A real Antminer S9 with its Bitmain power supply and cables",
+      caption: "Real Antminer S9 and Bitmain APW power supply. Uijtdewilligen, CC BY-SA 4.0. Calculator results depend on wall watts and power price."
+    },
+    academy: {
+      src: "images/hashboard.jpg",
+      alt: "A real Antminer hashboard with heatsinks and exposed ASIC packages",
+      caption: "Real Antminer hashboard, model label S9. John McMaster, CC BY 4.0. Used-miner inspection starts with boards like this."
+    },
+    miners: {
+      "bitaxe-ultra": { src: "images/usb-miners.jpg", caption: "Real USB Bitcoin miners on a powered hub, including an Antminer U3 stick. Desktop-scale hardware, not a Bitaxe board." },
+      "bitaxe-gamma": { src: "images/pi-miner.jpg", caption: "Real Bitmain USB miner plugged into a Raspberry Pi. Gareth Halfacree, CC BY-SA 2.0. Desktop scale, not a Gamma board." },
+      "s21": { src: "images/bitmain-miner.jpg", caption: "Real Antminer S9 and APW power supply on a table. Air-cooled Bitmain ASIC reference, not an S21." },
+      "s21xp": { src: "images/antminer-s9.jpg", caption: "Real Antminer S9 with power supply, wall socket, and exhaust duct. Shows a home air-ASIC install. Not an S21 XP." },
+      "s21xp-hydro": { src: "images/immersion-cell.jpg", caption: "Real BiXBiT immersion cell with hashboards inside the tank. Stealth2021, CC BY-SA 4.0. Liquid-cooling reference, not a Bitmain hydro SKU." },
+      "m60s": { src: "images/racks-mirabel.jpg", caption: "Real mining rack aisle packed with machines, fans, and yellow power cables. Farm deployment reference, not an M60S close-up." },
+      "m70": { src: "images/container-hut8.jpg", caption: "Real Hut 8 container mining modules at Medicine Hat, with open sides and miner racks visible. Curtis Huisman, CC BY 4.0. Not an M70 chassis photo." },
+      "a1566": { src: "images/avalon-a10.jpg", caption: "Real Canaan Avalon air miners shown from the intake and fan sides, with external power supplies. Avalon family hardware, not an A1566." },
+      "s19xp": { src: "images/hashboard.jpg", caption: "Real Antminer S9 hashboard with heatsinks and exposed ASIC packages. Used-board reference, not an S19 XP board." },
+      "l9": { src: "images/avalon-721.jpg", caption: "Real AvalonMiner 721, labeled on the chassis. Youwei-han, CC BY-SA 4.0. Loud air-ASIC reference for a Scrypt machine, not an Antminer L9." },
+      "ks5": { src: "images/bitmain-miner.jpg", caption: "Real Antminer S9 with external PSU and power cables. Same full-size air deployment pattern as a Kaspa ASIC, not a KS5 photo." },
+      "al3": { src: "images/racks-mirabel.jpg", caption: "Real hosted mining aisle. Alephium miners are full-size air machines and need this kind of rack, cable, and power. Not an AL3 close-up." }
+    },
+    plans: {
+      desk: { src: "images/usb-miners.jpg", caption: "Real desk-scale USB miners, a powered hub, and a small fan." },
+      home: { src: "images/antminer-s9.jpg", caption: "Real home Antminer S9 install with PSU, duct, and wall power." },
+      container: { src: "images/container-hut8.jpg", caption: "Real containerized mining modules at Hut 8 Medicine Hat, racks visible through the open side." },
+      hydro: { src: "images/immersion-cell.jpg", caption: "Real BiXBiT liquid-cooled mining cell. Reference for immersion/hydro plants, not a Bitmain hydro rack." }
+    },
+    countries: [
+      { src: "images/texas-wind.jpg", caption: "United States · Texas. Real wind turbines and an older farm windmill on cropland. Energy reference, not a mine site." },
+      { src: "images/ethiopia-gerd.jpg", caption: "Ethiopia. Real hydroelectric dam and reservoir. Power-source reference, not a mining farm." },
+      { src: "images/uae-solar.jpg", caption: "United Arab Emirates. Sunset view of the Al Maktoum Solar Park grounds in Dubai. The frame shows the park site; panel strings are not the close subject." },
+      { src: "images/russia-dam.jpg", caption: "Russia. Real concrete hydroelectric dam and powerhouse on a river." },
+      { src: "images/kazakhstan-plant.jpg", caption: "Kazakhstan. Real thermal power station with a tall stack. Industrial power reference." },
+      { src: "images/paraguay-itaipu.jpg", caption: "Paraguay. Real Itaipu spillway and reservoir, shared hydro with Brazil." },
+      { src: "images/iceland-geo.jpg", caption: "Iceland. Real geothermal plant with steam and surface pipelines." },
+      { src: "images/malaysia-bakun.jpg", caption: "Malaysia. Real Bakun Dam spillway and rock cut in Sarawak." }
+    ],
+    cooling: [
+      { src: "images/antminer-s9.jpg", caption: "Real Antminer S9 using stock fans and a duct. This is air cooling: the machine moves room air and dumps heat outside." },
+      { src: "images/immersion-rack.jpg", caption: "Real BiXBiT mobile immersion rack. Liquid-cooling hardware reference for a hydro chapter; this photo is immersion, not a cold-plate hydro ASIC." },
+      { src: "images/immersion-cell.jpg", caption: "Real hashboards sitting in a BiXBiT immersion tank, still fitted with heatsinks." },
+      { src: "images/immersion-rack.jpg", caption: "Real immersion rack. Two-phase plants also put boards in fluid, but they add a sealed condenser loop that this photo does not show." },
+      { src: "images/antminer-s9.jpg", caption: "Real home Antminer already exhausting through a duct. A silencer box wraps lined turns around this kind of air machine." }
+    ],
+    steps: [
+      { src: "images/antminer-s9.jpg", caption: "Real Antminer S9 drawing power from a wall circuit beside its PSU." },
+      { src: "images/bitmain-miner.jpg", caption: "Real Antminer S9 chassis and APW power supply laid out for comparison." },
+      { src: "images/hashboard.jpg", caption: "Real Antminer hashboard a buyer should open, count, and photograph." },
+      { src: "images/pi-miner.jpg", caption: "Real USB miner on a Raspberry Pi, the scale of machine used to learn pool and wallet setup." },
+      { src: "images/usb-miners.jpg", caption: "Real USB miners connected and ready to hash once Stratum is set." },
+      { src: "images/racks-mirabel.jpg", caption: "Real rack aisle where temperature and fan noise become a daily operations problem." },
+      { src: "images/hero-farm.jpg", caption: "Real mining hall. Daily monitoring matters once machines fill a room like this." },
+      { src: "images/aerial-hut8.jpg", caption: "Real Hut 8 Medicine Hat site from above. Commercial sites also need permits, power contracts, and records." }
+    ],
+    checks: [
+      { src: "images/antminer-s9.jpg", caption: "Real Antminer chassis and PSU, the parts whose serial plates should match the invoice." },
+      { src: "images/bitmain-miner.jpg", caption: "Real Antminer S9 and power supply. A flagship price far below this class of hardware is a warning." },
+      { src: "images/racks-mirabel.jpg", caption: "Real hashing machines in racks. A live hash video should show the web UI, not only a pretty aisle." },
+      { src: "images/hashboard.jpg", caption: "Real hashboard. Missing heatsinks or a short chip count show up here." },
+      { src: "images/hashboard.jpg", caption: "Real board and connector edge. A clean kernel log should match what the boards can actually do." },
+      { src: "images/antminer-s9.jpg", caption: "Real miner with visible fans. Chronic heat faults start at fans, paste, and intake air." },
+      { src: "images/avalon-a10.jpg", caption: "Real air-miner fans on the exhaust face. Grinding or a dead fan is a reject." },
+      { src: "images/bitmain-miner.jpg", caption: "Real PSU and power cables. A browned inlet is an electrical hazard." },
+      { src: "images/hashboard.jpg", caption: "Real board surface. Corrosion, residue, or a burnt smell is a reject." },
+      { src: "images/pi-miner.jpg", caption: "Real miner you must be able to reset and point at your own pool." }
+    ],
+    glossary: [
+      { src: "images/racks-mirabel.jpg", caption: "Hashrate is the work these real racked machines produce together." },
+      { src: "images/hero-farm.jpg", caption: "Difficulty rises when halls like this add more machines." },
+      { src: "images/aerial-hut8.jpg", caption: "Block rewards are paid to the miners running sites like this Hut 8 yard." },
+      { src: "images/container-hut8.jpg", caption: "A halving cuts the new-coin subsidy for every container on a site like this." },
+      { src: "images/hashboard.jpg", caption: "Fees are earned by the same hashboards that find blocks." },
+      { src: "images/racks-mirabel.jpg", caption: "A pool combines the work of many machines in aisles like this." },
+      { src: "images/usb-miners.jpg", caption: "Solo mining on USB hardware is a lottery against the whole network." },
+      { src: "images/pi-miner.jpg", caption: "A share is the small proof this kind of miner sends to a pool." },
+      { src: "images/usb-miners.jpg", caption: "Stratum is the pool connection these USB miners must be given exactly." },
+      { src: "images/bitmain-miner.jpg", caption: "J/TH compares the watts of a real miner and PSU with the terahashes it returns." },
+      { src: "images/antminer-s9.jpg", caption: "Wall power is measured at the socket feeding this real Antminer and PSU." },
+      { src: "images/antminer-s9.jpg", caption: "Uptime is whether a machine like this keeps hashing through the day." },
+      { src: "images/container-hut8.jpg", caption: "Hosting puts your miner in a yard of containers like this Hut 8 site." },
+      { src: "images/hashboard.jpg", caption: "Payout rules matter once boards like this have earned a balance." },
+      { src: "images/hashboard.jpg", caption: "Firmware runs the control side of boards built like this Antminer hashboard." },
+      { src: "images/bitmain-miner.jpg", caption: "ROI starts from the real machine, PSU, and electricity, not from a slogan." }
+    ],
+  };
+
   global.NEXA_DATA = {
-    SNAPSHOT, MINERS, PLANS, COUNTRIES, COOLING, STEPS, GLOSSARY, CHECKS, LOGS, BACKTEST
+    SNAPSHOT, MINERS, PLANS, COUNTRIES, COOLING, STEPS, GLOSSARY, CHECKS, LOGS, BACKTEST, PHOTOS
   };
 })(window);

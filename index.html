@@ -48,7 +48,13 @@
         <a class="btn" href="#calculator" data-i18n="ctaCalc">Open ROI calculator</a>
         <a class="btn ghost" href="#academy" data-i18n="ctaAcademy">Read the 8-step farm guide</a>
       </div>
+      <figure>
+        <img class="photo hero-shot" src="images/hero-farm.jpg" alt="A real Bitcoin mining hall with racks of machines and green status lights" />
+        <figcaption class="caption">Real photograph of a Bitcoin mining farm. Marko Ahtisaari, CC BY 2.0, via Wikimedia Commons.</figcaption>
+      </figure>
     </section>
+
+    <div class="wrap sync-bar" id="syncBar" aria-live="polite"></div>
 
     <section class="section wrap" id="dashboard">
       <div class="section-head">
@@ -56,6 +62,16 @@
           <h2 data-i18n="dashTitle">Hashrate panorama</h2>
           <p data-i18n="dashLead">A working desk for the Bitcoin network: current hashrate, difficulty, next halving, recommended on-chain fees, and the daily subsidy of 450 BTC after the April 2024 halving.</p>
         </div>
+      </div>
+      <div class="photo-strip">
+        <figure>
+          <img class="photo tall" src="images/racks-mirabel.jpg" alt="Rows of ASIC miners in a real mining facility aisle" />
+          <figcaption class="caption">Argo Blockchain Mirabel mining facility, 2018. MikeBogosian, CC BY-SA 4.0.</figcaption>
+        </figure>
+        <figure>
+          <img class="photo tall" src="images/aerial-hut8.jpg" alt="Aerial view of a real container mining site" />
+          <figcaption class="caption">Hut 8 Medicine Hat aerial view. Curtis Huisman, CC BY 4.0.</figcaption>
+        </figure>
       </div>
       <div class="ticker" id="ticker"></div>
       <div class="fee-bar" id="feeBar"></div>
@@ -72,27 +88,97 @@
         </article>
       </div>
       <article class="panel" style="margin-top:14px">
-        <h3 data-i18n="priceTitle">Live coin prices used by every calculator</h3>
+        <figure>
+        <img class="photo" src="images/container-hut8.jpg" alt="Real container mining modules with racks visible through the open side" />
+        <figcaption class="caption">Real Hut 8 Medicine Hat containers. Coin prices only matter after hardware like this can stay online.</figcaption>
+      </figure>
+      <h3 data-i18n="priceTitle">Live coin prices used by every calculator</h3>
         <div class="price-pills" id="pricePills"></div>
         <p class="note" data-i18n="priceNote">Prices come from CoinGecko’s public simple-price endpoint. Local currency conversion uses a public FX snapshot and never stores your IP address.</p>
       </article>
 
-      <div class="sim-grid" style="margin-top:14px">
-        <article class="panel">
-          <h3 data-i18n="simTitle">Simulated mining cabin</h3>
-          <p class="rich" data-i18n="simLead">This cabin does not mine real coins. It lets you feel how hashrate, rejected shares, and pool luck look on a quiet desk, then maps the same machine onto today’s real network numbers.</p>
-          <div class="form-grid">
-            <label><span data-i18n="simHash">Your hashrate (TH/s)</span><input id="simHash" type="number" min="0.001" step="0.001" value="200" /></label>
-            <label><span data-i18n="simPower">Wall power (W)</span><input id="simPower" type="number" min="1" step="1" value="3500" /></label>
+      <div class="sim-stack" id="simulator" style="margin-top:14px">
+        <article class="ops-desk" id="opsDesk">
+          <div class="ops-kicker" data-i18n="opsKicker">AI duty desk</div>
+          <h3 data-i18n="simTitle">AI mining console</h3>
+          <p class="ops-lead" data-i18n="simLead">After this console starts, the page script drives the room view: rig motion, hashrate jitter, and share rolls. This is an operations display, not a revenue dashboard.</p>
+          <div class="ops-live"><i></i><span id="opsLiveText" data-i18n="opsLive">AI watch running</span></div>
+
+          <div class="ops-card">
+            <div class="ops-kicker" data-i18n="opsDuty">AI duty</div>
+            <div class="ops-status" id="opsStatus">Watching reject rate and board temperature...</div>
+            <dl class="ops-spec">
+              <div><dt data-i18n="opsAccess">Session id</dt><dd id="opsAccess">NX-LOCAL</dd></div>
+              <div><dt data-i18n="opsTrack">Track</dt><dd id="opsTrack">SHA-256 fleet</dd></div>
+              <div><dt data-i18n="opsHardware">Hardware</dt><dd id="opsHardware">Antminer S21</dd></div>
+              <div><dt data-i18n="opsLoad">Applied load</dt><dd id="opsLoad">28.0 kW</dd></div>
+            </dl>
+            <p class="ops-note" data-i18n="opsNote">The picture is advanced by the page script. It does not use your computer to mine, and it is not a wallet balance.</p>
           </div>
-          <div class="hero-actions">
-            <button class="btn" id="simStart" type="button" data-i18n="simStart">Start cabin</button>
-            <button class="btn ghost" id="simStop" type="button" data-i18n="simStop">Stop</button>
+
+          <div class="ops-card ops-hash">
+            <div>
+              <div class="ops-kicker" data-i18n="opsHash">Realtime hashrate</div>
+              <div class="ops-hash-value"><b id="opsHash">0.00</b> <span id="opsHashUnit">TH/s</span></div>
+            </div>
+            <div class="ops-nonce" id="opsNonce">NONCE --------</div>
+            <svg id="opsSpark" viewBox="0 0 320 72" role="img" aria-label="hashrate waveform"></svg>
           </div>
-          <div class="console" id="simLog" aria-live="polite"></div>
-          <div class="ticker" id="simStats" style="grid-template-columns:repeat(3,1fr);margin-bottom:0"></div>
+
+          <div class="ops-mini">
+            <div class="ops-card"><div class="ops-kicker" data-i18n="simShares">Accepted shares</div><b id="opsShares">0</b></div>
+            <div class="ops-card"><div class="ops-kicker" data-i18n="simRejects">Rejected</div><b id="opsRejects">0</b></div>
+            <div class="ops-card"><div class="ops-kicker" data-i18n="opsIntake">Intake</div><b id="opsIntake">26.0 °C</b></div>
+            <div class="ops-card"><div class="ops-kicker" data-i18n="opsPower">Power draw</div><b id="opsPower">0 kW</b></div>
+          </div>
+
+          <div class="ops-card">
+            <div class="ops-fleet-head">
+              <b data-i18n="opsFleet">Online fleet</b>
+              <span id="opsFleetCount">0 / 8 online</span>
+            </div>
+            <div class="rig-grid" id="rigGrid"></div>
+          </div>
+
+          <div class="ops-card">
+            <div class="ops-kicker" data-i18n="opsLog">AI mining log</div>
+            <div class="ops-log" id="simLog" aria-live="polite"></div>
+          </div>
+
+          <details class="ops-settings">
+            <summary data-i18n="opsSettings">Console settings</summary>
+            <div class="form-grid sim-form">
+              <label><span data-i18n="simMiner">Machine</span><select id="simMiner"></select></label>
+              <label><span data-i18n="simMode">Mode</span>
+                <select id="simMode">
+                  <option value="pool" data-i18n="simPool">Pool · expected share credit</option>
+                  <option value="solo" data-i18n="simSolo">Solo · block lottery</option>
+                </select>
+              </label>
+              <label><span data-i18n="simHash">Nameplate hashrate</span><input id="simHash" type="number" min="0.001" step="0.001" value="200" /></label>
+              <label><span data-i18n="simPower">Wall power (W)</span><input id="simPower" type="number" min="1" step="1" value="3500" /></label>
+              <label><span data-i18n="simAmbient">Intake air (°C)</span><input id="simAmbient" type="number" min="5" max="45" step="1" value="26" /></label>
+              <label><span data-i18n="simLatency">Pool latency (ms)</span><input id="simLatency" type="number" min="10" max="2000" step="10" value="80" /></label>
+              <label><span data-i18n="calcFee">Pool fee (%)</span><input id="simFee" type="number" min="0" max="10" step="0.1" value="2" /></label>
+              <label><span data-i18n="calcKwh">Electricity ($/kWh)</span><input id="simKwh" type="number" min="0" step="0.001" value="0.07" /></label>
+            </div>
+            <div class="hero-actions">
+              <button class="btn" id="simStart" type="button" data-i18n="simStart">Start miner</button>
+              <button class="btn ghost" id="simStop" type="button" data-i18n="simStop">Stop</button>
+            </div>
+            <div class="telemetry" id="simStats"></div>
+            <div class="gauge-row">
+              <div><span data-i18n="simTemp">Chip temp</span><div class="gauge"><i id="simTempBar"></i></div></div>
+              <div><span data-i18n="simFan">Fan duty</span><div class="gauge"><i id="simFanBar"></i></div></div>
+            </div>
+            <p class="note" data-i18n="simNote">Share timing follows the real formula: expected seconds per share = share difficulty × 2^32 / hashrate. The console picks a share difficulty that lands near one share every few seconds so the log stays readable. No stratum connection is opened.</p>
+          </details>
         </article>
         <article class="panel">
+          <figure>
+            <img class="photo" src="images/usb-miners.jpg" alt="Small USB Bitcoin miners plugged into a powered hub" />
+            <figcaption class="caption">Real USB Bitcoin miners. Someone Not Awful, CC BY-SA 4.0.</figcaption>
+          </figure>
           <h3 data-i18n="soloTitle">Solo block lottery</h3>
           <p class="rich" data-i18n="soloLead">Solo mining is a lottery whose odds are set by today’s real network difficulty. A desktop Bitaxe can still win, but the waiting time is measured in centuries, not evenings.</p>
           <div class="form-grid">
@@ -121,6 +207,16 @@
           <p data-i18n="hwLead">Twelve working machines, from a 17-watt desktop lottery miner to hydro and immersion flagships. Open any card for power, chip layout, deployment, pros and cons, and a live daily P&L.</p>
         </div>
       </div>
+      <div class="photo-strip">
+        <figure>
+          <img class="photo tall" src="images/avalon-a10.jpg" alt="Real Canaan Avalon air miners with external power supplies" />
+          <figcaption class="caption">Real Canaan Avalon air miners, intake and fan sides. Family reference, not an A1566 product shot.</figcaption>
+        </figure>
+        <figure>
+          <img class="photo tall" src="images/avalon-721.jpg" alt="A real AvalonMiner 721 on a white background" />
+          <figcaption class="caption">Real AvalonMiner 721, chassis label visible. Youwei-han, CC BY-SA 4.0.</figcaption>
+        </figure>
+      </div>
       <div class="hw-toolbar" id="hwFilters"></div>
       <div class="miner-grid" id="minerGrid"></div>
     </section>
@@ -134,6 +230,10 @@
       </div>
       <div class="plan-grid" id="planGrid"></div>
       <article class="panel" style="margin-top:14px">
+        <figure>
+          <img class="photo" src="images/racks-mirabel.jpg" alt="A real mining rack aisle filled with machines and power cables" />
+          <figcaption class="caption">Real rack aisle. A DIY sheet has to pay for machines, cables, and the power these racks draw.</figcaption>
+        </figure>
         <h3 data-i18n="diyTitle">Dream farm DIY sheet</h3>
         <p class="rich" data-i18n="diyLead">Add machines, set your electricity price, and export a professional configuration list with monthly power cost and estimated monthly net.</p>
         <div class="diy">
@@ -164,6 +264,10 @@
           <p data-i18n="calcLead">Enter hashrate, power, machine price, pool fee, and electricity. The desk uses live coin prices and live Bitcoin difficulty, then stress-tests the same machine from $0.02 to $0.12 per kWh.</p>
         </div>
       </div>
+      <figure>
+        <img class="photo tall" src="images/bitmain-miner.jpg" alt="A Bitmain air-cooled miner with its power supply and cables" />
+        <figcaption class="caption">Real Antminer S9 and Bitmain APW power supply. Uijtdewilligen, CC BY-SA 4.0. Watts and power price decide the calculator result.</figcaption>
+      </figure>
       <div class="grid-2">
         <article class="panel">
           <div class="form-grid">
@@ -200,6 +304,10 @@
         </article>
       </div>
       <article class="panel" style="margin-top:14px">
+        <figure>
+          <img class="photo" src="images/antminer-s9.jpg" alt="A real Antminer drawing power beside its supply" />
+          <figcaption class="caption">Real Antminer S9 on a home circuit. The sensitivity table asks what this class of load costs at each power price.</figcaption>
+        </figure>
         <h3 data-i18n="sensTitle">Electricity sensitivity stress table</h3>
         <p class="rich" data-i18n="sensLead">The same machine, the same coin price, eleven power prices. Read down the net column: this is usually the number that decides whether a miner is a business or a heater.</p>
         <div class="table-wrap">
@@ -207,6 +315,10 @@
         </div>
       </article>
       <article class="panel" style="margin-top:14px">
+        <figure>
+          <img class="photo" src="images/aerial-hut8.jpg" alt="Aerial photograph of a real container mining site" />
+          <figcaption class="caption">Real Hut 8 Medicine Hat aerial view. Curtis Huisman, CC BY 4.0. A mining path keeps paying for sites like this; a spot buy does not.</figcaption>
+        </figure>
         <h3 data-i18n="backTitle">Historical backtest · mine and hold vs buy spot</h3>
         <p class="rich" data-i18n="backLead">A $5,000 mining path and a $5,000 spot-buy path behave differently in bull and bear markets. Mining adds hardware decay, electricity, and difficulty risk. Spot adds price risk with no operating cost. Neither path is free money.</p>
         <div class="backtest" id="backtest"></div>
@@ -220,6 +332,7 @@
           <p data-i18n="infraLead">Eight mining jurisdictions compared on industrial power, climate, policy, and infrastructure, then a practical cooling chapter from air to immersion and home silencer boxes.</p>
         </div>
       </div>
+      <div class="country-photos" id="countryPhotos"></div>
       <div class="table-wrap">
         <table id="countryTable"></table>
       </div>
@@ -233,12 +346,20 @@
           <p data-i18n="acadLead">Eight steps from a load calculation to tax records, sixteen glossary terms you can open, and a ten-point used-miner inspection list with real kernel log errors.</p>
         </div>
       </div>
+      <figure>
+        <img class="photo tall" src="images/hashboard.jpg" alt="An Antminer S9 hashboard with heatsinks" />
+        <figcaption class="caption">Real Antminer hashboard, S9 label visible. John McMaster, CC BY 4.0.</figcaption>
+      </figure>
       <div class="steps" id="stepList"></div>
       <h3 style="margin-top:22px" data-i18n="glossTitle">Sixteen core mining terms</h3>
       <div class="glossary" id="glossList"></div>
       <h3 style="margin-top:22px" data-i18n="checkTitle">Used-miner inspection · 10-point red/black list</h3>
       <div class="check-grid" id="checkList"></div>
       <article class="panel" style="margin-top:14px">
+        <figure>
+          <img class="photo" src="images/hashboard.jpg" alt="A real Antminer hashboard with heatsinks and ASIC packages" />
+          <figcaption class="caption">Real hashboard. Kernel errors such as missing chips or over-temperature point back to boards like this.</figcaption>
+        </figure>
         <h3 data-i18n="logTitle">Kernel log error decoder</h3>
         <div class="table-wrap"><table id="logTable"></table></div>
       </article>
@@ -249,6 +370,7 @@
     <div class="wrap">
       <p data-i18n="footerDisc">NEXA MINE is an educational intelligence desk. Mining can lose money. Electricity contracts, import rules, noise bylaws, and tax treatment differ by country. Nothing here is financial, legal, or electrical advice. Verify every quote, breaker size, and pool address before you spend money.</p>
       <p data-i18n="footerSrc">Live sources: mempool.space mining and fee APIs, CoinGecko public prices, optional Kaspa/Litecoin/Dogecoin/Alephium public stats, and a dated on-chain snapshot for fallback. IP lookup is used only to suggest language and currency, and the address itself is never shown or stored.</p>
+      <p data-i18n="photoNote">Photographs are real, freely licensed images from Wikimedia Commons. Captions say what each photo actually shows. Older machines are used as visual references when a current SKU has no reusable photo.</p>
     </div>
   </footer>
 
