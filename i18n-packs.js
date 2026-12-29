@@ -2,6 +2,7 @@
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "zh": {
     "safariTitle": "请用 Safari 打开此页面",     "safariLead": "使用 Safari 浏览器打开此页面，可以更有效地操作，并获得更丰富的彩色观感。",     "safariNote": "此页面在 Safari 浏览器中打开后，网站即可正常运行。",     "safariHidden": "此提示在检测到 Safari 时保持隐藏。",     "safariHelp": "如果没有自动打开 Safari，请点下方按钮。这个窗口不会自行关闭。",     "safariOpen": "使用Safari浏览器打开",
+    "safariShotHall": "矿场机房", "safariShotMiner": "风冷矿机", "safariShotBoard": "算力板", "safariMineNet": "先看全网算力、难度和下次减半，再给矿机定价。", "safariMinePower": "电价决定一台矿机是生意，还是一台取暖器。", "safariMineRisk": "照片是真实矿场和机器。挖矿可能亏钱。",
     "dirTitle": "主题目录",
     "dirLead": "每个主题单独成页。一次只打开一个工作台，不用在一整页里往下翻。",
     "todayTitle": "今日结论",
@@ -290,6 +291,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "zh-TW": {
     "safariTitle": "請用 Safari 打開此頁面",     "safariLead": "使用 Safari 瀏覽器打開此頁面，可以更有效地操作，並獲得更豐富的彩色觀感。",     "safariNote": "此頁面在 Safari 瀏覽器中打開後，網站即可正常運行。",     "safariHidden": "此提示在偵測到 Safari 時保持隱藏。",     "safariHelp": "如果沒有自動打開 Safari，請點下方按鈕。這個視窗不會自行關閉。",     "safariOpen": "使用Safari瀏覽器打開",
+    "safariShotHall": "礦場機房", "safariShotMiner": "風冷礦機", "safariShotBoard": "算力板", "safariMineNet": "先看全網算力、難度和下次減半，再給礦機定價。", "safariMinePower": "電價決定一台礦機是生意，還是一台取暖器。", "safariMineRisk": "照片是真實礦場和機器。挖礦可能虧錢。",
     "dirTitle": "主題目錄",
     "dirLead": "每個主題單獨成頁。一次只打開一個工作台，不用在一整頁裡往下翻。",
     "todayTitle": "今日結論",
@@ -578,6 +580,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ja": {
     "safariTitle": "このページは Safari で開いてください",     "safariLead": "Safari でこのページを開くと、操作がよりスムーズになり、色の見え方もより豊かになります。",     "safariNote": "このページを Safari で開くと、サイトは正常に動作します。",     "safariHidden": "Safari の使用中、この案内は非表示のままです。",     "safariHelp": "Safari が自動で開かない場合は、下のボタンを使ってください。このウィンドウは自動では閉じません。",     "safariOpen": "Safari で開く",
+    "safariShotHall": "採掘ホール", "safariShotMiner": "空冷マイナー", "safariShotBoard": "ハッシュボード", "safariMineNet": "機械に値段を付ける前に、ネットワークのハッシュレート、難易度、次の半減期を確認します。", "safariMinePower": "電気代が、マイナーが事業か暖房器具かを決めます。", "safariMineRisk": "写真は実際の採掘場と機械です。採掘は損失になることがあります。",
     "navHome": "ホーム",
     "navChain": "チェーン監視",
     "navEcon": "ハッシュプライス",
@@ -866,6 +869,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ko": {
     "safariTitle": "이 페이지를 Safari에서 여세요",     "safariLead": "Safari 브라우저로 이 페이지를 열면 더 효과적으로 조작할 수 있고, 색감도 더 풍부하게 보입니다.",     "safariNote": "이 페이지를 Safari 브라우저에서 연 뒤에는 사이트가 정상적으로 작동합니다.",     "safariHidden": "Safari를 사용하는 동안 이 안내는 숨겨진 상태로 유지됩니다.",     "safariHelp": "Safari가 자동으로 열리지 않으면 아래 버튼을 누르세요. 이 창은 스스로 닫히지 않습니다.",     "safariOpen": "Safari 브라우저로 열기",
+    "safariShotHall": "채굴 홀", "safariShotMiner": "공랭 채굴기", "safariShotBoard": "해시보드", "safariMineNet": "기계 가격을 매기기 전에 네트워크 해시레이트, 난이도, 다음 반감기를 확인하세요.", "safariMinePower": "전기 요금이 채굴기가 사업인지 난방기인지 결정합니다.", "safariMineRisk": "사진은 실제 채굴장과 기계입니다. 채굴은 손실을 볼 수 있습니다.",
     "navHome": "홈",
     "navChain": "체인 관찰",
     "navEcon": "해시프라이스",
@@ -1154,6 +1158,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "es": {
     "safariTitle": "Abre esta página en Safari",     "safariLead": "Abrir esta página en Safari permite usarla con más eficacia y ver los colores con más riqueza.",     "safariNote": "Cuando esta página se abre en Safari, el sitio funciona con normalidad.",     "safariHidden": "Este aviso permanece oculto mientras se usa Safari.",     "safariHelp": "Si Safari no se abre solo, usa el botón de abajo. Esta ventana no se cierra por sí misma.",     "safariOpen": "Abrir en Safari",
+    "safariShotHall": "Sala de minería", "safariShotMiner": "Minero de aire", "safariShotBoard": "Placa hash", "safariMineNet": "Mira el hashrate, la dificultad y el próximo halving antes de poner precio a una máquina.", "safariMinePower": "El precio de la electricidad decide si un minero es un negocio o un calefactor.", "safariMineRisk": "Las fotos son minas y máquinas reales. Minar puede perder dinero.",
     "navHome": "Inicio",
     "navChain": "Observar cadena",
     "navEcon": "Hashprice",
@@ -1442,6 +1447,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "fr": {
     "safariTitle": "Ouvrez cette page dans Safari",     "safariLead": "Ouvrir cette page dans Safari permet de l’utiliser plus efficacement et d’obtenir un rendu des couleurs plus riche.",     "safariNote": "Une fois cette page ouverte dans Safari, le site fonctionne normalement.",     "safariHidden": "Cet avis reste masqué tant que Safari est utilisé.",     "safariHelp": "Si Safari ne s’ouvre pas tout seul, utilisez le bouton ci-dessous. Cette fenêtre ne se ferme pas d’elle-même.",     "safariOpen": "Ouvrir dans Safari",
+    "safariShotHall": "Salle de minage", "safariShotMiner": "Mineur à air", "safariShotBoard": "Carte de hachage", "safariMineNet": "Regardez le hashrate, la difficulté et le prochain halving avant de fixer le prix d’une machine.", "safariMinePower": "Le prix de l’électricité décide si un mineur est une activité ou un chauffage.", "safariMineRisk": "Les photos montrent de vraies mines et machines. Le minage peut perdre de l’argent.",
     "navHome": "Accueil",
     "navChain": "Suivi de chaîne",
     "navEcon": "Hashprice",
@@ -1730,6 +1736,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "de": {
     "safariTitle": "Diese Seite in Safari öffnen",     "safariLead": "Wenn Sie diese Seite in Safari öffnen, lässt sie sich wirksamer bedienen und die Farben wirken voller.",     "safariNote": "Nachdem diese Seite in Safari geöffnet wurde, läuft die Website normal.",     "safariHidden": "Dieser Hinweis bleibt ausgeblendet, solange Safari verwendet wird.",     "safariHelp": "Wenn Safari sich nicht von selbst öffnet, nutzen Sie die Schaltfläche darunter. Dieses Fenster schließt sich nicht von allein.",     "safariOpen": "In Safari öffnen",
+    "safariShotHall": "Mining-Halle", "safariShotMiner": "Luftgekühlter Miner", "safariShotBoard": "Hashboard", "safariMineNet": "Prüfen Sie Hashrate, Schwierigkeit und das nächste Halving, bevor Sie eine Maschine bepreisen.", "safariMinePower": "Der Strompreis entscheidet, ob ein Miner ein Geschäft oder eine Heizung ist.", "safariMineRisk": "Die Fotos zeigen echte Minen und Maschinen. Mining kann Geld verlieren.",
     "navHome": "Start",
     "navChain": "Chain-Beobachtung",
     "navEcon": "Hashprice",
@@ -2018,6 +2025,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "it": {
     "safariTitle": "Apri questa pagina in Safari",     "safariLead": "Aprire questa pagina in Safari consente di usarla in modo più efficace e di vedere colori più ricchi.",     "safariNote": "Dopo aver aperto questa pagina in Safari, il sito funziona normalmente.",     "safariHidden": "Questo avviso resta nascosto mentre si usa Safari.",     "safariHelp": "Se Safari non si apre da solo, usa il pulsante qui sotto. Questa finestra non si chiude da sola.",     "safariOpen": "Apri in Safari",
+    "safariShotHall": "Sala di mining", "safariShotMiner": "Miner ad aria", "safariShotBoard": "Hashboard", "safariMineNet": "Guarda hashrate, difficoltà e prossimo halving prima di dare un prezzo a una macchina.", "safariMinePower": "Il prezzo dell’elettricità decide se un miner è un’attività o un riscaldatore.", "safariMineRisk": "Le foto mostrano miniere e macchine reali. Il mining può far perdere denaro.",
     "navHome": "Home",
     "navChain": "Osserva catena",
     "navEcon": "Hashprice",
@@ -2306,6 +2314,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "pt": {
     "safariTitle": "Abra esta página no Safari",     "safariLead": "Abrir esta página no Safari permite usá-la com mais eficácia e ver as cores com mais riqueza.",     "safariNote": "Depois de abrir esta página no Safari, o site funciona normalmente.",     "safariHidden": "Este aviso permanece oculto enquanto o Safari estiver em uso.",     "safariHelp": "Se o Safari não abrir sozinho, use o botão abaixo. Esta janela não se fecha sozinha.",     "safariOpen": "Abrir no Safari",
+    "safariShotHall": "Salão de mineração", "safariShotMiner": "Minerador a ar", "safariShotBoard": "Placa de hash", "safariMineNet": "Veja o hashrate, a dificuldade e o próximo halving antes de pôr preço numa máquina.", "safariMinePower": "O preço da eletricidade decide se um minerador é um negócio ou um aquecedor.", "safariMineRisk": "As fotos são de minas e máquinas reais. Minerar pode perder dinheiro.",
     "navHome": "Início",
     "navChain": "Observar cadeia",
     "navEcon": "Hashprice",
@@ -2594,6 +2603,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ru": {
     "safariTitle": "Откройте эту страницу в Safari",     "safariLead": "Если открыть эту страницу в Safari, ей удобнее пользоваться и цвета выглядят насыщеннее.",     "safariNote": "После открытия этой страницы в Safari сайт работает нормально.",     "safariHidden": "Это уведомление остаётся скрытым, пока используется Safari.",     "safariHelp": "Если Safari не открылся сам, нажмите кнопку ниже. Это окно само не закрывается.",     "safariOpen": "Открыть в Safari",
+    "safariShotHall": "Майнинговый зал", "safariShotMiner": "Воздушный майнер", "safariShotBoard": "Хеш-плата", "safariMineNet": "Сначала посмотрите хешрейт сети, сложность и следующий халвинг, потом оценивайте машину.", "safariMinePower": "Цена электричества решает, майнер это бизнес или обогреватель.", "safariMineRisk": "На фото настоящие шахты и машины. Майнинг может принести убыток.",
     "navHome": "Главная",
     "navChain": "Наблюдение цепи",
     "navEcon": "Hashprice",
@@ -2888,6 +2898,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "ar": {
     "safariTitle": "افتح هذه الصفحة في Safari",     "safariLead": "فتح هذه الصفحة في متصفح Safari يجعل التشغيل أكثر فعالية ويعطي الألوان مظهراً أغنى.",     "safariNote": "بعد فتح هذه الصفحة في Safari، يعمل الموقع بشكل طبيعي.",     "safariHidden": "يبقى هذا التنبيه مخفياً أثناء استخدام Safari.",     "safariHelp": "إذا لم يفتح Safari من تلقاء نفسه، استخدم الزر أدناه. هذه النافذة لا تغلق نفسها.",     "safariOpen": "الفتح في Safari",
+    "safariShotHall": "قاعة تعدين", "safariShotMiner": "معدّن هوائي", "safariShotBoard": "لوحة تجزئة", "safariMineNet": "انظر إلى معدل تجزئة الشبكة والصعوبة والتنصيف التالي قبل تسعير الجهاز.", "safariMinePower": "سعر الكهرباء يحدد إن كان المعدّن عملاً أم مدفأة.", "safariMineRisk": "الصور لمناجم وآلات حقيقية. قد يخسر التعدين المال.",
     "navHome": "الرئيسية",
     "navChain": "مراقبة السلسلة",
     "navEcon": "Hashprice",
@@ -3176,6 +3187,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "he": {
     "safariTitle": "פתחו את הדף הזה ב-Safari",     "safariLead": "פתיחת הדף הזה ב-Safari מאפשרת הפעלה יעילה יותר ומראה צבעים עשיר יותר.",     "safariNote": "לאחר פתיחת הדף הזה ב-Safari, האתר פועל כרגיל.",     "safariHidden": "הודעה זו נשארת מוסתרת כל עוד Safari בשימוש.",     "safariHelp": "אם Safari לא נפתח מעצמו, השתמשו בכפתור למטה. החלון הזה לא נסגר מעצמו.",     "safariOpen": "פתיחה ב-Safari",
+    "safariShotHall": "אולם כרייה", "safariShotMiner": "כורה אוויר", "safariShotBoard": "לוח האש", "safariMineNet": "בדקו את קצב הגיבוב, הקושי והחצייה הבאה לפני שמתמחרים מכונה.", "safariMinePower": "מחיר החשמל קובע אם כורה הוא עסק או תנור.", "safariMineRisk": "התמונות הן ממכרות ומכונות אמיתיים. כרייה עלולה להפסיד כסף.",
     "navHome": "בית",
     "navChain": "מעקב שרשרת",
     "navEcon": "Hashprice",
@@ -3464,6 +3476,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "fa": {
     "safariTitle": "این صفحه را در Safari باز کنید",     "safariLead": "باز کردن این صفحه در Safari کار با آن را مؤثرتر می‌کند و رنگ‌ها را پربارتر نشان می‌دهد.",     "safariNote": "پس از باز شدن این صفحه در Safari، سایت به‌طور عادی کار می‌کند.",     "safariHidden": "این پیام هنگام استفاده از Safari پنهان می‌ماند.",     "safariHelp": "اگر Safari خودبه‌خود باز نشد، از دکمه پایین استفاده کنید. این پنجره خودبه‌خود بسته نمی‌شود.",     "safariOpen": "باز کردن در Safari",
+    "safariShotHall": "سالن استخراج", "safariShotMiner": "ماینر هوایی", "safariShotBoard": "برد هش", "safariMineNet": "پیش از قیمت‌گذاری دستگاه، نرخ هش شبکه، سختی و هاوینگ بعدی را ببینید.", "safariMinePower": "قیمت برق تعیین می‌کند ماینر یک کسب‌وکار است یا بخاری.", "safariMineRisk": "عکس‌ها معدن و دستگاه واقعی هستند. استخراج ممکن است زیان بدهد.",
     "navHome": "خانه",
     "navChain": "پایش زنجیره",
     "navEcon": "Hashprice",
@@ -3752,6 +3765,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "hi": {
     "safariTitle": "इस पृष्ठ को Safari में खोलें",     "safariLead": "इस पृष्ठ को Safari ब्राउज़र में खोलने पर संचालन अधिक प्रभावी होता है और रंग अधिक समृद्ध दिखते हैं।",     "safariNote": "इस पृष्ठ को Safari में खोलने के बाद साइट सामान्य रूप से चलती है।",     "safariHidden": "Safari के उपयोग के दौरान यह सूचना छिपी रहती है।",     "safariHelp": "यदि Safari अपने आप नहीं खुलता, तो नीचे दिए बटन का उपयोग करें। यह विंडो अपने आप बंद नहीं होती।",     "safariOpen": "Safari में खोलें",
+    "safariShotHall": "माइनिंग हॉल", "safariShotMiner": "एयर माइनर", "safariShotBoard": "हैशबोर्ड", "safariMineNet": "मशीन की कीमत तय करने से पहले नेटवर्क हैशरेट, कठिनाई और अगला हाल्विंग देखें।", "safariMinePower": "बिजली का भाव तय करता है कि माइनर व्यवसाय है या हीटर।", "safariMineRisk": "तस्वीरें असली खदान और मशीनों की हैं। माइनिंग में पैसा डूब सकता है।",
     "navHome": "होम",
     "navChain": "चेन निगरानी",
     "navEcon": "Hashprice",
@@ -4040,6 +4054,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "bn": {
     "safariTitle": "এই পৃষ্ঠাটি Safari-তে খুলুন",     "safariLead": "এই পৃষ্ঠাটি Safari ব্রাউজারে খুললে পরিচালনা আরও কার্যকর হয় এবং রঙ আরও সমৃদ্ধ দেখায়।",     "safariNote": "এই পৃষ্ঠাটি Safari-তে খোলার পর সাইটটি স্বাভাবিকভাবে চলে।",     "safariHidden": "Safari ব্যবহারের সময় এই বার্তা লুকানো থাকে।",     "safariHelp": "Safari নিজে থেকে না খুললে নিচের বোতাম ব্যবহার করুন। এই জানালা নিজে থেকে বন্ধ হয় না।",     "safariOpen": "Safari-তে খুলুন",
+    "safariShotHall": "মাইনিং হল", "safariShotMiner": "এয়ার মাইনার", "safariShotBoard": "হ্যাশবোর্ড", "safariMineNet": "মেশিনের দাম ঠিক করার আগে নেটওয়ার্ক হ্যাশরেট, কঠিনতা ও পরের হালভিং দেখুন।", "safariMinePower": "বিদ্যুতের দাম ঠিক করে মাইনার ব্যবসা না হিটার।", "safariMineRisk": "ছবিগুলো আসল খনি ও মেশিনের। মাইনিংয়ে টাকা লোকসান হতে পারে।",
     "navHome": "হোম",
     "navChain": "চেইন পর্যবেক্ষণ",
     "navEcon": "Hashprice",
@@ -4328,6 +4343,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "id": {
     "safariTitle": "Buka halaman ini di Safari",     "safariLead": "Membuka halaman ini di Safari membuat pengoperasian lebih efektif dan tampilan warna lebih kaya.",     "safariNote": "Setelah halaman ini dibuka di Safari, situs berjalan normal.",     "safariHidden": "Pemberitahuan ini tetap tersembunyi selama Safari digunakan.",     "safariHelp": "Jika Safari tidak terbuka sendiri, gunakan tombol di bawah. Jendela ini tidak menutup sendiri.",     "safariOpen": "Buka di Safari",
+    "safariShotHall": "Aula penambangan", "safariShotMiner": "Penambang udara", "safariShotBoard": "Papan hash", "safariMineNet": "Lihat hashrate jaringan, kesulitan, dan halving berikutnya sebelum memberi harga mesin.", "safariMinePower": "Harga listrik menentukan apakah penambang adalah usaha atau pemanas.", "safariMineRisk": "Foto ini tambang dan mesin sungguhan. Menambang bisa rugi.",
     "navHome": "Beranda",
     "navChain": "Pantau rantai",
     "navEcon": "Hashprice",
@@ -4616,6 +4632,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ms": {
     "safariTitle": "Buka halaman ini dalam Safari",     "safariLead": "Membuka halaman ini dalam pelayar Safari membolehkan operasi yang lebih berkesan dan rupa warna yang lebih kaya.",     "safariNote": "Selepas halaman ini dibuka dalam Safari, tapak berjalan seperti biasa.",     "safariHidden": "Notis ini kekal tersembunyi semasa Safari digunakan.",     "safariHelp": "Jika Safari tidak terbuka sendiri, gunakan butang di bawah. Tetingkap ini tidak tertutup sendiri.",     "safariOpen": "Buka dalam Safari",
+    "safariShotHall": "Dewan perlombongan", "safariShotMiner": "Pelombong udara", "safariShotBoard": "Papan hash", "safariMineNet": "Lihat hashrate rangkaian, kesukaran dan halving seterusnya sebelum meletakkan harga mesin.", "safariMinePower": "Harga elektrik menentukan sama ada pelombong ialah perniagaan atau pemanas.", "safariMineRisk": "Foto ini lombong dan mesin sebenar. Melombong boleh rugi.",
     "navHome": "Laman utama",
     "navChain": "Pantau rantaian",
     "navEcon": "Hashprice",
@@ -4904,6 +4921,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "th": {
     "safariTitle": "เปิดหน้านี้ใน Safari",     "safariLead": "การเปิดหน้านี้ในเบราว์เซอร์ Safari ทำให้ใช้งานได้มีประสิทธิภาพขึ้น และสีสันดูอิ่มขึ้น",     "safariNote": "หลังจากเปิดหน้านี้ใน Safari แล้ว เว็บไซต์จะทำงานได้ตามปกติ",     "safariHidden": "ข้อความนี้จะถูกซ่อนไว้ขณะใช้ Safari",     "safariHelp": "หาก Safari ไม่เปิดเอง ให้ใช้ปุ่มด้านล่าง หน้าต่างนี้จะไม่ปิดเอง",     "safariOpen": "เปิดใน Safari",
+    "safariShotHall": "ห้องขุด", "safariShotMiner": "เครื่องขุดระบายอากาศ", "safariShotBoard": "แผงแฮช", "safariMineNet": "ดูแฮชเรตเครือข่าย ความยาก และฮาล์ฟวิ่งครั้งถัดไป ก่อนตั้งราคาเครื่อง", "safariMinePower": "ค่าไฟเป็นตัวตัดสินว่าเครื่องขุดเป็นธุรกิจหรือเครื่องทำความร้อน", "safariMineRisk": "ภาพเป็นเหมืองและเครื่องจริง การขุดอาจขาดทุน",
     "navHome": "หน้าแรก",
     "navChain": "ติดตามเชน",
     "navEcon": "Hashprice",
@@ -5192,6 +5210,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "vi": {
     "safariTitle": "Mở trang này bằng Safari",     "safariLead": "Mở trang này bằng Safari giúp thao tác hiệu quả hơn và màu sắc trông phong phú hơn.",     "safariNote": "Sau khi trang này được mở bằng Safari, trang web chạy bình thường.",     "safariHidden": "Thông báo này được giữ ẩn khi đang dùng Safari.",     "safariHelp": "Nếu Safari không tự mở, hãy dùng nút bên dưới. Cửa sổ này không tự đóng.",     "safariOpen": "Mở bằng Safari",
+    "safariShotHall": "Sảnh đào", "safariShotMiner": "Máy đào gió", "safariShotBoard": "Bo mạch hash", "safariMineNet": "Xem hashrate mạng, độ khó và lần halving tới trước khi định giá máy.", "safariMinePower": "Giá điện quyết định máy đào là việc kinh doanh hay máy sưởi.", "safariMineRisk": "Ảnh là mỏ và máy thật. Đào coin có thể lỗ.",
     "navHome": "Trang chủ",
     "navChain": "Theo dõi chuỗi",
     "navEcon": "Hashprice",
@@ -5480,6 +5499,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "tr": {
     "safariTitle": "Bu sayfayı Safari’de açın",     "safariLead": "Bu sayfayı Safari’de açmak kullanımı daha etkili kılar ve renkleri daha zengin gösterir.",     "safariNote": "Bu sayfa Safari’de açıldıktan sonra site normal çalışır.",     "safariHidden": "Safari kullanılırken bu bildirim gizli kalır.",     "safariHelp": "Safari kendiliğinden açılmazsa aşağıdaki düğmeyi kullanın. Bu pencere kendiliğinden kapanmaz.",     "safariOpen": "Safari’de aç",
+    "safariShotHall": "Madencilik salonu", "safariShotMiner": "Hava soğutmalı madenci", "safariShotBoard": "Hash kartı", "safariMineNet": "Makineye fiyat biçmeden önce ağ hashrate’ine, zorluğa ve sonraki yarılanmaya bakın.", "safariMinePower": "Elektrik fiyatı, madencinin iş mi yoksa ısıtıcı mı olduğunu belirler.", "safariMineRisk": "Fotoğraflar gerçek madenler ve makinelerdir. Madencilik para kaybettirebilir.",
     "navHome": "Ana sayfa",
     "navChain": "Zincir izleme",
     "navEcon": "Hashprice",
@@ -5768,6 +5788,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "pl": {
     "safariTitle": "Otwórz tę stronę w Safari",     "safariLead": "Otwarcie tej strony w Safari ułatwia obsługę i daje pełniejszy wygląd kolorów.",     "safariNote": "Po otwarciu tej strony w Safari witryna działa normalnie.",     "safariHidden": "Ten komunikat pozostaje ukryty, gdy używany jest Safari.",     "safariHelp": "Jeśli Safari nie otworzy się samo, użyj przycisku poniżej. To okno nie zamyka się samo.",     "safariOpen": "Otwórz w Safari",
+    "safariShotHall": "Hala wydobywcza", "safariShotMiner": "Koparka powietrzna", "safariShotBoard": "Płyta hash", "safariMineNet": "Zanim wycenisz maszynę, sprawdź hashrate sieci, trudność i najbliższy halving.", "safariMinePower": "Cena prądu rozstrzyga, czy koparka jest biznesem, czy grzejnikiem.", "safariMineRisk": "Zdjęcia pokazują prawdziwe kopalnie i maszyny. Kopanie może przynieść stratę.",
     "navHome": "Start",
     "navChain": "Podgląd łańcucha",
     "navEcon": "Hashprice",
@@ -6059,6 +6080,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
 window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   "nl": {
     "safariTitle": "Open deze pagina in Safari",     "safariLead": "Deze pagina in Safari openen maakt bedienen effectiever en geeft kleuren een rijker beeld.",     "safariNote": "Nadat deze pagina in Safari is geopend, werkt de site normaal.",     "safariHidden": "Deze melding blijft verborgen zolang Safari wordt gebruikt.",     "safariHelp": "Als Safari niet vanzelf opent, gebruik dan de knop hieronder. Dit venster sluit niet vanzelf.",     "safariOpen": "Openen in Safari",
+    "safariShotHall": "Mininghal", "safariShotMiner": "Luchtgekoelde miner", "safariShotBoard": "Hashboard", "safariMineNet": "Bekijk netwerkhashrate, moeilijkheid en de volgende halving voordat je een machine prijst.", "safariMinePower": "De stroomprijs bepaalt of een miner een zaak of een kachel is.", "safariMineRisk": "De foto’s tonen echte mijnen en machines. Mining kan geld kosten.",
     "navHome": "Home",
     "navChain": "Chain volgen",
     "navEcon": "Hashprice",
@@ -6347,6 +6369,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "sv": {
     "safariTitle": "Öppna den här sidan i Safari",     "safariLead": "Om du öppnar sidan i Safari blir den enklare att använda och färgerna ser fylligare ut.",     "safariNote": "När sidan har öppnats i Safari fungerar webbplatsen normalt.",     "safariHidden": "Det här meddelandet förblir dolt medan Safari används.",     "safariHelp": "Om Safari inte öppnas av sig själv, använd knappen nedan. Det här fönstret stängs inte av sig självt.",     "safariOpen": "Öppna i Safari",
+    "safariShotHall": "Mininghall", "safariShotMiner": "Luftkyld miner", "safariShotBoard": "Hashkort", "safariMineNet": "Titta på nätverkets hashrate, svårighet och nästa halvering innan du prissätter en maskin.", "safariMinePower": "Elpriset avgör om en miner är en affär eller ett element.", "safariMineRisk": "Bilderna visar riktiga gruvor och maskiner. Mining kan förlora pengar.",
     "navHome": "Hem",
     "navChain": "Kedjebevakning",
     "navEcon": "Hashprice",
@@ -6635,6 +6658,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "uk": {
     "safariTitle": "Відкрийте цю сторінку в Safari",     "safariLead": "Якщо відкрити цю сторінку в Safari, нею зручніше користуватися і кольори виглядають насиченіше.",     "safariNote": "Після відкриття цієї сторінки в Safari сайт працює нормально.",     "safariHidden": "Це повідомлення лишається прихованим, доки використовується Safari.",     "safariHelp": "Якщо Safari не відкрився сам, натисніть кнопку нижче. Це вікно саме не закривається.",     "safariOpen": "Відкрити в Safari",
+    "safariShotHall": "Майнінгова зала", "safariShotMiner": "Повітряний майнер", "safariShotBoard": "Хеш-плата", "safariMineNet": "Спочатку подивіться хешрейт мережі, складність і наступний халвінг, потім оцінюйте машину.", "safariMinePower": "Ціна електрики вирішує, майнер це бізнес чи обігрівач.", "safariMineRisk": "На фото справжні шахти й машини. Майнінг може завдати збитку.",
     "navHome": "Головна",
     "navChain": "Спостереження ланцюга",
     "navEcon": "Hashprice",
@@ -6923,6 +6947,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "cs": {
     "safariTitle": "Otevřete tuto stránku v Safari",     "safariLead": "Otevření této stránky v Safari usnadní ovládání a barvy budou působit sytěji.",     "safariNote": "Po otevření této stránky v Safari web funguje normálně.",     "safariHidden": "Toto upozornění zůstává skryté, dokud se používá Safari.",     "safariHelp": "Pokud se Safari neotevře samo, použijte tlačítko níže. Toto okno se samo nezavře.",     "safariOpen": "Otevřít v Safari",
+    "safariShotHall": "Těžební hala", "safariShotMiner": "Vzduchem chlazený miner", "safariShotBoard": "Hashboard", "safariMineNet": "Než oceníte stroj, podívejte se na hashrate sítě, obtížnost a další půlení.", "safariMinePower": "Cena elektřiny rozhodne, zda je miner byznys, nebo topení.", "safariMineRisk": "Fotky ukazují skutečné doly a stroje. Těžba může prodělat.",
     "navHome": "Domů",
     "navChain": "Sledování řetězce",
     "navEcon": "Hashprice",
@@ -7211,6 +7236,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ro": {
     "safariTitle": "Deschideți această pagină în Safari",     "safariLead": "Deschiderea acestei pagini în Safari face utilizarea mai eficientă și culorile mai bogate.",     "safariNote": "După deschiderea acestei pagini în Safari, site-ul funcționează normal.",     "safariHidden": "Acest anunț rămâne ascuns cât timp este folosit Safari.",     "safariHelp": "Dacă Safari nu se deschide singur, folosiți butonul de mai jos. Această fereastră nu se închide singură.",     "safariOpen": "Deschide în Safari",
+    "safariShotHall": "Hală de mining", "safariShotMiner": "Miner pe aer", "safariShotBoard": "Placă hash", "safariMineNet": "Uită-te la hashrate, dificultate și următorul halving înainte să pui preț pe o mașină.", "safariMinePower": "Prețul electricității decide dacă un miner este o afacere sau un calorifer.", "safariMineRisk": "Fotografiile arată mine și mașini reale. Miningul poate pierde bani.",
     "navHome": "Acasă",
     "navChain": "Urmărire lanț",
     "navEcon": "Hashprice",
@@ -7499,6 +7525,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "hu": {
     "safariTitle": "Nyissa meg ezt az oldalt Safariban",     "safariLead": "Ha ezt az oldalt Safariban nyitja meg, hatékonyabban kezelhető, és a színek gazdagabbnak látszanak.",     "safariNote": "Miután ezt az oldalt Safariban megnyitotta, a webhely rendesen működik.",     "safariHidden": "Ez a jelzés rejtve marad, amíg a Safari van használatban.",     "safariHelp": "Ha a Safari nem nyílik meg magától, használja az alábbi gombot. Ez az ablak nem záródik be magától.",     "safariOpen": "Megnyitás Safariban",
+    "safariShotHall": "Bányászcsarnok", "safariShotMiner": "Léghűtéses bányász", "safariShotBoard": "Hashlap", "safariMineNet": "Nézze meg a hálózati hashratet, a nehézséget és a következő felezést, mielőtt árat ad egy gépnek.", "safariMinePower": "Az áram ára dönti el, hogy a bányászgép üzlet vagy fűtőtest.", "safariMineRisk": "A fotók valódi bányákat és gépeket mutatnak. A bányászat pénzt veszíthet.",
     "navHome": "Kezdőlap",
     "navChain": "Láncfigyelés",
     "navEcon": "Hashprice",
@@ -7787,6 +7814,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "el": {
     "safariTitle": "Ανοίξτε αυτή τη σελίδα στο Safari",     "safariLead": "Το άνοιγμα αυτής της σελίδας στο Safari κάνει τον χειρισμό πιο αποτελεσματικό και τα χρώματα πιο πλούσια.",     "safariNote": "Αφού ανοίξει αυτή η σελίδα στο Safari, ο ιστότοπος λειτουργεί κανονικά.",     "safariHidden": "Αυτή η ειδοποίηση μένει κρυφή όσο χρησιμοποιείται το Safari.",     "safariHelp": "Αν το Safari δεν ανοίξει μόνο του, χρησιμοποιήστε το κουμπί από κάτω. Αυτό το παράθυρο δεν κλείνει μόνο του.",     "safariOpen": "Άνοιγμα στο Safari",
+    "safariShotHall": "Αίθουσα εξόρυξης", "safariShotMiner": "Εξορύκτης αέρα", "safariShotBoard": "Πλακέτα hash", "safariMineNet": "Δείτε το hashrate, τη δυσκολία και το επόμενο halving πριν τιμολογήσετε μια μηχανή.", "safariMinePower": "Η τιμή του ρεύματος αποφασίζει αν ένας εξορύκτης είναι επιχείρηση ή θερμάστρα.", "safariMineRisk": "Οι φωτογραφίες δείχνουν πραγματικά ορυχεία και μηχανές. Η εξόρυξη μπορεί να χάσει χρήματα.",
     "navHome": "Αρχική",
     "navChain": "Παρακολούθηση αλυσίδας",
     "navEcon": "Hashprice",
@@ -8075,6 +8103,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "da": {
     "safariTitle": "Åbn denne side i Safari",     "safariLead": "Hvis du åbner siden i Safari, bliver den nemmere at bruge, og farverne ser fyldigere ud.",     "safariNote": "Når siden er åbnet i Safari, kører webstedet normalt.",     "safariHidden": "Denne besked forbliver skjult, mens Safari bruges.",     "safariHelp": "Hvis Safari ikke åbner af sig selv, så brug knappen nedenfor. Dette vindue lukker ikke af sig selv.",     "safariOpen": "Åbn i Safari",
+    "safariShotHall": "Mininghal", "safariShotMiner": "Luftkølet miner", "safariShotBoard": "Hashboard", "safariMineNet": "Se netværkets hashrate, sværhedsgrad og næste halving, før du prissætter en maskine.", "safariMinePower": "Elprisen afgør, om en miner er en forretning eller en radiator.", "safariMineRisk": "Billederne viser rigtige miner og maskiner. Mining kan tabe penge.",
     "navHome": "Hjem",
     "navChain": "Kædeovervågning",
     "navEcon": "Hashprice",
@@ -8363,6 +8392,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "fi": {
     "safariTitle": "Avaa tämä sivu Safarissa",     "safariLead": "Kun avaat sivun Safarissa, sitä on helpompi käyttää ja värit näyttävät täyteläisemmiltä.",     "safariNote": "Kun sivu on avattu Safarissa, sivusto toimii normaalisti.",     "safariHidden": "Tämä ilmoitus pysyy piilossa, kun Safari on käytössä.",     "safariHelp": "Jos Safari ei avaudu itsestään, käytä alla olevaa painiketta. Tämä ikkuna ei sulkeudu itsestään.",     "safariOpen": "Avaa Safarissa",
+    "safariShotHall": "Louintahalli", "safariShotMiner": "Ilmajäähdytteinen louhin", "safariShotBoard": "Hash-kortti", "safariMineNet": "Katso verkon hashrate, vaikeus ja seuraava puolitus ennen kuin hinnoittelet koneen.", "safariMinePower": "Sähkön hinta ratkaisee, onko louhin liiketoimintaa vai lämmitin.", "safariMineRisk": "Kuvat ovat oikeita kaivoksia ja koneita. Louhinta voi tuottaa tappiota.",
     "navHome": "Etusivu",
     "navChain": "Ketjun seuranta",
     "navEcon": "Hashprice",
@@ -8651,6 +8681,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "no": {
     "safariTitle": "Åpne denne siden i Safari",     "safariLead": "Hvis du åpner siden i Safari, blir den enklere å bruke og fargene ser fyldigere ut.",     "safariNote": "Når siden er åpnet i Safari, fungerer nettstedet som normalt.",     "safariHidden": "Denne meldingen forblir skjult mens Safari brukes.",     "safariHelp": "Hvis Safari ikke åpnes av seg selv, bruk knappen nedenfor. Dette vinduet lukkes ikke av seg selv.",     "safariOpen": "Åpne i Safari",
+    "safariShotHall": "Mininghall", "safariShotMiner": "Luftkjølt miner", "safariShotBoard": "Hashbrett", "safariMineNet": "Se nettverkets hashrate, vanskelighet og neste halvering før du priser en maskin.", "safariMinePower": "Strømprisen avgjør om en miner er en forretning eller en ovn.", "safariMineRisk": "Bildene viser ekte gruver og maskiner. Mining kan tape penger.",
     "navHome": "Hjem",
     "navChain": "Kjedeovervåking",
     "navEcon": "Hashprice",
@@ -8939,6 +8970,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "bg": {
     "safariTitle": "Отворете тази страница в Safari",     "safariLead": "Отварянето на тази страница в Safari прави работата по-ефективна и цветовете изглеждат по-наситени.",     "safariNote": "След като тази страница се отвори в Safari, сайтът работи нормално.",     "safariHidden": "Това съобщение остава скрито, докато се използва Safari.",     "safariHelp": "Ако Safari не се отвори сам, използвайте бутона отдолу. Този прозорец не се затваря сам.",     "safariOpen": "Отвори в Safari",
+    "safariShotHall": "Зала за копаене", "safariShotMiner": "Въздушен копач", "safariShotBoard": "Хеш платка", "safariMineNet": "Вижте хешрейта, трудността и следващото половяване, преди да оцените машина.", "safariMinePower": "Цената на тока решава дали копачът е бизнес или печка.", "safariMineRisk": "Снимките са от истински мини и машини. Копаенето може да донесе загуба.",
     "navHome": "Начало",
     "navChain": "Наблюдение на веригата",
     "navEcon": "Hashprice",
@@ -9227,6 +9259,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "tl": {
     "safariTitle": "Buksan ang pahinang ito sa Safari",     "safariLead": "Ang pagbukas ng pahinang ito sa Safari ay nagpapadali ng paggamit at nagpapatingkad ng mga kulay.",     "safariNote": "Kapag nabuksan ang pahinang ito sa Safari, normal na gumagana ang site.",     "safariHidden": "Nananatiling nakatago ang paunawang ito habang ginagamit ang Safari.",     "safariHelp": "Kung hindi kusang bumukas ang Safari, gamitin ang button sa ibaba. Hindi kusang nagsasara ang window na ito.",     "safariOpen": "Buksan sa Safari",
+    "safariShotHall": "Bulwagan ng pagmimina", "safariShotMiner": "Air miner", "safariShotBoard": "Hashboard", "safariMineNet": "Tingnan ang hashrate, difficulty, at susunod na halving bago presyuhan ang makina.", "safariMinePower": "Ang presyo ng kuryente ang magpapasya kung negosyo o pampainit ang miner.", "safariMineRisk": "Tunay na minahan at makina ang mga larawan. Maaaring malugi ang pagmimina.",
     "navHome": "Home",
     "navChain": "Bantay chain",
     "navEcon": "Hashprice",
@@ -9515,6 +9548,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "sw": {
     "safariTitle": "Fungua ukurasa huu katika Safari",     "safariLead": "Kufungua ukurasa huu katika Safari hufanya uendeshaji kuwa bora zaidi na rangi kuonekana tajiri zaidi.",     "safariNote": "Baada ya ukurasa huu kufunguliwa katika Safari, tovuti hufanya kazi kawaida.",     "safariHidden": "Taarifa hii hubaki imefichwa wakati Safari inatumika.",     "safariHelp": "Ikiwa Safari haitafunguka yenyewe, tumia kitufe kilicho chini. Dirisha hili halijifungi lenyewe.",     "safariOpen": "Fungua katika Safari",
+    "safariShotHall": "Ukumbi wa uchimbaji", "safariShotMiner": "Mchimba hewa", "safariShotBoard": "Bodi ya hash", "safariMineNet": "Angalia hashrate ya mtandao, ugumu na halving ijayo kabla ya kuweka bei ya mashine.", "safariMinePower": "Bei ya umeme huamua kama mchimba ni biashara au hita.", "safariMineRisk": "Picha ni migodi na mashine halisi. Uchimbaji unaweza kupoteza pesa.",
     "navHome": "Nyumbani",
     "navChain": "Fuatilia mnyororo",
     "navEcon": "Hashprice",
@@ -9803,6 +9837,7 @@ window.NEXA_PACKS = Object.assign(window.NEXA_PACKS || {}, {
   },
   "ur": {
     "safariTitle": "اس صفحے کو Safari میں کھولیں",     "safariLead": "اس صفحے کو Safari براؤزر میں کھولنے سے استعمال زیادہ مؤثر ہوتا ہے اور رنگ زیادہ بھرپور دکھائی دیتے ہیں۔",     "safariNote": "اس صفحے کو Safari میں کھولنے کے بعد ویب سائٹ معمول کے مطابق چلتی ہے۔",     "safariHidden": "Safari استعمال کرتے وقت یہ اطلاع پوشیدہ رہتی ہے۔",     "safariHelp": "اگر Safari خود نہ کھلے تو نیچے والا بٹن استعمال کریں۔ یہ ونڈو خود بند نہیں ہوتی۔",     "safariOpen": "Safari میں کھولیں",
+    "safariShotHall": "مائننگ ہال", "safariShotMiner": "ایئر مائنر", "safariShotBoard": "ہیش بورڈ", "safariMineNet": "مشین کی قیمت لگانے سے پہلے نیٹ ورک ہیش ریٹ، مشکل اور اگلی ہلونگ دیکھیں۔", "safariMinePower": "بجلی کی قیمت طے کرتی ہے کہ مائنر کاروبار ہے یا ہیٹر۔", "safariMineRisk": "تصویریں اصلی کان اور مشینوں کی ہیں۔ مائننگ میں نقصان ہو سکتا ہے۔",
     "navHome": "ہوم",
     "navChain": "چین نگرانی",
     "navEcon": "Hashprice",
