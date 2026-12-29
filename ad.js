@@ -5,7 +5,7 @@
 
   function bootLocale() {
     I.fillSelect();
-    I.apply(I.savedLang() || "en");
+    I.apply(I.savedLang() || I.pickBrowser() || "en");
     I.detectLocale().then((loc) => {
       if (!I.isManual()) I.apply(loc.lang || "en");
     }).catch(() => {

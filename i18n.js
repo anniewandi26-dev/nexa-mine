@@ -534,10 +534,26 @@
     document.dispatchEvent(new CustomEvent("nexa:lang", { detail: { lang: meta.code } }));
   }
 
+  function pageFile() {
+    return (location.pathname.split("/").pop() || "").toLowerCase();
+  }
+
+  function isEntryPage() {
+    const file = pageFile();
+    return file === "" || file === "index.html";
+  }
+
+  function clearManualOnOpen() {
+    if (!isEntryPage()) return;
+    manualLang = false;
+    try { sessionStorage.removeItem("nexa-lang"); } catch (e) {}
+  }
+
   function fillSelect() {
     const sel = document.getElementById("langSelect");
     if (!sel) return;
     sel.innerHTML = LANGS.map((l) => `<option value="${l.code}">${l.native}</option>`).join("");
+    clearManualOnOpen();
     const saved = readSavedLang();
     if (saved) {
       manualLang = true;

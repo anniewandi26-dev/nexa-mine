@@ -1165,7 +1165,7 @@
 
   async function boot() {
     I.fillSelect();
-    I.apply(I.savedLang() || "en");
+    I.apply(I.savedLang() || I.pickBrowser() || "en");
     bind();
     startHeroAds();
     renderAll();

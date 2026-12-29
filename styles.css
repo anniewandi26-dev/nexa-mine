@@ -816,6 +816,8 @@ html[dir="rtl"] .drawer {
   .header-row { padding: 10px 0; align-items: flex-start; }
   .ad-panel { padding: 22px 18px; }
   .ad-panel h1 { font-size: 1.8rem; }
+  .ad-stage { padding: 88px 14px 88px; }
+  .ad-slogan { font-size: 0.98rem; }
 }
 
 .ad-page {
@@ -827,8 +829,9 @@ html[dir="rtl"] .drawer {
   position: relative;
   min-height: 100vh;
   display: grid;
-  place-items: end start;
+  place-items: center;
   overflow: hidden;
+  padding: 88px 18px;
 }
 .ad-bg {
   position: absolute;
@@ -837,13 +840,14 @@ html[dir="rtl"] .drawer {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: brightness(1.42) saturate(1.12) contrast(1.04);
 }
 .ad-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 9, 12, 0.88) 0%, rgba(7, 9, 12, 0.55) 48%, rgba(7, 9, 12, 0.28) 100%),
-    linear-gradient(180deg, rgba(7, 9, 12, 0.2), rgba(7, 9, 12, 0.78));
+    linear-gradient(180deg, rgba(7, 9, 12, 0.22), rgba(7, 9, 12, 0.12) 42%, rgba(7, 9, 12, 0.34)),
+    radial-gradient(ellipse at center, rgba(7, 9, 12, 0.08), rgba(7, 9, 12, 0.28));
 }
 .ad-top {
   position: absolute;
@@ -860,20 +864,30 @@ html[dir="rtl"] .drawer {
 .ad-panel {
   position: relative;
   z-index: 2;
-  width: min(640px, calc(100% - 36px));
-  margin: 0 0 48px 28px;
-  padding: 28px;
+  width: min(680px, calc(100% - 36px));
+  margin: 0;
+  padding: 32px 28px;
   border: 1px solid var(--line-strong);
   border-radius: 16px;
-  background: rgba(12, 16, 22, 0.78);
+  background: rgba(12, 16, 22, 0.72);
   box-shadow: var(--shadow);
+  text-align: center;
+}
+.ad-slogan {
+  margin: 0 0 14px;
+  color: var(--copper-2);
+  font-size: clamp(1.02rem, 2.2vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
 }
 .ad-panel h1 {
   margin: 8px 0 12px;
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.15;
 }
-.ad-panel .lead { color: #d5dde6; }
+.ad-panel .lead { color: #e4ebf2; }
+.ad-panel .hero-actions { justify-content: center; }
 .ad-caption {
   margin: 14px 0 0;
   color: var(--muted);
