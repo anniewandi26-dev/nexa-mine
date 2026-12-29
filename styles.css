@@ -186,6 +186,9 @@ button, input, select, textarea { font: inherit; }
 }
 .topic-card strong, .path-card h3 { display: block; margin: 0 0 6px; }
 .topic-card span, .path-card p { color: var(--muted); font-size: 0.9rem; }
+.topic-card .photo { height: 132px; margin: 0 0 10px; }
+.topic-card .caption { display: block; margin-top: 8px; font-style: normal; }
+.topic-card:hover { border-color: var(--line-strong); }
 .path-card .photo { height: 140px; margin-bottom: 10px; }
 .path-card .btn { margin-top: 8px; }
 .header-tools {

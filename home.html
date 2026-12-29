@@ -6,7 +6,7 @@
   <title>Home · NEXA MINE</title>
   <meta name="description" content="NEXA MINE is a mining intelligence desk with live public data, hardware notes, and ROI tools. Each topic has its own page." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310141a'/><path d='M18 42V22h8l6 12 6-12h8v20h-7V31l-5 10h-4l-5-10v11z' fill='%23d4a85c'/></svg>" />
-  <link rel="stylesheet" href="styles.css?v=20261229g" />
+  <link rel="stylesheet" href="styles.css?v=20261229h" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -99,21 +99,96 @@
         <p data-i18n="dirLead">Each subject now has its own page. Open one desk at a time instead of scrolling the whole site.</p>
       </div></div>
       <div class="topic-grid">
-        <a class="topic-card" href="network.html"><strong data-i18n="navDash">Network</strong><span data-i18n="dashLead">A working desk for the Bitcoin network: current hashrate, difficulty, next halving, recommended on-chain fees, and the daily subsidy of 450 BTC after the April 2024 halving.</span></a>
-        <a class="topic-card" href="chain.html"><strong data-i18n="navChain">Chain watch</strong><span data-i18n="chainLead">This desk reads public Bitcoin data. The age clock moves every second. Height, blocks, difficulty adjustment, and the mempool refresh from mempool.space about once a minute. Nothing here is mined on your computer.</span></a>
-        <a class="topic-card" href="economics.html"><strong data-i18n="navEcon">Hashprice</strong><span data-i18n="econLead">Hashprice is the live USD income of one petahash for one day, before power. The table then prices each listed machine from today’s network data and shows the electricity price where that machine’s daily net reaches zero.</span></a>
-        <a class="topic-card" href="solo.html"><strong data-i18n="navSolo">Solo odds</strong><span data-i18n="soloLead">Solo mining is a lottery whose odds are set by today’s real network difficulty. A desktop Bitaxe can still win, but the waiting time is measured in centuries, not evenings.</span></a>
-        <a class="topic-card" href="hardware.html"><strong data-i18n="navHw">Hardware</strong><span data-i18n="hwLead">Twelve working machines, from a 17-watt desktop lottery miner to hydro and immersion flagships. Open any card for power, chip layout, deployment, pros and cons, and a live daily P&amp;L.</span></a>
-        <a class="topic-card" href="plans.html"><strong data-i18n="navPlans">Plans</strong><span data-i18n="planLead">Four budget bands, each with power work, networking, exhaust, noise control, and a realistic operating-cost sheet. The DIY bill of materials is on its own page.</span></a>
-        <a class="topic-card" href="diy.html"><strong data-i18n="navDiy">DIY sheet</strong><span data-i18n="diyLead">Add machines, set your electricity price, and export a professional configuration list with monthly power cost and estimated monthly net.</span></a>
-        <a class="topic-card" href="calculator.html"><strong data-i18n="navCalc">Calculator</strong><span data-i18n="calcLead">Enter hashrate, power, machine price, pool fee, and electricity. The desk uses live coin prices and live Bitcoin difficulty, then stress-tests the same machine from $0.02 to $0.12 per kWh.</span></a>
-        <a class="topic-card" href="power.html"><strong data-i18n="navPower">Power stress</strong><span data-i18n="sensLead">The same machine, the same coin price, eleven power prices. Read down the net column: this is usually the number that decides whether a miner is a business or a heater.</span></a>
-        <a class="topic-card" href="backtest.html"><strong data-i18n="navBack">Backtest</strong><span data-i18n="backLead">A $5,000 mining path and a $5,000 spot-buy path behave differently in bull and bear markets. Mining adds hardware decay, electricity, and difficulty risk. Spot adds price risk with no operating cost. Neither path is free money.</span></a>
-        <a class="topic-card" href="sites.html"><strong data-i18n="navSites">Jurisdictions</strong><span data-i18n="infraLead">Eight mining jurisdictions compared on industrial power, climate, policy, and infrastructure, then a practical cooling chapter from air to immersion and home silencer boxes.</span></a>
-        <a class="topic-card" href="cooling.html"><strong data-i18n="navCool">Cooling</strong><span data-i18n="infraLead">Eight mining jurisdictions compared on industrial power, climate, policy, and infrastructure, then a practical cooling chapter from air to immersion and home silencer boxes.</span></a>
-        <a class="topic-card" href="guide.html"><strong data-i18n="navGuide">8-step guide</strong><span data-i18n="acadLead">Eight steps from a load calculation to tax records, sixteen glossary terms you can open, and a ten-point used-miner inspection list with real kernel log errors.</span></a>
-        <a class="topic-card" href="glossary.html"><strong data-i18n="navGloss">Glossary</strong><span data-i18n="glossTitle">Sixteen core mining terms</span></a>
-        <a class="topic-card" href="inspect.html"><strong data-i18n="navInspect">Used-miner check</strong><span data-i18n="checkTitle">Used-miner inspection · 10-point red/black list</span></a>
+        <a class="topic-card" href="network.html">
+          <img class="photo" src="images/aerial-hut8-2.jpg" alt="Top-down aerial view of rows of mining modules" />
+          <strong data-i18n="navDash">Network</strong>
+          <span data-i18n="dashLead">A working desk for the Bitcoin network: current hashrate, difficulty, next halving, recommended on-chain fees, and the daily subsidy of 450 BTC after the April 2024 halving.</span>
+          <em class="caption">Real top-down aerial view of Hut 8 mining modules in Medicine Hat. Curtis Huisman, CC BY 4.0.</em>
+        </a>
+        <a class="topic-card" href="chain.html">
+          <img class="photo" src="images/hero-farm.jpg" alt="A real Bitcoin mining hall with racks of machines and green status lights" />
+          <strong data-i18n="navChain">Chain watch</strong>
+          <span data-i18n="chainLead">This desk reads public Bitcoin data. The age clock moves every second. Height, blocks, difficulty adjustment, and the mempool refresh from mempool.space about once a minute. Nothing here is mined on your computer.</span>
+          <em class="caption">Real Bitcoin mining hall with racks and green status lights. Marko Ahtisaari, CC BY 2.0.</em>
+        </a>
+        <a class="topic-card" href="economics.html">
+          <img class="photo" src="images/avalon-a10.jpg" alt="Real Canaan Avalon air miners shown from intake and fan sides" />
+          <strong data-i18n="navEcon">Hashprice</strong>
+          <span data-i18n="econLead">Hashprice is the live USD income of one petahash for one day, before power. The table then prices each listed machine from today’s network data and shows the electricity price where that machine’s daily net reaches zero.</span>
+          <em class="caption">Real Canaan AvalonMiner A10 machines, intake side and fan side. Canaan, CC BY-SA 4.0.</em>
+        </a>
+        <a class="topic-card" href="solo.html">
+          <img class="photo" src="images/usb-miners.jpg" alt="Small USB Bitcoin miners plugged into a powered hub" />
+          <strong data-i18n="navSolo">Solo odds</strong>
+          <span data-i18n="soloLead">Solo mining is a lottery whose odds are set by today’s real network difficulty. A desktop Bitaxe can still win, but the waiting time is measured in centuries, not evenings.</span>
+          <em class="caption">Real USB Bitcoin miners on a powered hub. Someone Not Awful, CC BY-SA 4.0. Desk-scale hardware.</em>
+        </a>
+        <a class="topic-card" href="hardware.html">
+          <img class="photo" src="images/avalon-821.jpg" alt="A silver AvalonMiner 821 on a white background" />
+          <strong data-i18n="navHw">Hardware</strong>
+          <span data-i18n="hwLead">Twelve working machines, from a 17-watt desktop lottery miner to hydro and immersion flagships. Open any card for power, chip layout, deployment, pros and cons, and a live daily P&amp;L.</span>
+          <em class="caption">Real Canaan AvalonMiner 821. Lily Han, CC BY-SA 4.0.</em>
+        </a>
+        <a class="topic-card" href="plans.html">
+          <img class="photo" src="images/hut8-box1.jpg" alt="An open mining module with racks visible inside" />
+          <strong data-i18n="navPlans">Plans</strong>
+          <span data-i18n="planLead">Four budget bands, each with power work, networking, exhaust, noise control, and a realistic operating-cost sheet. The DIY bill of materials is on its own page.</span>
+          <em class="caption">Real Bitfury BlockBox AC at Hut 8 Medicine Hat, racks visible inside. Curtis Huisman, CC BY 4.0.</em>
+        </a>
+        <a class="topic-card" href="diy.html">
+          <img class="photo" src="images/antminer-s9.jpg" alt="A real Antminer S9 running beside its power supply" />
+          <strong data-i18n="navDiy">DIY sheet</strong>
+          <span data-i18n="diyLead">Add machines, set your electricity price, and export a professional configuration list with monthly power cost and estimated monthly net.</span>
+          <em class="caption">Real home Antminer S9 with Bitmain power supply, duct, and wall circuit. Steve Rainwater, CC BY-SA 2.0.</em>
+        </a>
+        <a class="topic-card" href="calculator.html">
+          <img class="photo" src="images/bitmain-miner.jpg" alt="A real Antminer S9 and Bitmain power supply on a glass table" />
+          <strong data-i18n="navCalc">Calculator</strong>
+          <span data-i18n="calcLead">Enter hashrate, power, machine price, pool fee, and electricity. The desk uses live coin prices and live Bitcoin difficulty, then stress-tests the same machine from $0.02 to $0.12 per kWh.</span>
+          <em class="caption">Real Antminer S9 and APW power supply laid out on a table. Uijtdewilligen, CC BY-SA 4.0.</em>
+        </a>
+        <a class="topic-card" href="power.html">
+          <img class="photo" src="images/pdu-rack.jpg" alt="A datacenter rack with power distribution units and network cables" />
+          <strong data-i18n="navPower">Power stress</strong>
+          <span data-i18n="sensLead">The same machine, the same coin price, eleven power prices. Read down the net column: this is usually the number that decides whether a miner is a business or a heater.</span>
+          <em class="caption">Real datacenter rack with A/B power distribution. Schleifenbauer, CC BY-SA 4.0. Power reference, not a mining hall.</em>
+        </a>
+        <a class="topic-card" href="backtest.html">
+          <img class="photo" src="images/aerial-hut8.jpg" alt="Aerial view of a real container mining site" />
+          <strong data-i18n="navBack">Backtest</strong>
+          <span data-i18n="backLead">A $5,000 mining path and a $5,000 spot-buy path behave differently in bull and bear markets. Mining adds hardware decay, electricity, and difficulty risk. Spot adds price risk with no operating cost. Neither path is free money.</span>
+          <em class="caption">Real aerial view of the Hut 8 Medicine Hat mining site. Curtis Huisman, CC BY 4.0.</em>
+        </a>
+        <a class="topic-card" href="sites.html">
+          <img class="photo" src="images/iceland-geo.jpg" alt="A real geothermal plant with steam and surface pipelines" />
+          <strong data-i18n="navSites">Jurisdictions</strong>
+          <span data-i18n="infraLead">Eight mining jurisdictions compared on industrial power, climate, policy, and infrastructure, then a practical cooling chapter from air to immersion and home silencer boxes.</span>
+          <em class="caption">Real Iceland geothermal plant with steam and surface pipelines. Energy reference for a mining jurisdiction.</em>
+        </a>
+        <a class="topic-card" href="cooling.html">
+          <img class="photo" src="images/immersion-rack.jpg" alt="A pink immersion mining rack with modules installed" />
+          <strong data-i18n="navCool">Cooling</strong>
+          <span data-i18n="infraLead">Eight mining jurisdictions compared on industrial power, climate, policy, and infrastructure, then a practical cooling chapter from air to immersion and home silencer boxes.</span>
+          <em class="caption">Real BiXBiT mobile immersion rack with modules installed. Stealth2021, CC BY-SA 4.0.</em>
+        </a>
+        <a class="topic-card" href="guide.html">
+          <img class="photo" src="images/racks-mirabel.jpg" alt="Rows of ASIC miners in a real mining facility aisle" />
+          <strong data-i18n="navGuide">8-step guide</strong>
+          <span data-i18n="acadLead">Eight steps from a load calculation to tax records, sixteen glossary terms you can open, and a ten-point used-miner inspection list with real kernel log errors.</span>
+          <em class="caption">Real rack aisle at the Argo Blockchain Mirabel facility, 2018. MikeBogosian, CC BY-SA 4.0.</em>
+        </a>
+        <a class="topic-card" href="glossary.html">
+          <img class="photo" src="images/hashboard.jpg" alt="A real Antminer hashboard with heatsinks and ASIC packages" />
+          <strong data-i18n="navGloss">Glossary</strong>
+          <span data-i18n="glossTitle">Sixteen core mining terms</span>
+          <em class="caption">Real Antminer S9 hashboard, model label visible. John McMaster, CC BY 4.0.</em>
+        </a>
+        <a class="topic-card" href="inspect.html">
+          <img class="photo" src="images/hashboard.jpg" alt="A real Antminer hashboard used as an inspection reference" />
+          <strong data-i18n="navInspect">Used-miner check</strong>
+          <span data-i18n="checkTitle">Used-miner inspection · 10-point red/black list</span>
+          <em class="caption">Real Antminer hashboard. John McMaster, CC BY 4.0. Inspection starts with boards like this.</em>
+        </a>
       </div>
     </section>
   </main>
