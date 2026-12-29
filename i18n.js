@@ -78,11 +78,27 @@
   const en = {
     skip: "Skip to content",
     brandTag: "Global mining intelligence desk",
-    navDash: "Dashboard", navHw: "Hardware", navPlans: "Plans", navCalc: "Calculator", navInfra: "Infrastructure", navAcademy: "Academy",
+    navHome: "Home", navDash: "Network", navHw: "Hardware", navPlans: "Plans", navCalc: "Calculator", navInfra: "Sites", navAcademy: "Academy",
+    navChain: "Chain watch", navEcon: "Hashprice", navSolo: "Solo odds", navDiy: "DIY sheet", navPower: "Power stress", navBack: "Backtest", navSites: "Jurisdictions", navCool: "Cooling", navGuide: "8-step guide", navGloss: "Glossary", navInspect: "Used-miner check",
+    dirTitle: "Topic directory", dirLead: "Each subject now has its own page. Open one desk at a time instead of scrolling the whole site.",
+    todayTitle: "Today’s desk", todayLead: "Three live readings from the same public price and difficulty model used by the calculators. These are planning figures, not a wallet balance.",
+    todayBest: "Best net at $0.07", todayBreak: "S21 XP break-even power", todayMachine: "Reference machine",
+    pathTitle: "Three honest starting points", pathLead: "Most visitors need a path before they need a catalog. Pick the one that matches the building, the noise limit, and the power bill.",
+    pathHome: "Home or desk", pathHomeBody: "A quiet board can teach pool setup. A full air ASIC needs a garage, a dedicated circuit, and a plan for heat.",
+    pathHost: "Hosted hall", pathHostBody: "Containers and racks move noise and electrical work off the house. The contract power price still decides the result.",
+    pathWait: "Wait and measure", pathWaitBody: "If today’s break-even power is below your real electricity price, the useful move is to keep the meter reading and skip the invoice.",
+    pathOpen: "Open this path",
+    adKicker: "NEXA MINE desk",
+    adTitle: "Look at the mine before you price a machine.",
+    adLead: "Real mining halls, live network figures, and electricity math. This desk does not mine on your computer, and mining can lose money.",
+    adEnter: "Enter the desk",
+    adLoading: "Opening the desk",
+    adWait: "The page opens after 10 seconds.",
+    adPhoto: "Real Bitcoin mining hall with racks and green status lights. Marko Ahtisaari, CC BY 2.0.",
     langLabel: "Language",
     heroKicker: "On-chain first · hardware second · electricity always",
     heroTitle: "See the network, price the machine, then decide if mining still makes sense.",
-    heroLead: "NEXA MINE pulls live Bitcoin hashrate, difficulty, block height, pool share, and multi-coin prices from public APIs. Every calculator on this page uses those numbers, and falls back to a dated real snapshot if the network is slow or rate-limited.",
+    heroLead: "NEXA MINE pulls live Bitcoin hashrate, difficulty, block height, pool share, and multi-coin prices from public APIs. Every calculator on this desk uses those numbers, and falls back to a dated real snapshot if the network is slow or rate-limited.",
     ctaCalc: "Open ROI calculator", ctaAcademy: "Read the 8-step farm guide",
     dashTitle: "Hashrate panorama",
     dashLead: "A working desk for the Bitcoin network: current hashrate, difficulty, next halving, recommended on-chain fees, and the daily subsidy of 450 BTC after the April 2024 halving.",
@@ -160,7 +176,7 @@
     hwLead: "Twelve working machines, from a 17-watt desktop lottery miner to hydro and immersion flagships. Open any card for power, chip layout, deployment, pros and cons, and a live daily P&L.",
     hwPriceNote: "Hardware figures are indicative USD desk quotes from public listings checked on 29 Dec 2026. They are not a live checkout price. Seller, condition, shipping, and tax change the invoice. Daily net and daily power are calculated from live coin price, live difficulty, each machine’s watts, and the default $0.07/kWh electricity assumption.",
     planTitle: "Mining plans and hosting",
-    planLead: "Four budget bands, each with power work, networking, exhaust, noise control, and a realistic operating-cost sheet. Then build a dream farm and export the bill of materials.",
+    planLead: "Four budget bands, each with power work, networking, exhaust, noise control, and a realistic operating-cost sheet. The DIY bill of materials is on its own page.",
     diyTitle: "Dream farm DIY sheet",
     diyLead: "Add machines, set your electricity price, and export a professional configuration list with monthly power cost and estimated monthly net.",
     diyMiner: "Machine", diyQty: "Quantity", diyAdd: "Add to sheet", diyExport: "Export configuration",
@@ -219,11 +235,27 @@
     en,
     zh: pack({
       skip: "跳到正文", brandTag: "全球挖矿情报台",
-      navDash: "算力全景", navHw: "设备库", navPlans: "方案托管", navCalc: "收益计算", navInfra: "矿场基建", navAcademy: "新手学院",
+      navHome: "首页", navDash: "网络全景", navHw: "设备库", navPlans: "方案托管", navCalc: "收益计算", navInfra: "矿场", navAcademy: "学院",
+      navChain: "链上观察", navEcon: "算力收益", navSolo: "独立挖矿", navDiy: "自建清单", navPower: "电价压力", navBack: "历史回测", navSites: "矿区电力", navCool: "散热", navGuide: "八步指南", navGloss: "术语", navInspect: "验机",
+      dirTitle: "主题目录", dirLead: "每个主题单独成页。一次只打开一个工作台，不用在一整页里往下翻。",
+      todayTitle: "今日结论", todayLead: "三个读数来自计算器用的同一套公开币价和难度。这是规划数字，不是钱包余额。",
+      todayBest: "电价 0.07 美元时净收益最高", todayBreak: "S21 XP 回本电价", todayMachine: "对照机型",
+      pathTitle: "三个老实的起点", pathLead: "多数人先要一条路，再要目录。按房子、噪音和电费选。",
+      pathHome: "家用或桌面", pathHomeBody: "安静的小板可以学矿池设置。完整风冷矿机需要车库、独立电路和排热方案。",
+      pathHost: "托管机房", pathHostBody: "集装箱和机架把噪音与电力工程移出住宅。合同电价仍然决定结果。",
+      pathWait: "先测量再决定", pathWaitBody: "如果今天的回本电价低于你的真实电价，先留下电表读数，比先付机器款更有用。",
+      pathOpen: "打开这条路",
+      adKicker: "NEXA MINE 工作台",
+      adTitle: "先看矿场，再给机器定价。",
+      adLead: "真实矿场照片、实时网络数字和电费测算。这个工作台不会用你的电脑挖矿，挖矿也可能亏钱。",
+      adEnter: "进入页面",
+      adLoading: "正在进入工作台",
+      adWait: "10 秒后打开页面。",
+      adPhoto: "真实比特币矿场，机架亮着绿色状态灯。Marko Ahtisaari，CC BY 2.0。",
       langLabel: "语言",
       heroKicker: "先看链上，再看机器，电费永远第一",
       heroTitle: "先看懂全网，再给矿机定价，最后判断挖矿是否还划算。",
-      heroLead: "NEXA MINE 从公开接口拉取比特币实时算力、难度、区块高度、矿池占比和多币种价格。本页所有计算器都使用这些数字；若网络缓慢或接口限流，会平滑回退到带日期的真实快照。",
+      heroLead: "NEXA MINE 从公开接口拉取比特币实时算力、难度、区块高度、矿池占比和多币种价格。本站所有计算器都使用这些数字；若网络缓慢或接口限流，会平滑回退到带日期的真实快照。",
       ctaCalc: "打开收益计算器", ctaAcademy: "阅读八步建场指南",
       dashTitle: "算力全景",
       dashLead: "比特币网络工作台：当前算力、难度、下次减半、推荐链上手续费，以及 2024 年 4 月减半后每天 450 BTC 的补贴产量。",
@@ -263,7 +295,7 @@
       hwLead: "十二款在用设备，从十几瓦的桌面彩票矿机到液冷旗舰。打开任意卡片，可看供电、芯片布局、部署建议、优缺点和实时日收益。",
       hwPriceNote: "设备价格是 2026 年 12 月 29 日核对过的公开挂牌美元参考价，不是实时结账价。卖家、成色、运费和税费会改变最终账单。日净利和日电费按实时币价、实时难度、机器功耗，以及默认每度 0.07 美元电价计算。",
       planTitle: "挖矿方案与托管",
-      planLead: "四档预算，每档都写清电力改造、网络、排风降噪和真实运营成本。然后组装梦幻矿场并导出配置单。",
+      planLead: "四档预算，每档都写清电力改造、网络、排风降噪和真实运营成本。自建配置单在单独一页。",
       diyTitle: "我的梦幻矿场 DIY 配置单",
       diyLead: "加入矿机、设定电价，导出包含设备明细、预估月电费和预估月净利的专业清单。",
       diyMiner: "设备", diyQty: "数量", diyAdd: "加入清单", diyExport: "导出配置单",
@@ -313,11 +345,27 @@
     }),
     "zh-TW": pack({
       skip: "跳到正文", brandTag: "全球挖礦情報台",
-      navDash: "算力全景", navHw: "設備庫", navPlans: "方案託管", navCalc: "收益計算", navInfra: "礦場基建", navAcademy: "新手學院",
+      navHome: "首頁", navDash: "網路全景", navHw: "設備庫", navPlans: "方案託管", navCalc: "收益計算", navInfra: "礦場", navAcademy: "學院",
+      navChain: "鏈上觀察", navEcon: "算力收益", navSolo: "獨立挖礦", navDiy: "自建清單", navPower: "電價壓力", navBack: "歷史回測", navSites: "礦區電力", navCool: "散熱", navGuide: "八步指南", navGloss: "術語", navInspect: "驗機",
+      dirTitle: "主題目錄", dirLead: "每個主題單獨成頁。一次只打開一個工作台，不用在一整頁裡往下翻。",
+      todayTitle: "今日結論", todayLead: "三個讀數來自計算器用的同一套公開幣價和難度。這是規劃數字，不是錢包餘額。",
+      todayBest: "電價 0.07 美元時淨收益最高", todayBreak: "S21 XP 回本電價", todayMachine: "對照機型",
+      pathTitle: "三個老實的起點", pathLead: "多數人先要一條路，再要目錄。按房子、噪音和電費選。",
+      pathHome: "家用或桌面", pathHomeBody: "安靜的小板可以學礦池設定。完整風冷礦機需要車庫、獨立電路和排熱方案。",
+      pathHost: "託管機房", pathHostBody: "貨櫃和機架把噪音與電力工程移出住宅。合約電價仍然決定結果。",
+      pathWait: "先測量再決定", pathWaitBody: "如果今天的回本電價低於你的真實電價，先留下電表讀數，比先付機器款更有用。",
+      pathOpen: "打開這條路",
+      adKicker: "NEXA MINE 工作台",
+      adTitle: "先看礦場，再給機器定價。",
+      adLead: "真實礦場照片、即時網路數字和電費測算。這個工作台不會用你的電腦挖礦，挖礦也可能虧錢。",
+      adEnter: "進入頁面",
+      adLoading: "正在進入工作台",
+      adWait: "10 秒後打開頁面。",
+      adPhoto: "真實比特幣礦場，機架亮著綠色狀態燈。Marko Ahtisaari，CC BY 2.0。",
       langLabel: "語言",
       heroKicker: "先看鏈上，再看機器，電費永遠第一",
       heroTitle: "先看懂全網，再給礦機定價，最後判斷挖礦是否還划算。",
-      heroLead: "NEXA MINE 從公開介面拉取比特幣即時算力、難度、區塊高度、礦池占比與多幣種價格。本頁所有計算器都使用這些數字；若網路緩慢或介面限流，會平滑回退到帶日期的真實快照。",
+      heroLead: "NEXA MINE 從公開介面拉取比特幣即時算力、難度、區塊高度、礦池占比與多幣種價格。本站所有計算器都使用這些數字；若網路緩慢或介面限流，會平滑回退到帶日期的真實快照。",
       ctaCalc: "打開收益計算器", ctaAcademy: "閱讀八步建場指南",
       dashTitle: "算力全景", dashLead: "比特幣網路工作台：當前算力、難度、下次減半、建議鏈上手續費，以及 2024 年 4 月減半後每天 450 BTC 的補貼產量。",
       chartTitle: "近 30 天全網算力", chartLegend: "資料來自 mempool.space 的日均算力，單位 EH/s。曲線上升通常表示更多礦機上線。",
@@ -490,10 +538,25 @@
     const sel = document.getElementById("langSelect");
     if (!sel) return;
     sel.innerHTML = LANGS.map((l) => `<option value="${l.code}">${l.native}</option>`).join("");
+    const saved = readSavedLang();
+    if (saved) {
+      manualLang = true;
+      sel.value = saved;
+    }
     sel.addEventListener("change", () => {
       manualLang = true;
+      try { sessionStorage.setItem("nexa-lang", sel.value); } catch (e) {}
       apply(sel.value);
     });
+  }
+
+  function readSavedLang() {
+    try {
+      const saved = sessionStorage.getItem("nexa-lang");
+      return LANGS.some((l) => l.code === saved) ? saved : "";
+    } catch (e) {
+      return "";
+    }
   }
 
   async function fetchJson(url, ms) {
@@ -553,5 +616,5 @@
     return { country, lang };
   }
 
-  global.NEXA_I18N = { LANGS, STRINGS, t, apply, fillSelect, detectLocale, pickBrowser, isManual: () => manualLang, current: () => current };
+  global.NEXA_I18N = { LANGS, STRINGS, t, apply, fillSelect, detectLocale, pickBrowser, isManual: () => manualLang, savedLang: readSavedLang, current: () => current };
 })(window);

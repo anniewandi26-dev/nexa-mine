@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspection · NEXA MINE</title>
+  <meta name="description" content="NEXA MINE is a mining intelligence desk with live public data, hardware notes, and ROI tools. Each topic has its own page." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310141a'/><path d='M18 42V22h8l6 12 6-12h8v20h-7V31l-5 10h-4l-5-10v11z' fill='%23d4a85c'/></svg>" />
+  <link rel="stylesheet" href="styles.css?v=20261229e" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="home.html">
+        <div class="brand-mark">NX</div>
+        <div>
+          <strong>NEXA MINE</strong>
+          <span data-i18n="brandTag">Global mining intelligence desk</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="home.html" data-i18n="navHome">Home</a>
+        <a href="network.html" data-i18n="navDash">Network</a>
+        <a href="hardware.html" data-i18n="navHw">Hardware</a>
+        <a href="plans.html" data-i18n="navPlans">Plans</a>
+        <a href="calculator.html" data-i18n="navCalc">Calculator</a>
+        <a href="sites.html" data-i18n="navInfra">Sites</a>
+        <a href="guide.html" data-i18n="navAcademy">Academy</a>
+      </nav>
+      <div class="header-tools">
+        <div id="livePill" class="live-pill" title="Data source status">
+          <span class="dot"></span>
+          <span id="liveLabel">SYNCING</span>
+        </div>
+        <label class="lang-label" for="langSelect" data-i18n="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      </div>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="Topic"><a href="guide.html" data-i18n="navGuide">8-step guide</a><a href="glossary.html" data-i18n="navGloss">Glossary</a><a href="inspect.html" data-i18n="navInspect">Used-miner check</a></nav>
+
+  <main id="main">
+    <section class="page-hero wrap">
+      <h1 data-i18n="checkTitle">Used-miner inspection · 10-point red/black list</h1>
+    </section>
+    <section class="section wrap">
+      <div class="check-grid" id="checkList"></div>
+      <article class="panel" style="margin-top:14px">
+        <figure>
+          <img class="photo" src="images/hashboard.jpg" alt="A real Antminer hashboard with heatsinks and ASIC packages" />
+          <figcaption class="caption">Real hashboard. Kernel errors such as missing chips or over-temperature point back to boards like this. John McMaster, CC BY 4.0.</figcaption>
+        </figure>
+        <h3 data-i18n="logTitle">Kernel log error decoder</h3>
+        <div class="table-wrap"><table id="logTable"></table></div>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footerDisc">NEXA MINE is an educational intelligence desk. Mining can lose money. Electricity contracts, import rules, noise bylaws, and tax treatment differ by country. Nothing here is financial, legal, or electrical advice. Verify every quote, breaker size, and pool address before you spend money.</p>
+      <p data-i18n="footerSrc">Live sources: mempool.space mining and fee APIs, CoinGecko public prices, optional Kaspa/Litecoin/Dogecoin/Alephium public stats, and a dated on-chain snapshot for fallback. Every amount on this page is shown in US dollars. IP lookup is used only to choose the opening language. The address itself is never shown or stored. You can change the language at any time.</p>
+      <p data-i18n="photoNote">Photographs are real, freely licensed images from Wikimedia Commons. Captions say what each photo actually shows. Older machines are used as visual references when a current SKU has no reusable photo.</p>
+    </div>
+  </footer>
+  <script src="data.js?v=20261229e"></script>
+  <script src="i18n-packs.js?v=20261229e"></script>
+  <script src="i18n.js?v=20261229e"></script>
+  <script src="app.js?v=20261229e"></script>
+</body>
+</html>

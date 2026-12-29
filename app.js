@@ -293,6 +293,7 @@
   function setLivePill() {
     const pill = $("livePill");
     const label = $("liveLabel");
+    if (!pill || !label) return;
     pill.classList.toggle("is-live", state.live);
     pill.classList.toggle("is-snap", !state.live);
     label.textContent = state.stale ? t("liveStale") : state.live ? t("liveOn") : t("liveSnap");
@@ -316,6 +317,7 @@
   }
 
   function renderTicker() {
+    if (!$("ticker")) { renderSyncBar(); return; }
     const remain = Math.max(0, HALVING - state.height);
     const days = remain * 10 / 1440;
     $("ticker").innerHTML = [
@@ -330,6 +332,7 @@
   }
 
   function renderFees() {
+    if (!$("feeBar")) return;
     const f = state.fees;
     $("feeBar").innerHTML = [
       ["feeFast", f.fastestFee],
@@ -340,6 +343,7 @@
   }
 
   function renderChart() {
+    if (!$("hashChart")) return;
     const pts = state.hashrates.map((p) => eh(Number(p.avgHashrate)));
     if (!pts.length) return;
     const w = 720, h = 240, pad = 28;
@@ -359,6 +363,7 @@
   }
 
   function renderPools() {
+    if (!$("poolList")) return;
     const total = state.poolBlocks || state.pools.reduce((s, p) => s + p.blockCount, 0) || 1;
     $("poolList").innerHTML = state.pools.slice(0, 10).map((p) => {
       const pct = (p.blockCount / total) * 100;
@@ -367,6 +372,7 @@
   }
 
   function renderPrices() {
+    if (!$("pricePills")) return;
     const rows = [
       ["BTC", state.prices.bitcoin],
       ["LTC", state.prices.litecoin],
@@ -391,6 +397,7 @@
   }
 
   function renderFilters() {
+    if (!$("hwFilters")) return;
     const items = [
       ["all", "filterAll"], ["desktop", "filterDesk"], ["air", "filterAir"], ["hydro", "filterHydro"],
       ["scrypt", "filterScrypt"], ["kas", "filterKas"], ["alph", "filterAlph"]
@@ -403,7 +410,8 @@
   }
 
   function renderMiners() {
-    const kwh = Number($("calcKwh").value) || state.kwh;
+    if (!$("minerGrid")) return;
+    const kwh = ($("calcKwh") && Number($("calcKwh").value)) || state.kwh;
     $("minerGrid").innerHTML = visibleMiners().map((m) => {
       const pnl = minerPnl(m, kwh);
       const power = (m.powerW / 1000) * 24 * kwh;
@@ -433,7 +441,7 @@
   function openReview(id) {
     const m = D.MINERS.find((x) => x.id === id);
     if (!m) return;
-    const kwh = Number($("calcKwh").value) || 0.07;
+    const kwh = ($("calcKwh") && Number($("calcKwh").value)) || 0.07;
     const gross = m.algo === "blake3" ? alphDailyUsd(m) : coinRevenueUsd(m);
     const power = (m.powerW / 1000) * 24 * kwh;
     const net = gross * 0.98 - power;
@@ -467,12 +475,14 @@
   }
 
   function closeReview() {
+    if (!$("drawer") || !$("drawerBack")) return;
     $("drawer").classList.remove("is-open");
     $("drawerBack").classList.remove("is-open");
     $("drawer").setAttribute("aria-hidden", "true");
   }
 
   function renderPlans() {
+    if (!$("planGrid")) return;
     $("planGrid").innerHTML = D.PLANS.map((p) => `<article class="card plan">
       ${D.PHOTOS.plans[p.id] ? photoTag(D.PHOTOS.plans[p.id].src, p.title, D.PHOTOS.plans[p.id].caption) : ""}
       <div class="meta">${p.budget}</div>
@@ -483,7 +493,6 @@
       <p><b>${t("coolPlan")}</b> — ${p.cooling}</p>
       <p><b>${t("costPlan")}</b> — ${p.costs}</p>
     </article>`).join("");
-    $("diyMiner").innerHTML = D.MINERS.map((m) => `<option value="${m.id}">${m.name}</option>`).join("");
   }
 
   function diyTotals() {
@@ -503,6 +512,10 @@
   }
 
   function renderDiy() {
+    if (!$("diyLines")) return;
+    if ($("diyMiner") && !$("diyMiner").options.length) {
+      $("diyMiner").innerHTML = D.MINERS.map((m) => `<option value="${m.id}">${m.name}</option>`).join("");
+    }
     const tot = diyTotals();
     $("diyLines").innerHTML = tot.lines.map((row, i) => `<div class="diy-line"><span>${row.qty} × ${row.m.name}</span><span>${money(row.m.priceUsd * row.qty, 0)}</span><button class="btn ghost small" data-diy-del="${i}" type="button">${t("remove")}</button></div>`).join("") || `<p class="meta">${t("emptyDiy")}</p>`;
     $("diyStats").innerHTML = [
@@ -552,8 +565,9 @@
   }
 
   function renderCalc() {
+    if (!$("calcCoin")) return;
     const c = currentCalc();
-    $("calcOut").innerHTML = [
+    if ($("calcOut")) $("calcOut").innerHTML = [
       metric(t("dayGross"), money(c.afterFee, 2), t("afterPool")),
       metric(t("dayPower"), money(c.powerCost, 2), c.kwh + " $/kWh"),
       metric(t("dayNet"), money(c.net, 2), c.net >= 0 ? t("modelProfit") : t("modelLoss")),
@@ -561,7 +575,7 @@
     ].join("");
     const rates = [];
     for (let x = 0.02; x <= 0.1201; x += 0.01) rates.push(Number(x.toFixed(2)));
-    $("sensTable").innerHTML = `<thead><tr><th>${t("sensKwh")}</th><th class="num">${t("sensGross")}</th><th class="num">${t("sensCost")}</th><th class="num">${t("sensNet")}</th><th class="num">${t("sensDays")}</th></tr></thead><tbody>` +
+    if ($("sensTable")) $("sensTable").innerHTML = `<thead><tr><th>${t("sensKwh")}</th><th class="num">${t("sensGross")}</th><th class="num">${t("sensCost")}</th><th class="num">${t("sensNet")}</th><th class="num">${t("sensDays")}</th></tr></thead><tbody>` +
       rates.map((k) => {
         const powerCost = (c.power / 1000) * 24 * k * c.uptime;
         const net = c.afterFee - powerCost;
@@ -571,6 +585,7 @@
   }
 
   function renderBacktest() {
+    if (!$("backtest")) return;
     const b = D.BACKTEST;
     $("backtest").innerHTML = ["bull", "bear"].map((k) => `<article class="scenario">
       <h3>${t(k)}</h3>
@@ -580,27 +595,28 @@
   }
 
   function renderInfra() {
-    $("countryPhotos").innerHTML = D.COUNTRIES.map((c, i) => {
+    if ($("countryPhotos")) $("countryPhotos").innerHTML = D.COUNTRIES.map((c, i) => {
       const pic = D.PHOTOS.countries[i];
       return photoTag(pic.src, c.name, pic.caption);
     }).join("");
-    $("countryTable").innerHTML = `<thead><tr><th>${t("country")}</th><th>${t("powerPrice")}</th><th>${t("climate")}</th><th>${t("policy")}</th><th>${t("infraScore")}</th></tr></thead><tbody>` +
+    if ($("countryTable")) $("countryTable").innerHTML = `<thead><tr><th>${t("country")}</th><th>${t("powerPrice")}</th><th>${t("climate")}</th><th>${t("policy")}</th><th>${t("infraScore")}</th></tr></thead><tbody>` +
       D.COUNTRIES.map((c) => `<tr><td>${c.name}</td><td>${c.power}</td><td>${c.climate}</td><td>${c.policy}</td><td>${c.infra}</td></tr>`).join("") + "</tbody>";
-    $("coolGrid").innerHTML = D.COOLING.map((c, i) => `<article class="card panel">${photoTag(D.PHOTOS.cooling[i].src, c.title, D.PHOTOS.cooling[i].caption)}<h3>${c.title}</h3><p class="rich">${c.body}</p><div class="diagram">${c.diagram}</div></article>`).join("");
+    if ($("coolGrid")) $("coolGrid").innerHTML = D.COOLING.map((c, i) => `<article class="card panel">${photoTag(D.PHOTOS.cooling[i].src, c.title, D.PHOTOS.cooling[i].caption)}<h3>${c.title}</h3><p class="rich">${c.body}</p><div class="diagram">${c.diagram}</div></article>`).join("");
   }
 
   function renderAcademy() {
-    $("stepList").innerHTML = D.STEPS.map((s, i) => `<article class="card step"><div class="step-no">${s.n}</div><div>${photoTag(D.PHOTOS.steps[i].src, s.title, D.PHOTOS.steps[i].caption)}<h3>${s.title}</h3><p class="rich">${s.body}</p></div></article>`).join("");
-    $("glossList").innerHTML = D.GLOSSARY.map((g, i) => {
+    if ($("stepList")) $("stepList").innerHTML = D.STEPS.map((s, i) => `<article class="card step"><div class="step-no">${s.n}</div><div>${photoTag(D.PHOTOS.steps[i].src, s.title, D.PHOTOS.steps[i].caption)}<h3>${s.title}</h3><p class="rich">${s.body}</p></div></article>`).join("");
+    if ($("glossList")) $("glossList").innerHTML = D.GLOSSARY.map((g, i) => {
       const paras = [g.body].concat(g.detail || []);
       return `<article class="term" data-term="${i}">${photoTag(D.PHOTOS.glossary[i].src, g.term, D.PHOTOS.glossary[i].caption)}<h3>${g.term}</h3>${paras.map((p) => `<p>${p}</p>`).join("")}</article>`;
     }).join("");
-    $("checkList").innerHTML = D.CHECKS.map((c, i) => `<article class="check-item"><span class="tag ${c.tag}">${c.tag === "good" ? t("keepTag") : t("rejectTag")}</span>${photoTag(D.PHOTOS.checks[i].src, c.title, D.PHOTOS.checks[i].caption)}<div><b>${c.title}</b><p class="rich">${c.body}</p></div></article>`).join("");
-    $("logTable").innerHTML = `<thead><tr><th>${t("logCode")}</th><th>${t("meaning")}</th><th>${t("action")}</th></tr></thead><tbody>` +
+    if ($("checkList")) $("checkList").innerHTML = D.CHECKS.map((c, i) => `<article class="check-item"><span class="tag ${c.tag}">${c.tag === "good" ? t("keepTag") : t("rejectTag")}</span>${photoTag(D.PHOTOS.checks[i].src, c.title, D.PHOTOS.checks[i].caption)}<div><b>${c.title}</b><p class="rich">${c.body}</p></div></article>`).join("");
+    if ($("logTable")) $("logTable").innerHTML = `<thead><tr><th>${t("logCode")}</th><th>${t("meaning")}</th><th>${t("action")}</th></tr></thead><tbody>` +
       D.LOGS.map((l) => `<tr><td><code>${l.code}</code></td><td>${l.meaning}</td><td>${l.action}</td></tr>`).join("") + "</tbody>";
   }
 
   function renderSolo() {
+    if (!$("soloUnit") || !$("soloOut")) return;
     const unit = $("soloUnit").value;
     const hs = toHs($("soloHash").value, unit);
     const pBlock = hs / state.hashrateHs;
@@ -616,6 +632,7 @@
   }
 
   function drawSolo() {
+    if (!$("soloOut")) return;
     renderSolo();
     const unit = $("soloUnit").value;
     const hs = toHs($("soloHash").value, unit);
@@ -1049,6 +1066,34 @@
     return ok;
   }
 
+  function renderToday() {
+    if (!$("todayDesk")) return;
+    const kwh = 0.07;
+    let best = null;
+    D.MINERS.forEach((m) => {
+      const net = minerPnl(m, kwh).net;
+      if (!best || net > best.net) best = { miner: m, net: net };
+    });
+    const ref = D.MINERS.find((m) => m.id === "s21xp") || D.MINERS[0];
+    const gross = coinRevenueUsd(ref);
+    const kwhDay = (ref.powerW / 1000) * 24;
+    const breakEven = kwhDay > 0 ? (gross * 0.98) / kwhDay : 0;
+    $("todayDesk").innerHTML = [
+      metric(t("chainHashprice"), hashpriceUsdPerPhDay() ? money(hashpriceUsdPerPhDay(), 2) : "—", "USD / PH / day"),
+      metric(t("todayBest"), best ? best.miner.name : "—", best ? money(best.net, 2) : ""),
+      metric(t("todayBreak"), breakEven ? money(breakEven, 3) + "/kWh" : "—", t("todayMachine") + " · " + ref.name)
+    ].join("");
+  }
+
+  function markNav() {
+    const file = (location.pathname.split("/").pop() || "home.html").toLowerCase();
+    document.querySelectorAll(".nav a, .subnav a").forEach((a) => {
+      const href = (a.getAttribute("href") || "").split("#")[0].toLowerCase();
+      if (href === file || ((file === "" || file === "index.html") && href === "home.html")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
   function renderAll() {
     renderTicker();
     renderFees();
@@ -1057,6 +1102,7 @@
     renderPrices();
     renderChain();
     renderEconomics();
+    renderToday();
     renderFilters();
     renderMiners();
     renderPlans();
@@ -1068,48 +1114,49 @@
     renderSolo();
     renderSyncBar();
     setLivePill();
+    markNav();
   }
 
   function bind() {
-    $("hwFilters").addEventListener("click", (e) => {
+    if ($("hwFilters")) $("hwFilters").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-filter]");
       if (!btn) return;
       state.filter = btn.getAttribute("data-filter");
       renderFilters();
       renderMiners();
     });
-    $("minerGrid").addEventListener("click", (e) => {
+    if ($("minerGrid")) $("minerGrid").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-review]");
       if (btn) openReview(btn.getAttribute("data-review"));
     });
-    $("drawerClose").addEventListener("click", closeReview);
-    $("drawerBack").addEventListener("click", closeReview);
-    $("calcRun").addEventListener("click", () => { state.kwh = Number($("calcKwh").value) || 0.07; renderCalc(); renderMiners(); });
+    if ($("drawerClose")) $("drawerClose").addEventListener("click", closeReview);
+    if ($("drawerBack")) $("drawerBack").addEventListener("click", closeReview);
+    if ($("calcRun")) $("calcRun").addEventListener("click", () => { state.kwh = Number($("calcKwh").value) || 0.07; renderCalc(); renderMiners(); });
     ["calcCoin", "calcHash", "calcUnit", "calcPower", "calcPrice", "calcKwh", "calcFee", "calcUptime"].forEach((id) => {
-      $(id).addEventListener("change", () => { renderCalc(); renderMiners(); });
+      if ($(id)) $(id).addEventListener("change", () => { renderCalc(); renderMiners(); });
     });
-    $("diyAdd").addEventListener("click", () => {
+    if ($("diyAdd")) $("diyAdd").addEventListener("click", () => {
       const id = $("diyMiner").value;
       const qty = Math.max(1, Number($("diyQty").value) || 1);
       const found = state.diy.find((r) => r.id === id);
       if (found) found.qty += qty; else state.diy.push({ id, qty });
       renderDiy();
     });
-    $("diyLines").addEventListener("click", (e) => {
+    if ($("diyLines")) $("diyLines").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-diy-del]");
       if (!btn) return;
       state.diy.splice(Number(btn.getAttribute("data-diy-del")), 1);
       renderDiy();
     });
-    $("diyKwh").addEventListener("change", renderDiy);
-    $("diyExport").addEventListener("click", async () => {
+    if ($("diyKwh")) $("diyKwh").addEventListener("change", renderDiy);
+    if ($("diyExport")) $("diyExport").addEventListener("click", async () => {
       const text = buildExport(diyTotals());
       try { await navigator.clipboard.writeText(text); alert(t("copied")); }
-      catch (e) { $("diyPreview").textContent = text; }
+      catch (e) { if ($("diyPreview")) $("diyPreview").textContent = text; }
     });
-    $("soloCalc").addEventListener("click", renderSolo);
-    $("soloDraw").addEventListener("click", drawSolo);
-    $("glossList").addEventListener("click", (e) => {
+    if ($("soloCalc")) $("soloCalc").addEventListener("click", renderSolo);
+    if ($("soloDraw")) $("soloDraw").addEventListener("click", drawSolo);
+    if ($("glossList")) $("glossList").addEventListener("click", (e) => {
       const term = e.target.closest(".term");
       if (term) term.classList.toggle("is-open");
     });
@@ -1118,11 +1165,11 @@
 
   async function boot() {
     I.fillSelect();
-    I.apply("en");
+    I.apply(I.savedLang() || "en");
     bind();
     startHeroAds();
     renderAll();
-    $("liveLabel").textContent = t("liveSync");
+    if ($("liveLabel")) $("liveLabel").textContent = t("liveSync");
     const localePromise = I.detectLocale().then((loc) => {
       state.country = loc.country || "";
       state.currency = "USD";
