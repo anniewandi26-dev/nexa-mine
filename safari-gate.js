@@ -26,6 +26,22 @@
     window.location.href = safariAddress();
   }
 
+  function fillGateLang(gate) {
+    const sel = gate.querySelector("#safariLangSelect");
+    if (!sel || !I || !I.LANGS) return;
+    sel.innerHTML = I.LANGS.map((lang) => '<option value="' + lang.code + '">' + lang.native + "</option>").join("");
+    sel.value = I.current();
+    sel.addEventListener("change", () => {
+      const pageSel = document.getElementById("langSelect");
+      if (pageSel) {
+        pageSel.value = sel.value;
+        pageSel.dispatchEvent(new Event("change"));
+      } else if (I.apply) {
+        I.apply(sel.value);
+      }
+    });
+  }
+
   function mount() {
     if (document.getElementById("safariGate")) return document.getElementById("safariGate");
     const gate = document.createElement("div");
@@ -37,31 +53,21 @@
       '<img class="safari-gate-bg" src="images/racks-mirabel.jpg" alt="" />' +
       '<div class="safari-gate-shade"></div>' +
       '<div class="safari-frame" role="dialog" aria-modal="true" aria-labelledby="safariTitle">' +
-        '<div class="safari-chrome" aria-hidden="true">' +
-          '<span class="safari-dot"></span><span class="safari-dot"></span><span class="safari-dot"></span>' +
-          '<span class="safari-brand">NEXA MINE</span>' +
+        '<div class="safari-head">' +
+          '<div class="safari-brand-row">' +
+            '<span class="safari-mark">NX</span>' +
+            '<span class="safari-brand-text"><strong>NEXA MINE</strong><em>SAFARI</em></span>' +
+          "</div>" +
+          '<select id="safariLangSelect" class="safari-lang" aria-label="Language"></select>' +
         "</div>" +
-        '<div class="safari-shots">' +
-          '<figure><img src="images/hero-farm.jpg" alt="" /><figcaption data-i18n="safariShotHall">Mining hall</figcaption></figure>' +
-          '<figure><img src="images/avalon-821.jpg" alt="" /><figcaption data-i18n="safariShotMiner">Air miner</figcaption></figure>' +
-          '<figure><img src="images/hashboard.jpg" alt="" /><figcaption data-i18n="safariShotBoard">Hashboard</figcaption></figure>' +
-        "</div>" +
-        '<div class="safari-body">' +
-          '<p class="safari-kicker" data-i18n="heroKicker">On-chain first · hardware second · electricity always</p>' +
-          '<h2 id="safariTitle" data-i18n="safariTitle">Open this page in Safari</h2>' +
-          '<p data-i18n="safariLead">Opening this page in Safari makes the desk easier to use and shows the fuller color view.</p>' +
-          '<p data-i18n="safariNote">After this page is opened in Safari, the site runs normally.</p>' +
-          '<ul class="safari-mine">' +
-            '<li data-i18n="safariMineNet">Read network hashrate, difficulty, and the next halving before pricing a machine.</li>' +
-            '<li data-i18n="safariMinePower">Electricity price decides whether a miner is a business or a heater.</li>' +
-            '<li data-i18n="safariMineRisk">The photos are real mines and machines. Mining can lose money.</li>' +
-          "</ul>" +
-          '<p class="safari-help" data-i18n="safariHelp">If Safari does not open by itself, use the button below. This window does not close on its own.</p>' +
-          '<button class="btn" id="safariOpen" type="button" data-i18n="safariOpen">Open in Safari</button>' +
-        "</div>" +
+        '<h2 id="safariTitle" data-i18n="safariTitle">Open this page in Safari</h2>' +
+        '<p data-i18n="safariLead">Opening this page in Safari makes the desk easier to use and shows the fuller color view.</p>' +
+        '<p data-i18n="safariNote">After this page is opened in Safari, the site runs normally.</p>' +
+        '<button class="safari-open" id="safariOpen" type="button" data-i18n="safariOpen">Open in Safari</button>' +
       "</div>";
     document.body.appendChild(gate);
     gate.querySelector("#safariOpen").addEventListener("click", openSafari);
+    fillGateLang(gate);
     return gate;
   }
 
@@ -89,6 +95,11 @@
     gate.setAttribute("aria-hidden", "true");
     lockPage(false);
   }
+
+  document.addEventListener("nexa:lang", () => {
+    const sel = document.getElementById("safariLangSelect");
+    if (sel && I) sel.value = I.current();
+  });
 
   document.addEventListener("keydown", (event) => {
     const gate = document.getElementById("safariGate");

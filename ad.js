@@ -2,6 +2,7 @@
 (function () {
   const I = window.NEXA_I18N;
   const WAIT_MS = 10000;
+  let entered = false;
 
   function bootLocale() {
     I.fillSelect();
@@ -13,10 +14,29 @@
     });
   }
 
+  function enterDesk() {
+    if (entered) return;
+    entered = true;
+    if (document.getElementById("tpl-home")) {
+      const next = location.pathname + location.search + "#home";
+      try { history.replaceState(null, "", next); } catch (err) {}
+      location.reload();
+      window.setTimeout(function () {
+        if (document.getElementById("adEnter")) {
+          location.replace(location.pathname + "?open=1#home");
+        }
+      }, 800);
+      return;
+    }
+    location.href = "home.html";
+    window.setTimeout(function () {
+      if (document.getElementById("adEnter")) location.replace("home.html");
+    }, 800);
+  }
+
   function startLoad() {
     const btn = document.getElementById("adEnter");
     const panel = document.getElementById("adLoad");
-    const count = document.getElementById("adCount");
     const bar = document.getElementById("adBar");
     if (!btn || !panel || btn.disabled) return;
     btn.disabled = true;
@@ -25,16 +45,15 @@
     const started = Date.now();
     const tick = () => {
       const elapsed = Date.now() - started;
-      const left = Math.max(0, Math.ceil((WAIT_MS - elapsed) / 1000));
-      if (count) count.textContent = String(left);
       if (bar) bar.style.width = Math.min(100, (elapsed / WAIT_MS) * 100).toFixed(1) + "%";
       if (elapsed >= WAIT_MS) {
-        window.location.href = "home.html";
+        enterDesk();
         return;
       }
       window.setTimeout(tick, 200);
     };
     tick();
+    window.setTimeout(enterDesk, WAIT_MS);
   }
 
   document.getElementById("adEnter").addEventListener("click", startLoad);
